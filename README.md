@@ -76,17 +76,32 @@ The project uses two job market datasets:
 | Metric | India | Global |
 |---|---:|---:|
 | Job Postings | 29,418 | 123,842 |
+| Tech Postings | 11,285 (38.4%) | 8,997 (7.3%) |
 | Unique Detected Skills | 57 | 67 |
-| Skill Coverage | 32.35% | 36.95% |
+| Skill Coverage (all postings) | 32.43% | 36.96% |
+| Skill Coverage (tech postings) | 62.1% | 90.3% |
+
+Findings below compare **tech postings only** and use **ranks** (1 = most demanded skill in that market). Ranks compare more fairly than percentages because global descriptions mention far more skills than Indian skill tags (see Limitations below).
 
 ### Important Observations
 
-- Programming skills show relatively higher demand in the Indian dataset.
-- Data Analytics has a higher share of detected skill demand in the global dataset, driven mostly by Excel.
-- Database-related skills have a notable presence in the Indian dataset.
-- Networking skills are detected at similar rates in both datasets (2.78% India, 2.21% global).
-- Professional competencies and project management skills show considerable demand globally.
-- The analysis identified 57 common detected skills and 10 additional detected skills in the global dataset.
+- **The core stack is the same in both markets.** SQL, Python, Java and JavaScript are all in the top 8 in India and globally. Skill rankings agree strongly overall (Spearman rank correlation 0.74 across the 57 skills found in both).
+- **Cloud ranks much higher globally:** AWS #4 globally vs #15 in India, Azure #5 vs #23, Google Cloud #14 vs #46, Kubernetes #13 vs #54. Part of this is likely the time gap (2019 vs 2023–24), as cloud adoption grew in between.
+- **The classic web stack ranks higher in India:** HTML #3 vs #17, MySQL #6 vs #35, CSS #7 vs #26.
+- **Data and ML skills rank higher globally:** Data Analysis #9 vs #18, Machine Learning #10 vs #19.
+- **Agile and project skills feature strongly in global descriptions** (Agile #3 globally vs #8 in India).
+- 57 skills were detected in both datasets, and 10 only in the global dataset.
+
+| Skill | India rank | Global rank |
+|---|---:|---:|
+| JavaScript | 1 | 8 |
+| SQL | 2 | 1 |
+| HTML | 3 | 17 |
+| Java | 4 | 6 |
+| Python | 5 | 2 |
+| AWS | 15 | 4 |
+| Azure | 23 | 5 |
+| Machine Learning | 19 | 10 |
 
 These findings describe the available datasets, not the entire job market.
 
@@ -108,8 +123,10 @@ These findings describe the available datasets, not the entire job market.
 
 The Streamlit dashboard contains five main sections:
 
+A sidebar switch measures demand among **tech postings** (default) or **all postings**.
+
 1. **Market Overview** – Overall comparison of Indian and global job postings.
-2. **Skill Analysis** – Exploration of in-demand technical skills.
+2. **Skill Analysis** – Top skills per market, India vs global comparison, and a table with each skill's rank in both markets.
 3. **Category Comparison** – India vs global demand by skill category, with the demand gap in percentage points.
 4. **Market Opportunities** – Skills detected in both markets, and skills detected in only one dataset.
 5. **India Job Analysis** – Top job locations and a filterable table of Indian job postings by role category.
@@ -134,33 +151,37 @@ The Streamlit dashboard contains five main sections:
 - **Global:** skills matched as whole words against the free-text job description.
 - Some skill names are also ordinary words, so global matching has extra rules for them (see `FREE_TEXT_RULES` in [extract_skills.py](src/extract_skills.py)). For example, "excel" as a verb ("excel in a fast-paced team"), "networking events", "react under pressure", "Palo Alto, CA" and "Crime Statistics Act" are not counted. Each rule was checked by reading random samples of the matches it removed.
 
-### 4. Market Comparison
-- Skill demand = number of postings mentioning a skill ÷ total postings in that dataset.
-- Identified skills detected in both datasets and skills detected in only one.
-- Compared demand across skill categories.
+### 4. Tech Postings
+- **India:** a posting is tech if its title is classified as a tech role, or Naukri lists it under an "IT Software" functional area. The functional area catches tech titles the classifier leaves in "Other" as uncertain (e.g. "Senior .Net Developer").
+- **Global:** a posting is tech if its title is classified as a tech role.
 
-### Category Demand (share of all postings)
+### 5. Market Comparison
+- Skill demand = number of postings mentioning a skill ÷ number of postings, computed for **all postings** and for **tech postings only**.
+- Each skill and category is also ranked within each market (1 = most demanded).
+- The dashboard has a sidebar switch between the two bases; tech postings is the default.
 
-| Skill Category | India | Global |
-|---|---:|---:|
-| Programming | 13.73% | 5.90% |
-| Databases | 8.49% | 4.51% |
-| Web Development | 6.35% | 2.31% |
-| Networking | 2.78% | 2.21% |
-| Data Analytics | 3.70% | 16.95% |
-| Professional Competencies | 5.14% | 12.15% |
-| AI & Machine Learning | 0.90% | 1.97% |
+### Category Demand (tech postings)
+
+| Skill Category | India % | Global % | India rank | Global rank |
+|---|---:|---:|---:|---:|
+| Programming | 34.23% | 45.82% | 1 | 1 |
+| Databases | 21.06% | 33.71% | 2 | 3 |
+| Web Development | 15.98% | 15.85% | 3 | 8 |
+| Professional Competencies | 9.62% | 31.51% | 4 | 4 |
+| Data Engineering & Cloud | 5.39% | 36.05% | 6 | 2 |
+| Data Analytics | 3.57% | 22.99% | 9 | 5 |
+| AI & Machine Learning | 2.02% | 12.53% | 11 | 9 |
 
 ---
 
 ## ⚠️ Limitations
 
 - **Different time periods:** the Indian dataset is from 2019; the global dataset is from 2023–2024.
-- **Different extraction methods:** Indian skills come from structured skill tags, while global skills come from free-text descriptions. Part of any India vs global gap may reflect this difference rather than real market differences.
+- **Different extraction methods:** Indian skills come from short structured skill tags, while global skills come from long free-text descriptions that mention many more skills. Among tech postings, 90% of global but 62% of Indian postings have at least one detected skill, so global percentages run higher across the board. Compare ranks rather than raw percentages.
 - **Free-text matching is not perfect:** rules remove the most common non-skill uses of ambiguous words, but some remain, and a skill mentioned only in a company's "About us" text still counts.
-- **Excel dominates Data Analytics:** Excel appears in about 16,000 global postings, mostly non-tech roles, and accounts for most of the global Data Analytics figure.
-- **All postings as denominator:** most postings in both datasets are non-tech roles (about 81% in India and 93% globally fall under "Other"), so demand percentages are diluted differently in each dataset.
-- **Partial coverage:** skills were detected in 32.35% of Indian and 36.95% of global postings.
+- **Different tech definitions:** Indian tech postings use Naukri's functional area as well as job titles; LinkedIn has no equivalent field, so global tech postings rely on titles alone and likely miss some tech roles with generic titles.
+- **All postings view:** most postings are non-tech (about 62% in India and 93% globally), so the "all postings" percentages are diluted differently in each dataset and mostly reflect non-tech roles (for example, Excel in office jobs).
+- **Limited skill list:** 67 skills. Some common ones, such as Angular, are not included.
 - **Rule-based classification:** role categories come from keyword rules and may misclassify unusual titles.
 - **Market-specific skills:** a skill detected in only one dataset is not necessarily absent from the other market.
 
@@ -257,7 +278,7 @@ Open the local URL shown in the terminal, usually `http://localhost:8501`.
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest
-python -m ruff check src/classify_job_roles.py src/extract_skills.py tests/
+python -m ruff check app.py run_pipeline.py src/classify_job_roles.py src/extract_skills.py src/compare_markets.py tests/
 ```
 
 ---
@@ -266,10 +287,9 @@ python -m ruff check src/classify_job_roles.py src/extract_skills.py tests/
 
 - Use the same skill extraction method for both markets.
 - Ignore company "About us" text when extracting skills from descriptions.
-- Report skill demand among tech roles only, alongside all postings.
-- Add a single command to run the full pipeline.
-- Integrate more recent job market datasets.
-- Add salary trend analysis.
+- Expand the skill list (for example Angular) and resolve the India classifier's uncertain titles.
+- Integrate more recent job market datasets, so both markets cover the same period.
+- Estimate which skills are linked to higher salaries, using the global salary data.
 
 ---
 

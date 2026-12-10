@@ -19,18 +19,20 @@ not apply.
   scikit-learn, Seaborn) removed. Dev tools pinned in `requirements-dev.txt`.
 - `run_pipeline.py` runs every step in order from the project root.
 - One-off exploration scripts removed from `src/` (still in git history).
+- Demand reported among tech postings as well as all postings, with
+  per-market ranks; dashboard switch defaults to tech postings. Logic in
+  `compare_markets.py` has unit tests.
+- `use_container_width` replaced with `width="stretch"` in `app.py`.
+- Dashboard errors show file names only, not local paths.
 
 ## Pending
 
-- [ ] Streamlit warns that `use_container_width` (used in `app.py`) is
-      deprecated; replace it with `width="stretch"` before upgrading Streamlit.
 - [ ] Skill extraction counts skills mentioned only in company "About us"
       text.
-- [ ] Report skill demand among tech roles, not only all postings.
 - [ ] Make India and global skill extraction comparable, or keep documenting
-      the difference.
-- [ ] Extend Ruff and tests beyond `classify_job_roles.py` and
-      `extract_skills.py`.
+      the difference (ranks reduce, but do not remove, the bias).
+- [ ] Extend Ruff and tests to the remaining pipeline scripts
+      (`clean_data`, `classify_india_roles`, `extract_india_skills`, etc.).
 - [ ] Set up gitleaks (pre-commit secret scanning); not installed yet.
 - [ ] CI (GitHub Actions): lint, tests, `pip-audit`, secret scan.
 - [ ] Confirm the licences of the Naukri and LinkedIn source datasets allow

@@ -1,58 +1,58 @@
-skill_name,india_job_count,india_category,global_job_count,global_category,india_demand_pct,global_demand_pct,demand_gap_percentage_points,market_presence,skill_category
-JavaScript,2254,Programming,1961,Programming,7.66,1.58,6.08,Both Markets,Programming
-SQL,1560,Databases,5186,Databases,5.3,4.19,1.11,Both Markets,Databases
-HTML,1539,Web Development,1772,Web Development,5.23,1.43,3.8,Both Markets,Web Development
-Java,1233,Programming,2664,Programming,4.19,2.15,2.04,Both Markets,Programming
-Python,1177,Programming,4648,Programming,4.0,3.75,0.25,Both Markets,Programming
-Technical Support,1030,IT Support,3295,IT Support,3.5,2.66,0.84,Both Markets,IT Support
-MySQL,924,Databases,465,Databases,3.14,0.38,2.76,Both Markets,Databases
-Project Management,816,Professional Competencies,10229,Professional Competencies,2.77,8.26,-5.49,Both Markets,Professional Competencies
-CSS,712,Web Development,1003,Web Development,2.42,0.81,1.61,Both Markets,Web Development
-Agile,701,Professional Competencies,5773,Professional Competencies,2.38,4.66,-2.28,Both Markets,Professional Competencies
-Networking,700,Networking,2116,Networking,2.38,1.71,0.67,Both Markets,Networking
-Troubleshooting,644,IT Support,6957,IT Support,2.19,5.62,-3.43,Both Markets,IT Support
-C++,500,Programming,1294,Programming,1.7,1.04,0.66,Both Markets,Programming
-Data Analysis,493,Data Analytics,4471,Data Analytics,1.68,3.61,-1.93,Both Markets,Data Analytics
-Excel,485,Data Analytics,15973,Data Analytics,1.65,12.9,-11.25,Both Markets,Data Analytics
-Windows,431,Operating Systems,2817,Operating Systems,1.47,2.27,-0.8,Both Markets,Operating Systems
-Git,370,Developer Tools,1203,Developer Tools,1.26,0.97,0.29,Both Markets,Developer Tools
-AWS,288,Data Engineering & Cloud,3239,Data Engineering & Cloud,0.98,2.62,-1.64,Both Markets,Data Engineering & Cloud
-Machine Learning,246,AI & Machine Learning,2121,AI & Machine Learning,0.84,1.71,-0.87,Both Markets,AI & Machine Learning
-Node.js,218,Web Development,414,Web Development,0.74,0.33,0.41,Both Markets,Web Development
-MongoDB,209,Databases,310,Databases,0.71,0.25,0.46,Both Markets,Databases
-Scrum,203,Professional Competencies,1556,Professional Competencies,0.69,1.26,-0.57,Both Markets,Professional Competencies
-Azure,167,Data Engineering & Cloud,2918,Data Engineering & Cloud,0.57,2.36,-1.79,Both Markets,Data Engineering & Cloud
-Hadoop,120,Data Engineering & Cloud,313,Data Engineering & Cloud,0.41,0.25,0.16,Both Markets,Data Engineering & Cloud
-Apache Spark,107,Data Engineering & Cloud,549,Data Engineering & Cloud,0.36,0.44,-0.08,Both Markets,Data Engineering & Cloud
-Docker,100,Developer Tools,1058,Developer Tools,0.34,0.85,-0.51,Both Markets,Developer Tools
-System Administration,91,Systems Administration,494,Systems Administration,0.31,0.4,-0.09,Both Markets,Systems Administration
-Cloud Computing,86,Cloud & Infrastructure,643,Cloud & Infrastructure,0.29,0.52,-0.23,Both Markets,Cloud & Infrastructure
-PostgreSQL,86,Databases,325,Databases,0.29,0.26,0.03,Both Markets,Databases
-ETL,82,Data Engineering & Cloud,885,Data Engineering & Cloud,0.28,0.71,-0.43,Both Markets,Data Engineering & Cloud
-Statistics,78,Data Analytics,1828,Data Analytics,0.27,1.48,-1.21,Both Markets,Data Analytics
-Cisco,74,Networking,744,Networking,0.25,0.6,-0.35,Both Markets,Networking
-LAN,74,Networking,389,Networking,0.25,0.31,-0.06,Both Markets,Networking
-WAN,70,Networking,373,Networking,0.24,0.3,-0.06,Both Markets,Networking
-Tableau,71,Data Analytics,1245,Data Analytics,0.24,1.01,-0.77,Both Markets,Data Analytics
-Desktop Support,66,IT Support,207,IT Support,0.22,0.17,0.05,Both Markets,IT Support
-Data Visualization,51,Data Analytics,856,Data Analytics,0.17,0.69,-0.52,Both Markets,Data Analytics
-GitHub,50,Developer Tools,528,Developer Tools,0.17,0.43,-0.26,Both Markets,Developer Tools
-Windows Server,47,Operating Systems,308,Operating Systems,0.16,0.25,-0.09,Both Markets,Operating Systems
-Deep Learning,47,AI & Machine Learning,282,AI & Machine Learning,0.16,0.23,-0.07,Both Markets,AI & Machine Learning
-Power BI,43,Data Analytics,1069,Data Analytics,0.15,0.86,-0.71,Both Markets,Data Analytics
-Data Center,41,Cloud & Infrastructure,882,Cloud & Infrastructure,0.14,0.71,-0.57,Both Markets,Cloud & Infrastructure
-Natural Language Processing,38,AI & Machine Learning,314,AI & Machine Learning,0.13,0.25,-0.12,Both Markets,AI & Machine Learning
-IT Support,31,IT Support,347,IT Support,0.11,0.28,-0.17,Both Markets,IT Support
-Hardware Support,27,IT Support,319,IT Support,0.09,0.26,-0.17,Both Markets,IT Support
-Google Cloud,23,Data Engineering & Cloud,1407,Data Engineering & Cloud,0.08,1.14,-1.06,Both Markets,Data Engineering & Cloud
-Remote Support,22,IT Support,140,IT Support,0.07,0.11,-0.04,Both Markets,IT Support
-Patch Management,19,Systems Administration,93,Systems Administration,0.06,0.08,-0.02,Both Markets,Systems Administration
-SCCM / MECM,17,Systems Administration,133,Systems Administration,0.06,0.11,-0.05,Both Markets,Systems Administration
-Computer Vision,18,AI & Machine Learning,242,AI & Machine Learning,0.06,0.2,-0.14,Both Markets,AI & Machine Learning
-Server Administration,13,Systems Administration,107,Systems Administration,0.04,0.09,-0.05,Both Markets,Systems Administration
-Cisco ASA,8,Networking,24,Networking,0.03,0.02,0.01,Both Markets,Networking
-TypeScript,2,Programming,521,Programming,0.01,0.42,-0.41,Both Markets,Programming
-React,2,Web Development,936,Web Development,0.01,0.76,-0.75,Both Markets,Web Development
-Palo Alto Networks,3,Networking,230,Networking,0.01,0.19,-0.18,Both Markets,Networking
-Kubernetes,4,Developer Tools,1168,Developer Tools,0.01,0.94,-0.93,Both Markets,Developer Tools
-Pandas,1,Data Analytics,95,Data Analytics,0.0,0.08,-0.08,Both Markets,Data Analytics
+skill_name,india_job_count,india_demand_pct,global_job_count,global_demand_pct,india_tech_job_count,india_tech_demand_pct,global_tech_job_count,global_tech_demand_pct,india_rank,global_rank,india_tech_rank,global_tech_rank,demand_gap_percentage_points,tech_demand_gap_percentage_points,market_presence,skill_category
+JavaScript,2267,7.71,2009,1.62,2185,19.36,1281,14.24,1,15,1,8,6.09,5.12,Both Markets,Programming
+SQL,1560,5.3,5186,4.19,1452,12.87,2775,30.84,2,5,2,1,1.11,-17.97,Both Markets,Databases
+HTML,1539,5.23,1772,1.43,1400,12.41,744,8.27,3,17,3,17,3.8,4.14,Both Markets,Web Development
+Java,1233,4.19,2664,2.15,1194,10.58,1626,18.07,4,12,4,6,2.04,-7.49,Both Markets,Programming
+Python,1177,4.0,4648,3.75,1114,9.87,2637,29.31,5,6,5,2,0.25,-19.44,Both Markets,Programming
+Technical Support,1030,3.5,3295,2.66,237,2.1,691,7.68,6,8,16,22,0.84,-5.58,Both Markets,IT Support
+MySQL,924,3.14,465,0.38,908,8.05,300,3.33,7,37,6,35,2.76,4.72,Both Markets,Databases
+Project Management,816,2.77,10229,8.26,423,3.75,806,8.96,8,2,11,12,-5.49,-5.21,Both Markets,Professional Competencies
+CSS,712,2.42,1003,0.81,661,5.86,473,5.26,9,27,7,26,1.61,0.6,Both Markets,Web Development
+Agile,701,2.38,5773,4.66,659,5.84,2243,24.93,10,4,8,3,-2.28,-19.09,Both Markets,Professional Competencies
+Networking,700,2.38,2116,1.71,417,3.7,815,9.06,11,14,12,11,0.67,-5.36,Both Markets,Networking
+Troubleshooting,644,2.19,6957,5.62,429,3.8,1314,14.6,12,3,10,7,-3.43,-10.8,Both Markets,IT Support
+C++,500,1.7,1294,1.04,475,4.21,736,8.18,13,20,9,18,0.66,-3.97,Both Markets,Programming
+Data Analysis,493,1.68,4471,3.61,214,1.9,1072,11.92,14,7,18,9,-1.93,-10.02,Both Markets,Data Analytics
+Excel,485,1.65,15973,12.9,96,0.85,733,8.15,15,1,27,19,-11.25,-7.3,Both Markets,Data Analytics
+Windows,431,1.47,2817,2.27,361,3.2,711,7.9,16,11,13,20,-0.8,-4.7,Both Markets,Operating Systems
+Git,370,1.26,1203,0.97,361,3.2,765,8.5,17,22,13,15,0.29,-5.3,Both Markets,Developer Tools
+AWS,288,0.98,3239,2.62,279,2.47,1930,21.45,18,9,15,4,-1.64,-18.98,Both Markets,Data Engineering & Cloud
+Machine Learning,246,0.84,2121,1.71,209,1.85,1028,11.43,19,13,19,10,-0.87,-9.58,Both Markets,AI & Machine Learning
+Node.js,218,0.74,414,0.33,215,1.91,284,3.16,20,38,17,36,0.41,-1.25,Both Markets,Web Development
+MongoDB,209,0.71,310,0.25,209,1.85,205,2.28,21,47,19,40,0.46,-0.43,Both Markets,Databases
+Scrum,203,0.69,1556,1.26,199,1.76,618,6.87,22,18,21,23,-0.57,-5.11,Both Markets,Professional Competencies
+React,189,0.64,1036,0.84,185,1.64,696,7.74,23,26,22,21,-0.2,-6.1,Both Markets,Web Development
+Azure,167,0.57,2918,2.36,156,1.38,1675,18.62,24,10,23,5,-1.79,-17.24,Both Markets,Data Engineering & Cloud
+Hadoop,120,0.41,313,0.25,116,1.03,206,2.29,25,46,24,39,0.16,-1.26,Both Markets,Data Engineering & Cloud
+Apache Spark,107,0.36,549,0.44,101,0.89,404,4.49,26,33,25,28,-0.08,-3.6,Both Markets,Data Engineering & Cloud
+Docker,100,0.34,1058,0.85,99,0.88,753,8.37,27,25,26,16,-0.51,-7.49,Both Markets,Developer Tools
+System Administration,91,0.31,494,0.4,84,0.74,244,2.71,28,36,29,37,-0.09,-1.97,Both Markets,Systems Administration
+Cloud Computing,86,0.29,643,0.52,70,0.62,359,3.99,29,32,31,32,-0.23,-3.37,Both Markets,Cloud & Infrastructure
+PostgreSQL,86,0.29,325,0.26,85,0.75,223,2.48,29,43,28,38,0.03,-1.73,Both Markets,Databases
+ETL,82,0.28,885,0.71,79,0.7,549,6.1,31,28,30,24,-0.43,-5.4,Both Markets,Data Engineering & Cloud
+Statistics,78,0.27,1828,1.48,45,0.4,494,5.49,32,16,37,25,-1.21,-5.09,Both Markets,Data Analytics
+Cisco,74,0.25,744,0.6,56,0.5,326,3.62,33,31,34,34,-0.35,-3.12,Both Markets,Networking
+LAN,74,0.25,389,0.31,57,0.51,165,1.83,33,39,33,46,-0.06,-1.32,Both Markets,Networking
+Tableau,71,0.24,1245,1.01,60,0.53,469,5.21,35,21,32,27,-0.77,-4.68,Both Markets,Data Analytics
+WAN,70,0.24,373,0.3,54,0.48,181,2.01,36,41,35,43,-0.06,-1.53,Both Markets,Networking
+Desktop Support,66,0.22,207,0.17,41,0.36,49,0.54,37,55,39,61,0.05,-0.18,Both Markets,IT Support
+Data Visualization,51,0.17,856,0.69,44,0.39,369,4.1,38,30,38,31,-0.52,-3.71,Both Markets,Data Analytics
+GitHub,50,0.17,528,0.43,49,0.43,342,3.8,39,34,36,33,-0.26,-3.37,Both Markets,Developer Tools
+Deep Learning,47,0.16,282,0.23,36,0.32,178,1.98,40,49,41,45,-0.07,-1.66,Both Markets,AI & Machine Learning
+Windows Server,47,0.16,308,0.25,34,0.3,164,1.82,40,48,43,47,-0.09,-1.52,Both Markets,Operating Systems
+Power BI,43,0.15,1069,0.86,37,0.33,398,4.42,42,24,40,30,-0.71,-4.09,Both Markets,Data Analytics
+Data Center,41,0.14,882,0.71,30,0.27,199,2.21,43,29,44,41,-0.57,-1.94,Both Markets,Cloud & Infrastructure
+Natural Language Processing,38,0.13,314,0.25,35,0.31,189,2.1,44,45,42,42,-0.12,-1.79,Both Markets,AI & Machine Learning
+IT Support,31,0.11,347,0.28,20,0.18,123,1.37,45,42,45,50,-0.17,-1.19,Both Markets,IT Support
+Hardware Support,27,0.09,319,0.26,17,0.15,81,0.9,46,44,48,54,-0.17,-0.75,Both Markets,IT Support
+Google Cloud,23,0.08,1407,1.14,18,0.16,779,8.66,47,19,46,14,-1.06,-8.5,Both Markets,Data Engineering & Cloud
+Remote Support,22,0.07,140,0.11,15,0.13,55,0.61,48,56,50,58,-0.04,-0.48,Both Markets,IT Support
+Patch Management,19,0.06,93,0.08,18,0.16,50,0.56,49,61,46,60,-0.02,-0.4,Both Markets,Systems Administration
+SCCM / MECM,17,0.06,133,0.11,14,0.12,38,0.42,51,57,51,62,-0.05,-0.3,Both Markets,Systems Administration
+Computer Vision,18,0.06,242,0.2,16,0.14,103,1.14,50,51,49,52,-0.14,-1.0,Both Markets,AI & Machine Learning
+Server Administration,13,0.04,107,0.09,12,0.11,53,0.59,52,58,52,59,-0.05,-0.48,Both Markets,Systems Administration
+Cisco ASA,8,0.03,24,0.02,8,0.07,20,0.22,53,64,53,64,0.01,-0.15,Both Markets,Networking
+Palo Alto Networks,3,0.01,230,0.19,3,0.03,109,1.21,55,52,55,51,-0.18,-1.18,Both Markets,Networking
+TypeScript,2,0.01,521,0.42,2,0.02,400,4.45,56,35,56,29,-0.41,-4.43,Both Markets,Programming
+Kubernetes,4,0.01,1168,0.94,4,0.04,786,8.74,54,23,54,13,-0.93,-8.7,Both Markets,Developer Tools
+Pandas,1,0.0,95,0.08,1,0.01,73,0.81,57,59,57,56,-0.08,-0.8,Both Markets,Data Analytics

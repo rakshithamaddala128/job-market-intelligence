@@ -1,11 +1,11 @@
-skill_name,india_job_count,india_category,global_job_count,global_category,india_demand_pct,global_demand_pct,demand_gap_percentage_points,market_presence,skill_category
-CrowdStrike,0,,60,Cybersecurity,0.0,0.05,-0.05,Global Only,Cybersecurity
-F5 Load Balancer,0,,13,Networking,0.0,0.01,-0.01,Global Only,Networking
-Generative AI,0,,389,AI & Machine Learning,0.0,0.31,-0.31,Global Only,AI & Machine Learning
-Microsoft Defender,0,,20,Cybersecurity,0.0,0.02,-0.02,Global Only,Cybersecurity
-Large Language Models,0,,218,AI & Machine Learning,0.0,0.18,-0.18,Global Only,AI & Machine Learning
-Microsoft Purview,0,,11,Cybersecurity,0.0,0.01,-0.01,Global Only,Cybersecurity
-NumPy,0,,85,Data Analytics,0.0,0.07,-0.07,Global Only,Data Analytics
-PyTorch,0,,243,AI & Machine Learning,0.0,0.2,-0.2,Global Only,AI & Machine Learning
-Scikit-learn,0,,94,AI & Machine Learning,0.0,0.08,-0.08,Global Only,AI & Machine Learning
-TensorFlow,0,,224,AI & Machine Learning,0.0,0.18,-0.18,Global Only,AI & Machine Learning
+skill_name,india_job_count,india_demand_pct,global_job_count,global_demand_pct,india_tech_job_count,india_tech_demand_pct,global_tech_job_count,global_tech_demand_pct,india_rank,global_rank,india_tech_rank,global_tech_rank,demand_gap_percentage_points,tech_demand_gap_percentage_points,market_presence,skill_category
+CrowdStrike,0,0.0,60,0.05,0,0.0,22,0.24,,63,,63,-0.05,-0.24,Global Only,Cybersecurity
+F5 Load Balancer,0,0.0,13,0.01,0,0.0,6,0.07,,66,,66,-0.01,-0.07,Global Only,Networking
+Generative AI,0,0.0,389,0.31,0,0.0,149,1.66,,39,,49,-0.31,-1.66,Global Only,AI & Machine Learning
+Microsoft Defender,0,0.0,20,0.02,0,0.0,11,0.12,,65,,65,-0.02,-0.12,Global Only,Cybersecurity
+Large Language Models,0,0.0,218,0.18,0,0.0,99,1.1,,54,,53,-0.18,-1.1,Global Only,AI & Machine Learning
+Microsoft Purview,0,0.0,11,0.01,0,0.0,5,0.06,,67,,67,-0.01,-0.06,Global Only,Cybersecurity
+NumPy,0,0.0,85,0.07,0,0.0,62,0.69,,62,,57,-0.07,-0.69,Global Only,Data Analytics
+PyTorch,0,0.0,243,0.2,0,0.0,179,1.99,,50,,44,-0.2,-1.99,Global Only,AI & Machine Learning
+Scikit-learn,0,0.0,94,0.08,0,0.0,79,0.88,,60,,55,-0.08,-0.88,Global Only,AI & Machine Learning
+TensorFlow,0,0.0,224,0.18,0,0.0,163,1.81,,53,,48,-0.18,-1.81,Global Only,AI & Machine Learning

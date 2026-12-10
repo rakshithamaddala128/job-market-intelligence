@@ -1,23 +1,15 @@
-
 from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-# PAGE CONFIGURATION
-st.set_page_config(
-    page_title="Job Market Intelligence",
-    page_icon="📊",
-    layout="wide"
-)
+st.set_page_config(page_title="Job Market Intelligence", page_icon="📊", layout="wide")
 
-DATA = Path("data/processed")
+DATA = Path(__file__).resolve().parent / "data" / "processed"
 
 st.title("📊 Job Market Intelligence & Skill Gap Analyzer")
-st.markdown(
-    "### Comparative Analysis of Indian and Global IT Job Markets"
-)
+st.markdown("### Comparative Analysis of Indian and Global IT Job Markets")
 
 
 # LOAD DATA
@@ -26,38 +18,31 @@ def load_data():
     filenames = {
         "india_jobs": "india_jobs_classified.csv",
         "global_jobs": "global_jobs_classified.csv",
-        "india_skills": "india_skills_extracted.csv",
-        "global_skills": "global_skills_extracted.csv",
+        "summary": "market_summary.csv",
         "comparison": "india_global_skill_comparison.csv",
         "categories": "india_global_category_comparison.csv",
         "common": "common_skills.csv",
-        "specific": "market_specific_skills.csv"
+        "specific": "market_specific_skills.csv",
     }
 
     result = {}
-
     for key, filename in filenames.items():
         path = DATA / filename
-
         if not path.exists():
-            raise FileNotFoundError(f"Missing file: {path}")
-
+            raise FileNotFoundError(f"Missing file: {path.name}")
         result[key] = pd.read_csv(path)
-
     return result
 
 
 try:
     data = load_data()
-except Exception as error:
-    st.error(f"Data loading error: {error}")
+except FileNotFoundError as error:
+    st.error(f"Data loading error: {error}. Run `python run_pipeline.py` first.")
     st.stop()
-
 
 india_jobs = data["india_jobs"]
 global_jobs = data["global_jobs"]
-india_skills = data["india_skills"]
-global_skills = data["global_skills"]
+summary = data["summary"].set_index("market")
 comparison = data["comparison"]
 categories = data["categories"]
 common = data["common"]
@@ -65,48 +50,91 @@ specific = data["specific"]
 
 
 # SIDEBAR
-st.sidebar.title("Navigation")
-st.sidebar.write("Explore the job market datasets.")
+st.sidebar.title("Settings")
+
+basis = st.sidebar.radio(
+    "Measure demand among",
+    ["Tech roles only", "All postings"],
+    help=(
+        "Most postings in both datasets are non-tech roles, and the share "
+        "differs a lot between them. 'Tech roles only' compares like with like."
+    ),
+)
+TECH = basis == "Tech roles only"
+
+# Column names for the selected basis
+PREFIX = {
+    "India": "india_tech" if TECH else "india",
+    "Global": "global_tech" if TECH else "global",
+}
+PCT = {m: f"{p}_demand_pct" for m, p in PREFIX.items()}
+RANK = {m: f"{p}_rank" for m, p in PREFIX.items()}
+GAP = "tech_demand_gap_percentage_points" if TECH else "demand_gap_percentage_points"
+BASIS_LABEL = "% of tech postings" if TECH else "% of all postings"
+
 st.sidebar.markdown("---")
-st.sidebar.write("**India dataset:** 2019")
-st.sidebar.write("**Global dataset:** 2023–2024")
+st.sidebar.write("**India dataset:** Naukri, 2019")
+st.sidebar.write("**Global dataset:** LinkedIn, 2023–2024")
+st.sidebar.caption(
+    "Tech roles: India = tech job title or Naukri 'IT Software' functional "
+    "area; Global = tech job title."
+)
 
 
 # OVERVIEW METRICS
-india_total = india_jobs["uniq_id"].nunique()
-global_total = global_jobs["job_id"].nunique()
-
-india_covered = india_skills["uniq_id"].nunique()
-global_covered = global_skills["job_id"].nunique()
-
-india_coverage = india_covered / india_total * 100
-global_coverage = global_covered / global_total * 100
-
 st.header("Market Overview")
 
 c1, c2, c3, c4 = st.columns(4)
-
-c1.metric("Indian Job Postings", f"{india_total:,}")
-c2.metric("Global Job Postings", f"{global_total:,}")
-c3.metric("India Skill Coverage", f"{india_coverage:.2f}%")
-c4.metric("Global Skill Coverage", f"{global_coverage:.2f}%")
+for col, market in [(c1, "India"), (c2, "Global")]:
+    row = summary.loc[market]
+    col.metric(
+        f"{market} Job Postings",
+        f"{row['postings']:,}",
+        f"{row['tech_postings']:,} tech ({row['tech_postings'] / row['postings']:.1%})",
+        delta_color="off",
+    )
+for col, market in [(c3, "India"), (c4, "Global")]:
+    row = summary.loc[market]
+    if TECH:
+        coverage = row["tech_postings_with_skills"] / row["tech_postings"]
+    else:
+        coverage = row["postings_with_skills"] / row["postings"]
+    col.metric(
+        f"{market} Skill Coverage",
+        f"{coverage:.1%}",
+        help="Postings with at least one detected skill",
+    )
 
 st.markdown("---")
 
 
-# DASHBOARD TABS
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "Market Overview",
-    "Skill Analysis",
-    "Category Comparison",
-    "Market Opportunities",
-    "India Job Analysis"
-])
+def with_market_labels(table, id_col):
+    """Long format with a readable Market column, for grouped bar charts."""
+    long = table.melt(
+        id_vars=id_col,
+        value_vars=[PCT["India"], PCT["Global"]],
+        var_name="Market",
+        value_name="Demand (%)",
+    )
+    long["Market"] = long["Market"].map(
+        {PCT["India"]: "India", PCT["Global"]: "Global"}
+    )
+    return long
+
+
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    [
+        "Market Overview",
+        "Skill Analysis",
+        "Category Comparison",
+        "Market Opportunities",
+        "India Job Analysis",
+    ]
+)
 
 
 # TAB 1: MARKET OVERVIEW
 with tab1:
-
     st.subheader("Job Role Distribution")
 
     india_roles = (
@@ -116,7 +144,6 @@ with tab1:
         .reset_index(name="Job Count")
     )
     india_roles["Market"] = "India"
-
     global_roles = (
         global_jobs["role_category"]
         .value_counts()
@@ -125,284 +152,216 @@ with tab1:
     )
     global_roles["Market"] = "Global"
 
-    role_data = pd.concat(
-        [india_roles, global_roles],
-        ignore_index=True
-    )
-
     fig = px.bar(
-        role_data,
+        pd.concat([india_roles, global_roles], ignore_index=True),
         x="Role",
         y="Job Count",
         color="Market",
         barmode="group",
-        title="Job Distribution by Role Category"
+        title="Job Distribution by Role Category (from job titles)",
     )
-
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.subheader("Skill Extraction Coverage")
 
-    coverage = pd.DataFrame({
-        "Market": ["India", "Global"],
-        "Jobs With Detected Skills": [
-            india_covered, global_covered
-        ],
-        "Jobs Without Detected Skills": [
-            india_total - india_covered,
-            global_total - global_covered
-        ]
-    })
-
-    coverage_long = coverage.melt(
-        id_vars="Market",
-        var_name="Skill Detection",
-        value_name="Jobs"
+    total_col = "tech_postings" if TECH else "postings"
+    with_col = "tech_postings_with_skills" if TECH else "postings_with_skills"
+    coverage = pd.DataFrame(
+        {
+            "Market": ["India", "Global"],
+            "Jobs With Detected Skills": [
+                summary.loc[m, with_col] for m in ["India", "Global"]
+            ],
+            "Jobs Without Detected Skills": [
+                summary.loc[m, total_col] - summary.loc[m, with_col]
+                for m in ["India", "Global"]
+            ],
+        }
     )
-
     fig = px.bar(
-        coverage_long,
+        coverage.melt(id_vars="Market", var_name="Skill Detection", value_name="Jobs"),
         x="Market",
         y="Jobs",
         color="Skill Detection",
         barmode="stack",
-        title="Skill Extraction Coverage"
+        title=f"Skill Extraction Coverage ({basis.lower()})",
     )
-
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 # TAB 2: SKILL ANALYSIS
 with tab2:
+    st.subheader("Top Skills")
 
-    st.subheader("Top Skills Across Markets")
+    market = st.selectbox("Select Market", ["India", "Global"])
+    top_n = st.slider("Number of Skills", 5, 30, 15)
 
-    market = st.selectbox(
-        "Select Market",
-        ["India", "Global"]
-    )
-
-    top_n = st.slider(
-        "Number of Skills",
-        5, 30, 15
-    )
-
-    demand_column = (
-        "india_demand_pct"
-        if market == "India"
-        else "global_demand_pct"
-    )
-
-    top_skills = comparison.nlargest(
-        top_n, demand_column
-    )
-
+    top_skills = comparison.nlargest(top_n, PCT[market])
     fig = px.bar(
-        top_skills.sort_values(demand_column),
-        x=demand_column,
+        top_skills.sort_values(PCT[market]),
+        x=PCT[market],
         y="skill_name",
         orientation="h",
-        title=f"Top {top_n} Skills in {market}",
-        labels={
-            demand_column: "Job Demand (%)",
-            "skill_name": "Skill"
-        }
+        title=f"Top {top_n} Skills in {market} ({BASIS_LABEL})",
+        labels={PCT[market]: f"Demand ({BASIS_LABEL})", "skill_name": "Skill"},
     )
-
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.subheader("India vs Global Skill Demand")
-
-    selected = comparison.nlargest(
-        15, "india_demand_pct"
-    )
-
-    selected = selected.melt(
-        id_vars="skill_name",
-        value_vars=[
-            "india_demand_pct",
-            "global_demand_pct"
-        ],
-        var_name="Market",
-        value_name="Demand (%)"
-    )
-
-    selected["Market"] = selected["Market"].map({
-        "india_demand_pct": "India",
-        "global_demand_pct": "Global"
-    })
-
     fig = px.bar(
-        selected,
+        with_market_labels(comparison.nlargest(15, PCT["India"]), "skill_name"),
         x="skill_name",
         y="Demand (%)",
         color="Market",
         barmode="group",
-        title="Skill Demand Comparison"
+        title=f"Top 15 Indian Skills Compared ({BASIS_LABEL})",
+        labels={"skill_name": "Skill"},
     )
-
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.subheader("Detailed Skill Comparison")
-
+    st.caption(
+        "Rank 1 = most demanded skill in that market. Ranks compare more fairly "
+        "than percentages, because India skills come from structured tags and "
+        "global skills from free-text descriptions."
+    )
     st.dataframe(
-        comparison[[
-            "skill_name",
-            "india_demand_pct",
-            "global_demand_pct",
-            "demand_gap_percentage_points",
-            "market_presence"
-        ]].sort_values(
-            "india_demand_pct",
-            ascending=False
+        comparison[
+            [
+                "skill_name",
+                RANK["India"],
+                RANK["Global"],
+                PCT["India"],
+                PCT["Global"],
+                GAP,
+                "market_presence",
+            ]
+        ]
+        .sort_values(PCT["India"], ascending=False)
+        .rename(
+            columns={
+                "skill_name": "Skill",
+                RANK["India"]: "India Rank",
+                RANK["Global"]: "Global Rank",
+                PCT["India"]: "India %",
+                PCT["Global"]: "Global %",
+                GAP: "Gap (pp)",
+                "market_presence": "Detected In",
+            }
         ),
-        use_container_width=True,
-        hide_index=True
+        width="stretch",
+        hide_index=True,
     )
 
 
 # TAB 3: CATEGORY COMPARISON
 with tab3:
-
     st.subheader("Demand by Skill Category")
 
     view = st.radio(
-        "Select View",
-        ["India vs Global", "India", "Global"],
-        horizontal=True
+        "Select View", ["India vs Global", "India", "Global"], horizontal=True
     )
 
-    if view == "India":
-
-        category_data = categories.sort_values(
-            "india_demand_pct"
-        )
-
+    if view == "India vs Global":
         fig = px.bar(
-            category_data,
-            x="india_demand_pct",
-            y="skill_category",
-            orientation="h",
-            title="Indian Skill Category Demand"
-        )
-
-    elif view == "Global":
-
-        category_data = categories.sort_values(
-            "global_demand_pct"
-        )
-
-        fig = px.bar(
-            category_data,
-            x="global_demand_pct",
-            y="skill_category",
-            orientation="h",
-            title="Global Skill Category Demand"
-        )
-
-    else:
-
-        category_data = categories.melt(
-            id_vars="skill_category",
-            value_vars=[
-                "india_demand_pct",
-                "global_demand_pct"
-            ],
-            var_name="Market",
-            value_name="Demand (%)"
-        )
-
-        category_data["Market"] = category_data["Market"].map({
-            "india_demand_pct": "India",
-            "global_demand_pct": "Global"
-        })
-
-        fig = px.bar(
-            category_data,
+            with_market_labels(categories, "skill_category"),
             x="skill_category",
             y="Demand (%)",
             color="Market",
             barmode="group",
-            title="India vs Global Category Demand"
+            title=f"India vs Global Category Demand ({BASIS_LABEL})",
+            labels={"skill_category": "Category"},
         )
-
-    st.plotly_chart(fig, use_container_width=True)
+    else:
+        fig = px.bar(
+            categories.sort_values(PCT[view]),
+            x=PCT[view],
+            y="skill_category",
+            orientation="h",
+            title=f"{view} Skill Category Demand ({BASIS_LABEL})",
+            labels={PCT[view]: f"Demand ({BASIS_LABEL})", "skill_category": "Category"},
+        )
+    st.plotly_chart(fig, width="stretch")
 
     st.subheader("Category Demand Gap")
-
-    gap_data = categories.sort_values(
-        "demand_gap_percentage_points"
-    )
-
     fig = px.bar(
-        gap_data,
-        x="demand_gap_percentage_points",
+        categories.sort_values(GAP),
+        x=GAP,
         y="skill_category",
         orientation="h",
-        title="India vs Global Demand Gap",
-        labels={
-            "demand_gap_percentage_points": "Percentage Points",
-            "skill_category": "Category"
-        }
+        title="India minus Global (percentage points)",
+        labels={GAP: "Percentage Points", "skill_category": "Category"},
     )
-
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.dataframe(
-        categories,
-        use_container_width=True,
-        hide_index=True
+        categories[
+            [
+                "skill_category",
+                RANK["India"],
+                RANK["Global"],
+                PCT["India"],
+                PCT["Global"],
+                GAP,
+            ]
+        ]
+        .sort_values(RANK["India"])
+        .rename(
+            columns={
+                "skill_category": "Category",
+                RANK["India"]: "India Rank",
+                RANK["Global"]: "Global Rank",
+                PCT["India"]: "India %",
+                PCT["Global"]: "Global %",
+                GAP: "Gap (pp)",
+            }
+        ),
+        width="stretch",
+        hide_index=True,
     )
 
 
 # TAB 4: MARKET OPPORTUNITIES
 with tab4:
-
     st.subheader("Common Skills Across Both Markets")
-
     st.metric("Common Skills", len(common))
-
     st.dataframe(
-        common[[
-            "skill_name",
-            "india_demand_pct",
-            "global_demand_pct"
-        ]].sort_values(
-            "india_demand_pct",
-            ascending=False
+        common[["skill_name", PCT["India"], PCT["Global"]]]
+        .sort_values(PCT["India"], ascending=False)
+        .rename(
+            columns={
+                "skill_name": "Skill",
+                PCT["India"]: "India %",
+                PCT["Global"]: "Global %",
+            }
         ),
-        use_container_width=True,
-        hide_index=True
+        width="stretch",
+        hide_index=True,
     )
 
     st.markdown("---")
-
     st.subheader("Market-Specific Detected Skills")
 
-    india_only = specific[
-        specific["market_presence"] == "India Only"
-    ]
-
-    global_only = specific[
-        specific["market_presence"] == "Global Only"
-    ]
-
     left, right = st.columns(2)
-
     with left:
         st.write("India Only")
         st.dataframe(
-            india_only[["skill_name", "india_demand_pct"]],
-            use_container_width=True,
-            hide_index=True
+            specific.loc[
+                specific["market_presence"] == "India Only",
+                ["skill_name", PCT["India"]],
+            ].rename(columns={"skill_name": "Skill", PCT["India"]: "India %"}),
+            width="stretch",
+            hide_index=True,
         )
-
     with right:
         st.write("Global Only")
         st.dataframe(
-            global_only[["skill_name", "global_demand_pct"]],
-            use_container_width=True,
-            hide_index=True
+            specific.loc[
+                specific["market_presence"] == "Global Only",
+                ["skill_name", PCT["Global"]],
+            ].rename(columns={"skill_name": "Skill", PCT["Global"]: "Global %"}),
+            width="stretch",
+            hide_index=True,
         )
 
     st.info(
@@ -413,11 +372,9 @@ with tab4:
 
 # TAB 5: INDIA JOB ANALYSIS
 with tab5:
-
     st.subheader("Indian Job Market Analysis")
 
     if "location" in india_jobs.columns:
-
         locations = (
             india_jobs["location"]
             .dropna()
@@ -427,71 +384,47 @@ with tab5:
             .rename_axis("Location")
             .reset_index(name="Job Count")
         )
-
         fig = px.bar(
             locations.sort_values("Job Count"),
             x="Job Count",
             y="Location",
             orientation="h",
-            title="Top 15 Job Locations in India"
+            title="Top 15 Job Locations in India",
         )
-
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     st.subheader("Explore Indian Job Postings")
 
-    roles = sorted(
-        india_jobs["role_category_standard"]
-        .dropna()
-        .unique()
-        .tolist()
-    )
+    roles = sorted(india_jobs["role_category_standard"].dropna().unique().tolist())
+    selected_role = st.selectbox("Filter by Job Category", ["All"] + roles)
 
-    selected_role = st.selectbox(
-        "Filter by Job Category",
-        ["All"] + roles
-    )
-
-    filtered = india_jobs.copy()
-
+    filtered = india_jobs
     if selected_role != "All":
-        filtered = filtered[
-            filtered["role_category_standard"] == selected_role
-        ]
+        filtered = india_jobs[india_jobs["role_category_standard"] == selected_role]
 
     st.metric("Matching Job Postings", f"{len(filtered):,}")
 
     display_columns = [
-        col for col in [
+        col
+        for col in [
             "job_title",
             "role_category_standard",
             "location",
             "job_experience_required",
             "job_salary",
-            "manual_review"
+            "manual_review",
         ]
         if col in filtered.columns
     ]
-
-    st.dataframe(
-        filtered[display_columns].head(500),
-        use_container_width=True,
-        hide_index=True
-    )
-
+    st.dataframe(filtered[display_columns].head(500), width="stretch", hide_index=True)
     st.caption("Showing a maximum of 500 job postings.")
 
 
 # FOOTER
 st.markdown("---")
-
+st.caption("Job Market Intelligence & Skill Gap Analyzer | Academic Portfolio Project")
 st.caption(
-    "Job Market Intelligence & Skill Gap Analyzer | "
-    "Academic Portfolio Project"
-)
-
-st.caption(
-    "India dataset: 2019 | Global dataset: 2023–2024. "
-    "Classification is rule-based and skill extraction "
-    "depends on available source data."
+    "India dataset: Naukri 2019 | Global dataset: LinkedIn 2023–2024. "
+    "Classification is rule-based; India skills come from structured tags and "
+    "global skills from free-text descriptions."
 )

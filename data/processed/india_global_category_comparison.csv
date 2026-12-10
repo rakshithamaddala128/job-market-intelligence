@@ -1,15 +1,15 @@
-skill_category,india_jobs,global_jobs,india_demand_pct,global_demand_pct,demand_gap_percentage_points
-AI & Machine Learning,266.0,2445,0.9,1.97,-1.07
-Cloud & Infrastructure,125.0,1481,0.42,1.2,-0.78
-Cybersecurity,0.0,83,0.0,0.07,-0.07
-Data Analytics,1089.0,20987,3.7,16.95,-13.25
-Data Engineering & Cloud,640.0,5873,2.18,4.74,-2.56
-Databases,2497.0,5586,8.49,4.51,3.98
-Developer Tools,486.0,2626,1.65,2.12,-0.47
-IT Support,1566.0,9510,5.32,7.68,-2.36
-Networking,817.0,2736,2.78,2.21,0.57
-Operating Systems,476.0,2820,1.62,2.28,-0.66
-Professional Competencies,1511.0,15043,5.14,12.15,-7.01
-Programming,4038.0,7305,13.73,5.9,7.83
-Systems Administration,132.0,760,0.45,0.61,-0.16
-Web Development,1868.0,2866,6.35,2.31,4.04
+skill_category,india_job_count,india_demand_pct,global_job_count,global_demand_pct,india_tech_job_count,india_tech_demand_pct,global_tech_job_count,global_tech_demand_pct,india_rank,global_rank,india_tech_rank,global_tech_rank,demand_gap_percentage_points,tech_demand_gap_percentage_points
+AI & Machine Learning,266,0.9,2445,1.97,228,2.02,1127,12.53,11,11,11,9,-1.07,-10.51
+Cloud & Infrastructure,125,0.42,1481,1.2,98,0.87,545,6.06,13,12,13,12,-0.78,-5.19
+Cybersecurity,0,0.0,83,0.07,0,0.0,33,0.37,,14,,14,-0.07,-0.37
+Data Analytics,1089,3.7,20987,16.95,403,3.57,2068,22.99,6,1,9,5,-13.25,-19.42
+Data Engineering & Cloud,640,2.18,5873,4.74,608,5.39,3243,36.05,8,5,6,2,-2.56,-30.66
+Databases,2497,8.49,5586,4.51,2377,21.06,3033,33.71,2,6,2,3,3.98,-12.65
+Developer Tools,486,1.65,2626,2.12,475,4.21,1703,18.93,9,10,8,7,-0.47,-14.72
+IT Support,1566,5.32,9510,7.68,660,5.85,1797,19.97,4,3,5,6,-2.36,-14.12
+Networking,817,2.78,2736,2.21,502,4.45,1025,11.39,7,9,7,10,0.57,-6.94
+Operating Systems,476,1.62,2820,2.28,393,3.48,712,7.91,10,8,10,11,-0.66,-4.43
+Professional Competencies,1511,5.14,15043,12.15,1086,9.62,2835,31.51,5,2,4,4,-7.01,-21.89
+Programming,4046,13.75,7305,5.9,3863,34.23,4122,45.82,1,4,1,1,7.85,-11.59
+Systems Administration,132,0.45,760,0.61,122,1.08,344,3.82,12,13,12,13,-0.16,-2.74
+Web Development,1953,6.64,2920,2.36,1803,15.98,1426,15.85,3,7,3,8,4.28,0.13
