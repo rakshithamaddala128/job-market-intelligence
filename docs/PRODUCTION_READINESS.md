@@ -23,14 +23,15 @@ not apply.
   per-market ranks; dashboard switch defaults to tech postings. Logic in
   `compare_markets.py` has unit tests.
 - `use_container_width` replaced with `width="stretch"` in `app.py`.
+- Dashboard has an "About the Data" tab (sources, definitions, method,
+  limitations) with figures computed from the data, and a pointer to it
+  under the title.
 - Dashboard errors show file names only, not local paths.
 
 ## Pending
 
 - [ ] Skill extraction counts skills mentioned only in company "About us"
       text.
-- [ ] Make India and global skill extraction comparable, or keep documenting
-      the difference (ranks reduce, but do not remove, the bias).
 - [ ] Extend Ruff and tests to the remaining pipeline scripts
       (`clean_data`, `classify_india_roles`, `extract_india_skills`, etc.).
 - [ ] Set up gitleaks (pre-commit secret scanning); not installed yet.
@@ -41,4 +42,7 @@ not apply.
 
 ## Accepted risks
 
-- None yet.
+- India and global skills are detected differently (structured tags vs free
+  text) because the Naukri dataset has no job descriptions. This cannot be
+  fixed with the current data; it is mitigated by comparing ranks and
+  documented in the README and the dashboard's "About the Data" tab.

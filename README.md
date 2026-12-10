@@ -121,7 +121,7 @@ These findings describe the available datasets, not the entire job market.
 
 ## 🖥️ Interactive Dashboard Features
 
-The Streamlit dashboard contains five main sections:
+The Streamlit dashboard contains six sections:
 
 A sidebar switch measures demand among **tech postings** (default) or **all postings**.
 
@@ -130,6 +130,7 @@ A sidebar switch measures demand among **tech postings** (default) or **all post
 3. **Category Comparison** – India vs global demand by skill category, with the demand gap in percentage points.
 4. **Market Opportunities** – Skills detected in both markets, and skills detected in only one dataset.
 5. **India Job Analysis** – Top job locations and a filterable table of Indian job postings by role category.
+6. **About the Data** – Sources, definitions, method and limitations, with figures read from the data.
 
 ---
 

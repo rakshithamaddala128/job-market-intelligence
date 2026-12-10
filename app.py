@@ -10,6 +10,10 @@ DATA = Path(__file__).resolve().parent / "data" / "processed"
 
 st.title("📊 Job Market Intelligence & Skill Gap Analyzer")
 st.markdown("### Comparative Analysis of Indian and Global IT Job Markets")
+st.caption(
+    "The two datasets differ in year, source and how skills were detected. "
+    "Read the **About the Data** tab before drawing conclusions."
+)
 
 
 # LOAD DATA
@@ -122,13 +126,14 @@ def with_market_labels(table, id_col):
     return long
 
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
     [
         "Market Overview",
         "Skill Analysis",
         "Category Comparison",
         "Market Opportunities",
         "India Job Analysis",
+        "About the Data",
     ]
 )
 
@@ -418,6 +423,78 @@ with tab5:
     ]
     st.dataframe(filtered[display_columns].head(500), width="stretch", hide_index=True)
     st.caption("Showing a maximum of 500 job postings.")
+
+
+# TAB 6: ABOUT THE DATA
+with tab6:
+    india, glob = summary.loc["India"], summary.loc["Global"]
+    tech_cov = {
+        m: summary.loc[m, "tech_postings_with_skills"] / summary.loc[m, "tech_postings"]
+        for m in ["India", "Global"]
+    }
+    review_count = (
+        int(india_jobs["manual_review"].sum()) if "manual_review" in india_jobs else 0
+    )
+
+    st.subheader("Data Sources")
+    st.markdown(
+        f"""
+| | India | Global |
+|---|---|---|
+| Source | Naukri.com job postings | LinkedIn job postings |
+| Period | July–August 2019 | 2023–2024 |
+| Postings (after cleaning) | {india["postings"]:,} | {glob["postings"]:,} |
+| Tech postings | {india["tech_postings"]:,} ({india["tech_postings"] / india["postings"]:.1%}) | {glob["tech_postings"]:,} ({glob["tech_postings"] / glob["postings"]:.1%}) |
+| Skills detected from | Structured skill tags | Free-text job descriptions |
+"""
+    )
+
+    st.subheader("How the Numbers Are Made")
+    st.markdown(
+        f"""
+- **Roles** are assigned from job titles with keyword rules (Software
+  Development, Data Analytics, AI & Machine Learning, IT & Infrastructure,
+  Quality Assurance, or Other).
+- **Tech postings.** India: a tech job title, or Naukri lists the posting
+  under an "IT Software" functional area. Global: a tech job title.
+- **Skills** come from a list of {len(comparison)} skills with aliases. India
+  postings are matched exactly against their skill tags. Global postings are
+  matched as whole words in the description, with extra rules for skill
+  names that are also ordinary words (e.g. "excel in a fast-paced team",
+  "networking events", "Palo Alto, CA").
+- **Demand %** = postings mentioning a skill ÷ postings in the selected
+  group (tech postings or all postings).
+- **Rank** = position of a skill within its own market (1 = most demanded).
+"""
+    )
+
+    st.subheader("Limitations")
+    st.markdown(
+        f"""
+- **Compare ranks, not raw percentages.** Long global descriptions mention
+  far more skills than short Indian tag lists: {tech_cov["Global"]:.0%} of
+  global tech postings have a detected skill, against {tech_cov["India"]:.0%}
+  in India. Global percentages therefore run higher across the board.
+- **Different years.** Differences such as cloud skills ranking higher
+  globally may partly reflect change between 2019 and 2023–24, not only
+  differences between markets.
+- **Different tech definitions.** LinkedIn has no functional-area field, so
+  global tech postings rely on titles alone and may miss tech roles with
+  generic titles.
+- **Rule-based classification.** {review_count:,} Indian postings have
+  uncertain titles and are flagged for manual review (see the India Job
+  Analysis tab).
+- **Free-text matching is not perfect.** Some non-skill uses of words remain,
+  and skills mentioned only in a company's "About us" text still count.
+- **Limited skill list.** Skills outside the list (for example Angular) are
+  not measured.
+- **Detected in one dataset only** does not mean a skill is absent from the
+  other market.
+
+These are observations about two datasets, not a measurement of today's job
+market.
+"""
+    )
 
 
 # FOOTER
