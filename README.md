@@ -47,10 +47,11 @@ The project uses two job market datasets:
 | Programming | Python |
 | Data Processing | Pandas, NumPy |
 | Data Analysis | Exploratory Data Analysis |
-| Visualization | Matplotlib, Seaborn, Plotly |
+| Text Processing | Rule-based role classification, taxonomy-based skill extraction (regex) |
+| Visualization | Plotly, Matplotlib |
 | Dashboard | Streamlit |
-| Machine Learning | Scikit-learn |
-| Development | VS Code, Jupyter Notebook |
+| Testing & Linting | pytest, Ruff |
+| Development | VS Code |
 | Version Control | Git, GitHub |
 
 ---
@@ -108,4 +109,157 @@ The Streamlit dashboard contains five main sections:
 
 1. **Market Overview** – Overall comparison of Indian and global job postings.
 2. **Skill Analysis** – Exploration of in-demand technical skills.
-3. **
+3. **Category Comparison** – India vs global demand by skill category, with the demand gap in percentage points.
+4. **Market Opportunities** – Skills detected in both markets, and skills detected in only one dataset.
+5. **India Job Analysis** – Top job locations and a filterable table of Indian job postings by role category.
+
+---
+
+## 🧪 Methodology
+
+### 1. Data Cleaning
+- Removed duplicate postings (`uniq_id` for India, `job_id` for global).
+- Dropped postings with a missing title or location (and, for global, a missing description).
+- Standardized column names and trimmed text fields.
+
+### 2. Job Role Classification
+- Rule-based classification of job titles into: Software Development, Data Analytics, AI & Machine Learning, IT & Infrastructure, Quality Assurance, and Other.
+- Keywords must start at a word boundary, so short keywords such as "it manager" do not match inside unrelated titles such as "Audit Manager" or "Credit Manager".
+- Uncertain Indian classifications are flagged in a `manual_review` column (5,097 postings).
+
+### 3. Skill Extraction
+- A shared skill taxonomy of 67 skills with categories and aliases ([skill_taxonomy.csv](data/processed/skill_taxonomy.csv)).
+- **India:** skills matched exactly against the structured `key_skills` field of each posting.
+- **Global:** skills matched with regular expressions against the free-text job description.
+
+### 4. Market Comparison
+- Skill demand = number of postings mentioning a skill ÷ total postings in that dataset.
+- Identified skills detected in both datasets and skills detected in only one.
+- Compared demand across skill categories.
+
+### Category Demand (share of all postings)
+
+| Skill Category | India | Global |
+|---|---:|---:|
+| Programming | 13.73% | 5.90% |
+| Databases | 8.49% | 4.51% |
+| Web Development | 6.35% | 2.70% |
+| Data Analytics | 3.70% | 18.64% |
+| Professional Competencies | 5.14% | 12.28% |
+| AI & Machine Learning | 0.90% | 1.97% |
+
+---
+
+## ⚠️ Limitations
+
+- **Different time periods:** the Indian dataset is from 2019; the global dataset is from 2023–2024.
+- **Different extraction methods:** Indian skills come from structured skill tags, while global skills come from free-text descriptions. Part of any India vs global gap may reflect this difference rather than real market differences.
+- **Keyword ambiguity in free text:** some skill names are also ordinary words (for example "excel" in "excel in a fast-paced team", or "Palo Alto" as a city). This can inflate global demand for skills such as Excel, which also drives most of the global Data Analytics figure.
+- **All postings as denominator:** most postings in both datasets are non-tech roles (about 81% in India and 93% globally fall under "Other"), so demand percentages are diluted differently in each dataset.
+- **Partial coverage:** skills were detected in 32.35% of Indian and 40.16% of global postings.
+- **Rule-based classification:** role categories come from keyword rules and may misclassify unusual titles.
+- **Market-specific skills:** a skill detected in only one dataset is not necessarily absent from the other market.
+
+Results are dataset-based observations, not a direct measurement of current job-market demand.
+
+---
+
+## 🗂️ Project Structure
+
+```text
+job-market-intelligence/
+├── app.py                     # Streamlit dashboard
+├── data/
+│   ├── raw/                   # Source datasets (not committed, see below)
+│   │   ├── india/
+│   │   └── global/
+│   └── processed/             # Cleaned, classified and comparison CSVs used by the dashboard
+├── src/                       # Data pipeline and exploration scripts
+├── tests/                     # Unit tests
+├── reports/                   # Exported charts and tables
+├── screenshots/               # Dashboard screenshots
+├── requirements.txt           # Dashboard dependencies
+└── requirements-dev.txt       # Test and lint tools
+```
+
+### Main pipeline scripts (run from the project root, in this order)
+
+| Step | Script | Output |
+|---|---|---|
+| 1 | `src/clean_data.py` | `india_jobs_clean.csv`, `global_jobs_clean.csv`, global skills/salaries/industries |
+| 2 | `src/create_skill_taxonomy.py` | `skill_taxonomy.csv` |
+| 3 | `src/classify_india_roles.py` | `india_jobs_classified.csv` |
+| 4 | `src/classify_job_roles.py` | `global_jobs_classified.csv` |
+| 5 | `src/extract_india_skills.py` | `india_skills_extracted.csv`, India demand tables |
+| 6 | `src/extract_skills.py` | `global_skills_extracted.csv` |
+| 7 | `src/compare_markets.py` | comparison, common and market-specific skill tables |
+
+The other scripts in `src/` (`inspect_*`, `validate_*`, `check_*`) were used to explore the data and refine the rules.
+
+Re-running the pipeline needs the raw datasets in `data/raw/`. The dashboard itself only needs the files already in `data/processed/`.
+
+---
+
+## 🚀 How to Run the Project
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/rakshithamaddala128/job-market-intelligence.git
+cd job-market-intelligence
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Run the dashboard
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL shown in the terminal, usually `http://localhost:8501`.
+
+### 5. Run the tests (optional)
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest
+python -m ruff check src/classify_job_roles.py tests/
+```
+
+---
+
+## 🔮 Future Improvements
+
+- Use the same skill extraction method for both markets.
+- Reduce false positives for ambiguous skill names in free-text descriptions.
+- Report skill demand among tech roles only, alongside all postings.
+- Add a single command to run the full pipeline.
+- Integrate more recent job market datasets.
+- Add salary trend analysis.
+
+---
+
+**Project Type:** Data Analytics / Business Intelligence · **Domain:** Job Market Analytics and Skill Gap Analysis · **Interface:** Streamlit Interactive Dashboard

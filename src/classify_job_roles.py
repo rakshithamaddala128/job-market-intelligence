@@ -1,30 +1,50 @@
+"""Classify global (LinkedIn) job titles into standard role categories.
+
+Rules are checked in this order:
+1. OVERRIDES: exact phrases for titles that a general rule would get wrong.
+2. ROLE_KEYWORDS: categories in dictionary order, first match wins.
+
+Keywords must start at a word boundary, so "it manager" matches "IT Manager"
+but not "Audit Manager" or "Credit Manager". A few word endings are allowed
+(see ALLOWED_SUFFIX).
+"""
+
+import re
+from pathlib import Path
 
 import pandas as pd
 
-jobs = pd.read_csv(
-    "data/processed/global_jobs_clean.csv",
-    usecols=["job_id", "title"]
-)
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+DATA = PROJECT_DIR / "data" / "processed"
+INPUT_FILE = DATA / "global_jobs_clean.csv"
+OUTPUT_FILE = DATA / "global_jobs_classified.csv"
 
-jobs["title_clean"] = (
-    jobs["title"]
-    .str.lower()
-    .str.strip()
-)
+DEFAULT_CATEGORY = "Other"
 
-role_keywords = {
+# Checked before ROLE_KEYWORDS. Use for titles where a keyword from an
+# earlier category would otherwise win, e.g. "data engineer" (Data Analytics)
+# would capture "cybersecurity data engineer".
+OVERRIDES = {
+    "pl/sql developer": "Software Development",
+    "pl sql developer": "Software Development",
+    "product compliance qa engineer": "Other",
+    "cybersecurity data engineer": "IT & Infrastructure",
+    "servicenow technical business systems analyst": "IT & Infrastructure",
+}
+
+ROLE_KEYWORDS = {
     "AI & Machine Learning": [
         "machine learning",
         "ml engineer",
         "ai engineer",
+        "genai engineer",
         "ai/ml",
         "artificial intelligence",
         "deep learning",
         "data scientist",
         "nlp engineer",
-        "computer vision"
+        "computer vision",
     ],
-
     "Data Analytics": [
         "data analyst",
         "business analyst",
@@ -49,9 +69,9 @@ role_keywords = {
         "sas developer",
         "big data developer",
         "big data engineer",
-        "lead big data engineer"
+        "bigdata engineer",
+        "nosql developer",
     ],
-
     "Software Development": [
         "software engineer",
         "software development engineer",
@@ -92,13 +112,8 @@ role_keywords = {
         "flutter developer",
         "golang developer",
         "software architect",
-        "pl/sql developer",
-        "oracle pl/sql developer"
     ],
-
     "IT & Infrastructure": [
-        "cybersecurity data engineer",
-        "servicenow technical business systems analyst",
         "technical project manager",
         "technical program manager",
         "chief technology officer",
@@ -139,9 +154,8 @@ role_keywords = {
         "data center technician",
         "datacenter technician",
         "it project manager",
-        "it manager"
+        "it manager",
     ],
-
     "Quality Assurance": [
         "software quality assurance",
         "software qa",
@@ -155,59 +169,74 @@ role_keywords = {
         "software test engineer",
         "test engineer - software",
         "selenium tester",
-        "tosca automation engineer"
-    ]
+        "tosca automation engineer",
+    ],
 }
 
 
+# Word endings allowed after a keyword, so "software engineer" also matches
+# "software engineering manager", "data scientist" matches "data scientists",
+# "technical lead" matches "technical leader", "software architect" matches
+# "software architecture". An optional plural "s" may follow ("supporters").
+ALLOWED_SUFFIX = r"(?:ing|er|ure)?s?"
+
+
+def keyword_pattern(keyword):
+    """Compile a whole-word pattern for a lowercase keyword.
+
+    The keyword must start at a word boundary, so "it manager" does not match
+    inside "audit manager". A boundary is only required on a side that
+    starts/ends with a letter or digit, so ".net developer" still matches
+    inside "asp.net developer".
+    """
+    left = r"(?<![a-z0-9])" if keyword[0].isalnum() else ""
+    right = ALLOWED_SUFFIX + r"(?![a-z0-9])" if keyword[-1].isalnum() else ""
+    return re.compile(left + re.escape(keyword) + right)
+
+
+_OVERRIDE_RULES = [
+    (keyword_pattern(phrase), category) for phrase, category in OVERRIDES.items()
+]
+
+_CATEGORY_RULES = [
+    (category, [keyword_pattern(k) for k in keywords])
+    for category, keywords in ROLE_KEYWORDS.items()
+]
+
+
 def classify_role(title):
-
+    """Return the standard role category for a job title."""
     if pd.isna(title):
-        return "Other"
+        return DEFAULT_CATEGORY
 
-    title = title.lower().strip()
+    title = str(title).lower().strip()
 
-    if "pl/sql developer" in title or "pl sql developer" in title:
-        return "Software Development"
+    for pattern, category in _OVERRIDE_RULES:
+        if pattern.search(title):
+            return category
 
-    if "product compliance qa engineer" in title:
-        return "Other"
+    for category, patterns in _CATEGORY_RULES:
+        if any(p.search(title) for p in patterns):
+            return category
 
-    for category, keywords in role_keywords.items():
-
-        for keyword in keywords:
-
-            if keyword in title:
-                return category
-
-    return "Other"
+    return DEFAULT_CATEGORY
 
 
-jobs["role_category"] = jobs["title_clean"].apply(classify_role)
+def main():
+    jobs = pd.read_csv(INPUT_FILE, usecols=["job_id", "title"])
+
+    jobs["title_clean"] = jobs["title"].str.lower().str.strip()
+    jobs["role_category"] = jobs["title_clean"].apply(classify_role)
+
+    print("\nTOTAL JOB POSTINGS:", len(jobs))
+    print("\nROLE CATEGORY COUNTS:")
+    print(jobs["role_category"].value_counts())
+
+    jobs.to_csv(OUTPUT_FILE, index=False)
+
+    print("\nCLASSIFICATION COMPLETED")
+    print("Saved file:", OUTPUT_FILE)
 
 
-print("\nTOTAL JOB POSTINGS:", len(jobs))
-
-print("\nROLE CATEGORY COUNTS:")
-print(jobs["role_category"].value_counts())
-
-print("\nSAMPLE CLASSIFIED JOBS:")
-
-for category in role_keywords:
-
-    print("\n", category)
-
-    print(
-        jobs[jobs["role_category"] == category]["title"]
-        .drop_duplicates()
-        .head(25)
-        .to_string(index=False)
-    )
-
-
-output_path = "data/processed/global_jobs_classified.csv"
-
-jobs.to_csv(output_path, index=False)
-
-print("\nCLASSIFICATION COMPLETED")
-print("Saved file:", output_path)
+if __name__ == "__main__":
+    main()
