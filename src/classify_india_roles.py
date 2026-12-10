@@ -1,7 +1,7 @@
-
-import pandas as pd
 import re
 from pathlib import Path
+
+import pandas as pd
 
 INPUT_FILE = Path("data/processed/india_jobs_clean.csv")
 OUTPUT_FILE = Path("data/processed/india_jobs_classified.csv")
@@ -40,7 +40,7 @@ AI_PATTERNS = [
     r"\bmachine learning.*consultant\b",
     r"\bautomation solution architect.*machine learning\b",
     r"\bprincipal machine learning\b",
-    r"\bproduct development engineer.*machine learning\b"
+    r"\bproduct development engineer.*machine learning\b",
 ]
 
 QA_PATTERNS = [
@@ -67,7 +67,7 @@ QA_PATTERNS = [
     r"\btest automation\b",
     r"\btesting analyst\b",
     r"\bsdet\b",
-    r"\bpenetration testing\b"
+    r"\bpenetration testing\b",
 ]
 
 INFRA_PATTERNS = [
@@ -127,7 +127,7 @@ INFRA_PATTERNS = [
     r"\bnetwork jobs\b",
     r"\bcisco voice engineer\b",
     r"\bcompiler support engineer\b",
-    r"\btfs admin\b"
+    r"\btfs admin\b",
 ]
 
 ANALYTICS_PATTERNS = [
@@ -171,7 +171,7 @@ ANALYTICS_PATTERNS = [
     r"\bdata modelling\b",
     r"\bdata modeling\b",
     r"\bdata analysis\b",
-    r"\bdata analysis.*reporting\b"
+    r"\bdata analysis.*reporting\b",
 ]
 
 SOFTWARE_PATTERNS = [
@@ -263,7 +263,7 @@ SOFTWARE_PATTERNS = [
     r"\bsenior programmer\b",
     r"\bprogrammer(s)?\b",
     r"\btrainee software engineer(s)?\b",
-    r"\bsoftware testing tool developer\b"
+    r"\bsoftware testing tool developer\b",
 ]
 
 
@@ -273,69 +273,77 @@ def classify_job(row):
     role = clean_text(row.get("role_category", ""))
 
     metadata = f"{functional} {role}"
-    combined = f"{title} {metadata}"
 
     if not title:
         return "Other", True
 
     # Exclude clearly non-IT job families
-    if matches(title, [
-        r"\bsales\b",
-        r"\bbusiness development\b",
-        r"\bpre[\s-]?sales\b",
-        r"\brecruiter\b",
-        r"\bhr executive\b",
-        r"\baccountant\b",
-        r"\baccounts executive\b",
-        r"\bsecurity guard\b",
-        r"\bmechanical design engineer\b",
-        r"\belevator.*engineer\b",
-        r"\bcnc.*sales\b",
-        r"\bcontent developer\b",
-        r"\binstructional designer\b",
-        r"\bgraphic designer\b",
-        r"\bweb designer\b",
-        r"\bcampaign developer\b",
-        r"\bemail developer\b",
-        r"\bclinical data programmer\b",
-        r"\bcnc programmer\b",
-        r"\bprocess developer\b",
-        r"\bdata entry\b",
-        r"\bcall center\b",
-        r"\bcall centre\b"
-    ]):
+    if matches(
+        title,
+        [
+            r"\bsales\b",
+            r"\bbusiness development\b",
+            r"\bpre[\s-]?sales\b",
+            r"\brecruiter\b",
+            r"\bhr executive\b",
+            r"\baccountant\b",
+            r"\baccounts executive\b",
+            r"\bsecurity guard\b",
+            r"\bmechanical design engineer\b",
+            r"\belevator.*engineer\b",
+            r"\bcnc.*sales\b",
+            r"\bcontent developer\b",
+            r"\binstructional designer\b",
+            r"\bgraphic designer\b",
+            r"\bweb designer\b",
+            r"\bcampaign developer\b",
+            r"\bemail developer\b",
+            r"\bclinical data programmer\b",
+            r"\bcnc programmer\b",
+            r"\bprocess developer\b",
+            r"\bdata entry\b",
+            r"\bcall center\b",
+            r"\bcall centre\b",
+        ],
+    ):
         return "Other", False
 
     # AI and Machine Learning
     if matches(title, AI_PATTERNS):
-        if matches(metadata, [
-            r"\bmedical\b",
-            r"\bclinical\b",
-            r"\bhealthcare\b",
-            r"\bpharmaceutical",
-            r"\bbiotechnology\b",
-            r"\bmedical professional\b"
-        ]):
+        if matches(
+            metadata,
+            [
+                r"\bmedical\b",
+                r"\bclinical\b",
+                r"\bhealthcare\b",
+                r"\bpharmaceutical",
+                r"\bbiotechnology\b",
+                r"\bmedical professional\b",
+            ],
+        ):
             return "Other", True
 
-        if matches(title, [
-            r"\btrainer\b",
-            r"\bprofessor\b",
-            r"\bfaculty\b"
-        ]):
+        if matches(title, [r"\btrainer\b", r"\bprofessor\b", r"\bfaculty\b"]):
             return "Other", True
 
-        if matches(title, [
-            r"\bresearch scholar\b",
-            r"\bdirector\b",
-            r"\bmanager\b",
-            r"\bassociate manager\b"
-        ]):
+        if matches(
+            title,
+            [
+                r"\bresearch scholar\b",
+                r"\bdirector\b",
+                r"\bmanager\b",
+                r"\bassociate manager\b",
+            ],
+        ):
             return "AI & Machine Learning", True
 
         if matches(title, [r"\balgorithm developer\b"]) and not matches(
             title,
-            [r"\bmachine learning\b", r"\bartificial intelligence\b", r"\bdeep learning\b"]
+            [
+                r"\bmachine learning\b",
+                r"\bartificial intelligence\b",
+                r"\bdeep learning\b",
+            ],
         ):
             return "Software Development", False
 
@@ -346,143 +354,142 @@ def classify_job(row):
 
     # Quality Assurance
     if matches(title, QA_PATTERNS):
-        if matches(functional, [
-            r"\bmanufactur",
-            r"\bproduction\b",
-            r"\bmechanical\b"
-        ]) and not matches(title, [
-            r"\bsoftware\b",
-            r"\bautomation test\b",
-            r"\bselenium\b",
-            r"\bmobile app testing\b",
-            r"\btesting of mobile app\b"
-        ]):
+        if matches(
+            functional, [r"\bmanufactur", r"\bproduction\b", r"\bmechanical\b"]
+        ) and not matches(
+            title,
+            [
+                r"\bsoftware\b",
+                r"\bautomation test\b",
+                r"\bselenium\b",
+                r"\bmobile app testing\b",
+                r"\btesting of mobile app\b",
+            ],
+        ):
             return "Other", True
 
         return "Quality Assurance", False
 
     # IT and Infrastructure
     if matches(title, INFRA_PATTERNS):
-        if matches(title, [
-            r"\btechnical support\b",
-            r"\bproduct support\b",
-            r"\bcustomer support\b",
-            r"\binbound technical support\b"
-        ]) and matches(metadata, [
-            r"\bites\b",
-            r"\bbpo\b",
-            r"\bvoice\b",
-            r"\bcustomer service\b"
-        ]) and not matches(title, [
-            r"\bnetwork\b",
-            r"\bserver\b",
-            r"\bdesktop\b",
-            r"\bcloud\b",
-            r"\bdatabase\b",
-            r"\bsystem\b",
-            r"\binfrastructure\b",
-            r"\bsecurity\b",
-            r"\bdevops\b",
-            r"\blinux\b",
-            r"\bwindows\b"
-        ]):
+        if (
+            matches(
+                title,
+                [
+                    r"\btechnical support\b",
+                    r"\bproduct support\b",
+                    r"\bcustomer support\b",
+                    r"\binbound technical support\b",
+                ],
+            )
+            and matches(
+                metadata,
+                [r"\bites\b", r"\bbpo\b", r"\bvoice\b", r"\bcustomer service\b"],
+            )
+            and not matches(
+                title,
+                [
+                    r"\bnetwork\b",
+                    r"\bserver\b",
+                    r"\bdesktop\b",
+                    r"\bcloud\b",
+                    r"\bdatabase\b",
+                    r"\bsystem\b",
+                    r"\binfrastructure\b",
+                    r"\bsecurity\b",
+                    r"\bdevops\b",
+                    r"\blinux\b",
+                    r"\bwindows\b",
+                ],
+            )
+        ):
             return "Other", True
 
-        if matches(title, [
-            r"\btechnical support\b",
-            r"\bproduct support\b",
-            r"\bdesktop engineer\b",
-            r"\bhardware engineer\b"
-        ]):
+        if matches(
+            title,
+            [
+                r"\btechnical support\b",
+                r"\bproduct support\b",
+                r"\bdesktop engineer\b",
+                r"\bhardware engineer\b",
+            ],
+        ):
             return "IT & Infrastructure", True
 
-        if matches(metadata, [
-            r"\bsales\b",
-            r"\bretail sales\b"
-        ]) and not matches(title, [
-            r"\bnetwork\b",
-            r"\bsecurity\b",
-            r"\bdevops\b",
-            r"\bcloud\b",
-            r"\bdatabase\b",
-            r"\badministrator\b"
-        ]):
+        if matches(metadata, [r"\bsales\b", r"\bretail sales\b"]) and not matches(
+            title,
+            [
+                r"\bnetwork\b",
+                r"\bsecurity\b",
+                r"\bdevops\b",
+                r"\bcloud\b",
+                r"\bdatabase\b",
+                r"\badministrator\b",
+            ],
+        ):
             return "Other", True
 
         return "IT & Infrastructure", False
 
     # Data Analytics
     if matches(title, ANALYTICS_PATTERNS):
-        if matches(metadata, [
-            r"\bpre[\s-]?sales\b",
-            r"\bretail sales\b",
-            r"\binstitutional sales\b",
-            r"\bmedical professional\b"
-        ]):
+        if matches(
+            metadata,
+            [
+                r"\bpre[\s-]?sales\b",
+                r"\bretail sales\b",
+                r"\binstitutional sales\b",
+                r"\bmedical professional\b",
+            ],
+        ):
             return "Other", True
 
-        if matches(title, [
-            r"\bmanager\b",
-            r"\bdirector\b",
-            r"\bhead\b",
-            r"\blead\b"
-        ]):
+        if matches(title, [r"\bmanager\b", r"\bdirector\b", r"\bhead\b", r"\blead\b"]):
             return "Data Analytics", True
 
-        if matches(title, [
-            r"\bmis executive\b",
-            r"\bdata analyst\b",
-            r"\bdata analysis\b",
-            r"\bbig data analyst\b"
-        ]) and matches(metadata, [
-            r"\bbpo\b",
-            r"\bites\b",
-            r"\bvoice\b",
-            r"\bcustomer service\b"
-        ]):
+        if matches(
+            title,
+            [
+                r"\bmis executive\b",
+                r"\bdata analyst\b",
+                r"\bdata analysis\b",
+                r"\bbig data analyst\b",
+            ],
+        ) and matches(
+            metadata, [r"\bbpo\b", r"\bites\b", r"\bvoice\b", r"\bcustomer service\b"]
+        ):
             return "Data Analytics", True
 
-        if matches(title, [
-            r"\binformatica administration\b",
-            r"\bdatabase administration\b"
-        ]):
+        if matches(
+            title, [r"\binformatica administration\b", r"\bdatabase administration\b"]
+        ):
             return "IT & Infrastructure", True
 
         return "Data Analytics", False
 
     # Software Development
     if matches(title, SOFTWARE_PATTERNS):
-        if matches(title, [
-            r"\btool developer\b"
-        ]) and matches(title, [
-            r"\barticulate\b",
-            r"\bcaptivate\b"
-        ]):
+        if matches(title, [r"\btool developer\b"]) and matches(
+            title, [r"\barticulate\b", r"\bcaptivate\b"]
+        ):
             return "Other", True
 
-        if matches(title, [
-            r"\bindustrial automation\b",
-            r"\bautomation.*industrial\b"
-        ]):
+        if matches(
+            title, [r"\bindustrial automation\b", r"\bautomation.*industrial\b"]
+        ):
             return "Other", True
 
-        if matches(title, [
-            r"\bsoftware engineer\b",
-            r"\bsoftware engineering\b"
-        ]) and matches(functional, [
-            r"\bengineering design\b",
-            r"\bproduction\b",
-            r"\bmanufacturing\b"
-        ]):
+        if matches(
+            title, [r"\bsoftware engineer\b", r"\bsoftware engineering\b"]
+        ) and matches(
+            functional,
+            [r"\bengineering design\b", r"\bproduction\b", r"\bmanufacturing\b"],
+        ):
             return "Software Development", True
 
-        if matches(title, [
-            r"\bdeveloper\b",
-            r"\bengineer\b"
-        ]) and matches(title, [
-            r"\bui/ux\b",
-            r"\bdesigner\b"
-        ]):
+        if matches(title, [r"\bdeveloper\b", r"\bengineer\b"]) and matches(
+            title, [r"\bui/ux\b", r"\bdesigner\b"]
+        ):
             return "Software Development", True
 
         return "Software Development", False
@@ -523,7 +530,7 @@ def classify_job(row):
         r"\bsoftware\b",
         r"\bplatform\b",
         r"\btrainee\b",
-        r"\bgraduate engineer\b"
+        r"\bgraduate engineer\b",
     ]
 
     return "Other", matches(title, review_patterns)
@@ -557,11 +564,7 @@ def main():
     print(df["manual_review"].value_counts().to_string())
 
     print("\nMANUAL REVIEW PERCENTAGE")
-    print(
-        (df["manual_review"].value_counts(normalize=True) * 100)
-        .round(2)
-        .to_string()
-    )
+    print((df["manual_review"].value_counts(normalize=True) * 100).round(2).to_string())
 
     print(f"\nSaved to: {OUTPUT_FILE}")
 

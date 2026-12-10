@@ -1,5 +1,7 @@
 # 📊 Job Market Intelligence & Skill Gap Analyzer
 
+[![CI](https://github.com/rakshithamaddala128/job-market-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/rakshithamaddala128/job-market-intelligence/actions/workflows/ci.yml)
+
 An interactive data analytics project that compares Indian and global job markets, identifies in-demand technical skills, and analyzes differences in skill demand across job categories.
 
 Built using Python, Pandas, Streamlit, and Plotly.
@@ -207,7 +209,10 @@ job-market-intelligence/
 ├── screenshots/               # Dashboard screenshots
 ├── docs/                      # Production-readiness checklist
 ├── requirements.txt           # Runtime dependencies (pinned)
-└── requirements-dev.txt       # Test and lint tools
+├── requirements-dev.txt       # Test, lint, audit and pre-commit tools
+├── pyproject.toml             # Ruff and pytest settings
+├── .pre-commit-config.yaml    # Checks run before each commit
+└── .github/                   # CI workflow and Dependabot config
 ```
 
 ### Pipeline
@@ -274,13 +279,23 @@ python -m streamlit run app.py
 
 Open the local URL shown in the terminal, usually `http://localhost:8501`.
 
-### 5. Run the tests (optional)
+### 5. Development setup (optional)
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest
-python -m ruff check app.py run_pipeline.py src/classify_job_roles.py src/extract_skills.py src/compare_markets.py tests/
+python -m pre_commit install      # run secret scan, lint and format checks before each commit
+
+python -m pytest                  # tests
+python -m ruff check .            # lint
+python -m ruff format --check .   # formatting
+python -m pip_audit -r requirements.txt -r requirements-dev.txt   # known vulnerabilities
 ```
+
+**Continuous integration:** every push and pull request runs the tests, lint,
+formatting check, a dependency vulnerability audit and a
+[gitleaks](https://github.com/gitleaks/gitleaks) secret scan of the full git
+history ([ci.yml](.github/workflows/ci.yml)). Dependabot proposes weekly
+updates for Python packages and GitHub Actions.
 
 ---
 

@@ -1,7 +1,7 @@
-
-import pandas as pd
 import re
 from pathlib import Path
+
+import pandas as pd
 
 INPUT_FILE = Path("data/processed/india_jobs_classified.csv")
 TAXONOMY_FILE = Path("data/processed/skill_taxonomy.csv")
@@ -53,14 +53,16 @@ def main():
                 skill_name, category = alias_lookup[normalized]
 
                 if skill_name not in job_skills:
-                    records.append({
-                        "uniq_id": job["uniq_id"],
-                        "job_title": job["job_title"],
-                        "role_category_standard": job["role_category_standard"],
-                        "skill_name": skill_name,
-                        "skill_category": category,
-                        "location": job["location"]
-                    })
+                    records.append(
+                        {
+                            "uniq_id": job["uniq_id"],
+                            "job_title": job["job_title"],
+                            "role_category_standard": job["role_category_standard"],
+                            "skill_name": skill_name,
+                            "skill_category": category,
+                            "location": job["location"],
+                        }
+                    )
 
                     job_skills.add(skill_name)
 
@@ -76,16 +78,12 @@ def main():
 
     demand = (
         extracted.groupby(["skill_name", "skill_category"])
-        .agg(
-            job_count=("uniq_id", "nunique")
-        )
+        .agg(job_count=("uniq_id", "nunique"))
         .reset_index()
         .sort_values("job_count", ascending=False)
     )
 
-    demand["demand_percentage"] = (
-        demand["job_count"] / total_jobs * 100
-    ).round(2)
+    demand["demand_percentage"] = (demand["job_count"] / total_jobs * 100).round(2)
 
     demand.to_csv(OUTPUT_DEMAND, index=False)
 
@@ -94,7 +92,7 @@ def main():
         .agg(
             skill_matches=("uniq_id", "size"),
             unique_jobs=("uniq_id", "nunique"),
-            unique_skills=("skill_name", "nunique")
+            unique_skills=("skill_name", "nunique"),
         )
         .reset_index()
         .sort_values("skill_matches", ascending=False)

@@ -27,18 +27,26 @@ not apply.
   limitations) with figures computed from the data, and a pointer to it
   under the title.
 - Dashboard errors show file names only, not local paths.
+- Ruff lint and formatting cover the whole repo (`pyproject.toml`); a full
+  pipeline re-run after formatting produced identical outputs.
+- CI (`.github/workflows/ci.yml`) on every push/PR: lint, format check,
+  tests, `pip-audit`, gitleaks full-history secret scan. Actions pinned to
+  commit SHAs; read-only token.
+- Dependabot weekly updates for pip and GitHub Actions.
+- Pre-commit hooks: detect-secrets (verified to block a fake AWS key),
+  Ruff check and format. `pip-audit`: no known vulnerabilities.
+- Screenshots refreshed.
 
 ## Pending
 
+- [ ] Push to GitHub and confirm the first CI run passes; then protect the
+      `main` branch (require CI to pass, no force-push) in repo settings.
 - [ ] Skill extraction counts skills mentioned only in company "About us"
       text.
-- [ ] Extend Ruff and tests to the remaining pipeline scripts
-      (`clean_data`, `classify_india_roles`, `extract_india_skills`, etc.).
-- [ ] Set up gitleaks (pre-commit secret scanning); not installed yet.
-- [ ] CI (GitHub Actions): lint, tests, `pip-audit`, secret scan.
+- [ ] Unit tests for the remaining pipeline scripts (`clean_data`,
+      `classify_india_roles`, `extract_india_skills`).
 - [ ] Confirm the licences of the Naukri and LinkedIn source datasets allow
       redistributing the processed CSVs; add source links and attribution.
-- [ ] Refresh `screenshots/` after the numbers change.
 
 ## Accepted risks
 
@@ -46,3 +54,7 @@ not apply.
   text) because the Naukri dataset has no job descriptions. This cannot be
   fixed with the current data; it is mitigated by comparing ranks and
   documented in the README and the dashboard's "About the Data" tab.
+- Local secret scanning uses detect-secrets instead of gitleaks, because
+  this machine's Windows Application Control policy blocks the Go toolchain
+  the gitleaks hook needs. `data/` is excluded locally (hex IDs cause false
+  alarms). CI still runs gitleaks over everything, including `data/`.

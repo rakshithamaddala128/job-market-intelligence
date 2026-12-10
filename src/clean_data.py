@@ -1,5 +1,5 @@
-
 from pathlib import Path
+
 import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -35,58 +35,31 @@ global_folder = RAW / "global"
 skills = pd.read_csv(global_folder / "job_skills.csv")
 skill_names = pd.read_csv(global_folder / "skills.csv")
 
-skills_clean = skills.merge(
-    skill_names,
-    on="skill_abr",
-    how="left"
-)
+skills_clean = skills.merge(skill_names, on="skill_abr", how="left")
 
-skills_clean = skills_clean.merge(
-    global_jobs[["job_id"]],
-    on="job_id",
-    how="inner"
-)
+skills_clean = skills_clean.merge(global_jobs[["job_id"]], on="job_id", how="inner")
 
 skills_clean = skills_clean.drop_duplicates()
 
-skills_clean.to_csv(
-    PROCESSED / "global_skills_clean.csv",
-    index=False
-)
+skills_clean.to_csv(PROCESSED / "global_skills_clean.csv", index=False)
 
 salaries = pd.read_csv(global_folder / "salaries.csv")
-salaries_clean = salaries.merge(
-    global_jobs[["job_id"]],
-    on="job_id",
-    how="inner"
-)
+salaries_clean = salaries.merge(global_jobs[["job_id"]], on="job_id", how="inner")
 
-salaries_clean.to_csv(
-    PROCESSED / "global_salaries_clean.csv",
-    index=False
-)
+salaries_clean.to_csv(PROCESSED / "global_salaries_clean.csv", index=False)
 
 industries = pd.read_csv(global_folder / "job_industries.csv")
 industry_names = pd.read_csv(global_folder / "industries.csv")
 
-industries_clean = industries.merge(
-    industry_names,
-    on="industry_id",
-    how="left"
-)
+industries_clean = industries.merge(industry_names, on="industry_id", how="left")
 
 industries_clean = industries_clean.merge(
-    global_jobs[["job_id"]],
-    on="job_id",
-    how="inner"
+    global_jobs[["job_id"]], on="job_id", how="inner"
 )
 
 industries_clean = industries_clean.drop_duplicates()
 
-industries_clean.to_csv(
-    PROCESSED / "global_industries_clean.csv",
-    index=False
-)
+industries_clean.to_csv(PROCESSED / "global_industries_clean.csv", index=False)
 
 print("DATA CLEANING COMPLETED")
 

@@ -1,0 +1,26 @@
+# Checks that run automatically before each commit.
+# Set up once with:  python -m pre_commit install
+#
+# Secret scanning uses detect-secrets (Python) locally, because this
+# machine's Windows Application Control policy blocks the Go toolchain that
+# the gitleaks hook needs. CI still runs gitleaks on the full history.
+#
+# detect-secrets is run with "python -m" because the same policy also blocks
+# the small launcher .exe that pip creates for its command; Python itself is
+# allowed.
+repos:
+  - repo: local
+    hooks:
+      - id: detect-secrets
+        name: Detect secrets
+        language: python
+        additional_dependencies: ["detect-secrets==1.5.0"]
+        entry: python -m detect_secrets.pre_commit_hook --baseline .secrets.baseline
+        # Data CSVs contain many hex IDs that look like secrets.
+        exclude: ^(data/|\.secrets\.baseline$)
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
