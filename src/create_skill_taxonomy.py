@@ -9,12 +9,13 @@ skills = [
     ["Python", "Programming", "Python"],
     ["Java", "Programming", "Java"],
     ["C++", "Programming", "C++"],
-    ["JavaScript", "Programming", "JavaScript"],
+    ["JavaScript", "Programming", "JavaScript|Java Script"],
     ["TypeScript", "Programming", "TypeScript"],
 
     ["HTML", "Web Development", "HTML"],
     ["CSS", "Web Development", "CSS"],
-    ["React", "Web Development", "React"],
+    # Naukri tags React as "React.js", "React JS" or "ReactJS".
+    ["React", "Web Development", "React|React.js|ReactJS|React JS"],
     ["Node.js", "Web Development", "Node.js|Node JS"],
 
     ["SQL", "Databases", "SQL|Structured Query Language"],

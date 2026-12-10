@@ -2,11 +2,11 @@ skill_name,category,aliases
 Python,Programming,Python
 Java,Programming,Java
 C++,Programming,C++
-JavaScript,Programming,JavaScript
+JavaScript,Programming,JavaScript|Java Script
 TypeScript,Programming,TypeScript
 HTML,Web Development,HTML
 CSS,Web Development,CSS
-React,Web Development,React
+React,Web Development,React|React.js|ReactJS|React JS
 Node.js,Web Development,Node.js|Node JS
 SQL,Databases,SQL|Structured Query Language
 MySQL,Databases,MySQL

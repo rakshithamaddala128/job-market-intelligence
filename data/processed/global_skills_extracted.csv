@@ -47,6 +47,7 @@ job_id,title,skill_name,category
 3127577086,Histologist - HT,Excel,Data Analytics
 3127577086,Histologist - HT,Windows,Operating Systems
 3169712432,Salesforce Vlocity Developer,Java,Programming
+3169712432,Salesforce Vlocity Developer,JavaScript,Programming
 3169712432,Salesforce Vlocity Developer,GitHub,Developer Tools
 3184403524,Events & Communications Assistant,Excel,Data Analytics
 3196627399,Marketing & Communications – Content Writer Internship,HTML,Web Development
@@ -1619,6 +1620,7 @@ job_id,title,skill_name,category
 3884439807,"Infrastructure Architect - Modesto, CA",Data Center,Cloud & Infrastructure
 3884439827,Acquisition Logistician Senior,Data Analysis,Data Analytics
 3884439884,React Native developer,Java,Programming
+3884439884,React Native developer,JavaScript,Programming
 3884439884,React Native developer,TypeScript,Programming
 3884439884,React Native developer,React,Web Development
 3884440051,"IT Systems Administrator (Windows, Linux) - Must be US Citizen - Thousand Oaks or El Segundo, CA",Excel,Data Analytics
@@ -1790,6 +1792,7 @@ job_id,title,skill_name,category
 3884441232,Senior UI/UX Engineer (Hybrid),JavaScript,Programming
 3884441232,Senior UI/UX Engineer (Hybrid),HTML,Web Development
 3884441232,Senior UI/UX Engineer (Hybrid),CSS,Web Development
+3884441232,Senior UI/UX Engineer (Hybrid),React,Web Development
 3884441232,Senior UI/UX Engineer (Hybrid),AWS,Data Engineering & Cloud
 3884441232,Senior UI/UX Engineer (Hybrid),Agile,Professional Competencies
 3884441268,Dental Assistant,HTML,Web Development
@@ -2113,6 +2116,7 @@ job_id,title,skill_name,category
 3884497787,Frontend Developer,JavaScript,Programming
 3884497787,Frontend Developer,HTML,Web Development
 3884497787,Frontend Developer,CSS,Web Development
+3884497787,Frontend Developer,React,Web Development
 3884497787,Frontend Developer,Node.js,Web Development
 3884497787,Frontend Developer,Hadoop,Data Engineering & Cloud
 3884497787,Frontend Developer,Git,Developer Tools
@@ -2390,6 +2394,7 @@ job_id,title,skill_name,category
 3884818241,Senior Software Engineer,Java,Programming
 3884818241,Senior Software Engineer,JavaScript,Programming
 3884818241,Senior Software Engineer,TypeScript,Programming
+3884818241,Senior Software Engineer,React,Web Development
 3884818241,Senior Software Engineer,SQL,Databases
 3884818241,Senior Software Engineer,MySQL,Databases
 3884818241,Senior Software Engineer,MongoDB,Databases
@@ -3084,24 +3089,28 @@ job_id,title,skill_name,category
 3884853512,"Engineering Program Manager, R&D Mechanical Electrical",Project Management,Professional Competencies
 3884853613,Food Technologist,Technical Support,IT Support
 3884853913,Senior Front-End Engineer (remote),HTML,Web Development
+3884853913,Senior Front-End Engineer (remote),React,Web Development
 3884853913,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884853913,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884853913,Senior Front-End Engineer (remote),Docker,Developer Tools
 3884853913,Senior Front-End Engineer (remote),Kubernetes,Developer Tools
 3884853913,Senior Front-End Engineer (remote),Agile,Professional Competencies
 3884853922,Senior Front-End Engineer (remote),HTML,Web Development
+3884853922,Senior Front-End Engineer (remote),React,Web Development
 3884853922,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884853922,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884853922,Senior Front-End Engineer (remote),Docker,Developer Tools
 3884853922,Senior Front-End Engineer (remote),Kubernetes,Developer Tools
 3884853922,Senior Front-End Engineer (remote),Agile,Professional Competencies
 3884853923,Senior Front-End Engineer (remote),HTML,Web Development
+3884853923,Senior Front-End Engineer (remote),React,Web Development
 3884853923,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884853923,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884853923,Senior Front-End Engineer (remote),Docker,Developer Tools
 3884853923,Senior Front-End Engineer (remote),Kubernetes,Developer Tools
 3884853923,Senior Front-End Engineer (remote),Agile,Professional Competencies
 3884853925,Senior Front-End Engineer (remote),HTML,Web Development
+3884853925,Senior Front-End Engineer (remote),React,Web Development
 3884853925,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884853925,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884853925,Senior Front-End Engineer (remote),Docker,Developer Tools
@@ -3141,6 +3150,7 @@ job_id,title,skill_name,category
 3884855386,Data Engineer,AWS,Data Engineering & Cloud
 3884855416,Teller - Part Time,Excel,Data Analytics
 3884855512,Senior Front-End Engineer (remote),HTML,Web Development
+3884855512,Senior Front-End Engineer (remote),React,Web Development
 3884855512,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884855512,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884855512,Senior Front-End Engineer (remote),Docker,Developer Tools
@@ -3173,12 +3183,14 @@ job_id,title,skill_name,category
 3884856465,"C++ Developer with Python - Remote @ Sandiego, CA",Python,Programming
 3884856465,"C++ Developer with Python - Remote @ Sandiego, CA",C++,Programming
 3884856492,Senior Front-End Engineer (remote),HTML,Web Development
+3884856492,Senior Front-End Engineer (remote),React,Web Development
 3884856492,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884856492,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884856492,Senior Front-End Engineer (remote),Docker,Developer Tools
 3884856492,Senior Front-End Engineer (remote),Kubernetes,Developer Tools
 3884856492,Senior Front-End Engineer (remote),Agile,Professional Competencies
 3884856504,Senior Front-End Engineer (remote),HTML,Web Development
+3884856504,Senior Front-End Engineer (remote),React,Web Development
 3884856504,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884856504,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884856504,Senior Front-End Engineer (remote),Docker,Developer Tools
@@ -3195,6 +3207,7 @@ job_id,title,skill_name,category
 3884857142,Machine Learning Researcher,Generative AI,AI & Machine Learning
 3884857233,Construction Superintendent,Project Management,Professional Competencies
 3884857337,Senior Front-End Engineer (remote),HTML,Web Development
+3884857337,Senior Front-End Engineer (remote),React,Web Development
 3884857337,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884857337,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884857337,Senior Front-End Engineer (remote),Docker,Developer Tools
@@ -3221,6 +3234,7 @@ job_id,title,skill_name,category
 3884857695,Senior ETL Data Engineer - Reinsurance - Remote,Git,Developer Tools
 3884858022,Regional Marketing Manager USCAN,Project Management,Professional Competencies
 3884858339,Senior Front-End Engineer (remote),HTML,Web Development
+3884858339,Senior Front-End Engineer (remote),React,Web Development
 3884858339,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884858339,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884858339,Senior Front-End Engineer (remote),Docker,Developer Tools
@@ -3241,12 +3255,14 @@ job_id,title,skill_name,category
 3884859455,Senior .NET Developer (100% Remote),Azure,Data Engineering & Cloud
 3884859455,Senior .NET Developer (100% Remote),Git,Developer Tools
 3884860120,Senior Front-End Engineer (remote),HTML,Web Development
+3884860120,Senior Front-End Engineer (remote),React,Web Development
 3884860120,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884860120,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884860120,Senior Front-End Engineer (remote),Docker,Developer Tools
 3884860120,Senior Front-End Engineer (remote),Kubernetes,Developer Tools
 3884860120,Senior Front-End Engineer (remote),Agile,Professional Competencies
 3884860122,Senior Front-End Engineer (remote),HTML,Web Development
+3884860122,Senior Front-End Engineer (remote),React,Web Development
 3884860122,Senior Front-End Engineer (remote),AWS,Data Engineering & Cloud
 3884860122,Senior Front-End Engineer (remote),GitHub,Developer Tools
 3884860122,Senior Front-End Engineer (remote),Docker,Developer Tools
@@ -3681,6 +3697,7 @@ job_id,title,skill_name,category
 3884926211,Accountant,Excel,Data Analytics
 3884926211,Accountant,Windows,Operating Systems
 3884926330,Director of Administrative Operations.,Project Management,Professional Competencies
+3884926658,Senior Dotnet Developer,React,Web Development
 3884926658,Senior Dotnet Developer,Git,Developer Tools
 3884926672,Financial Analyst,SQL,Databases
 3884926672,Financial Analyst,Excel,Data Analytics
@@ -4759,6 +4776,7 @@ job_id,title,skill_name,category
 3885804881,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Python,Programming
 3885804881,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",JavaScript,Programming
 3885804881,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",TypeScript,Programming
+3885804881,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",React,Web Development
 3885804881,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Node.js,Web Development
 3885804881,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",SQL,Databases
 3885804881,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",AWS,Data Engineering & Cloud
@@ -4840,6 +4858,7 @@ job_id,title,skill_name,category
 3885805691,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Python,Programming
 3885805691,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",JavaScript,Programming
 3885805691,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",TypeScript,Programming
+3885805691,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",React,Web Development
 3885805691,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Node.js,Web Development
 3885805691,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",SQL,Databases
 3885805691,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",AWS,Data Engineering & Cloud
@@ -4853,6 +4872,7 @@ job_id,title,skill_name,category
 3885805695,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Python,Programming
 3885805695,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",JavaScript,Programming
 3885805695,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",TypeScript,Programming
+3885805695,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",React,Web Development
 3885805695,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Node.js,Web Development
 3885805695,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",SQL,Databases
 3885805695,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",AWS,Data Engineering & Cloud
@@ -5012,6 +5032,7 @@ job_id,title,skill_name,category
 3885807496,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Python,Programming
 3885807496,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",JavaScript,Programming
 3885807496,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",TypeScript,Programming
+3885807496,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",React,Web Development
 3885807496,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Node.js,Web Development
 3885807496,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",SQL,Databases
 3885807496,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",AWS,Data Engineering & Cloud
@@ -5222,6 +5243,7 @@ job_id,title,skill_name,category
 3885809468,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Python,Programming
 3885809468,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",JavaScript,Programming
 3885809468,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",TypeScript,Programming
+3885809468,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",React,Web Development
 3885809468,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",Node.js,Web Development
 3885809468,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",SQL,Databases
 3885809468,"Senior Lead Software Engineer, Full Stack (Remote -Eligible)",AWS,Data Engineering & Cloud
@@ -5719,6 +5741,7 @@ job_id,title,skill_name,category
 3885826862,PC Technician,Troubleshooting,IT Support
 3885826862,PC Technician,LAN,Networking
 3885826866,Frontend Developer,JavaScript,Programming
+3885826866,Frontend Developer,React,Web Development
 3885826866,Frontend Developer,AWS,Data Engineering & Cloud
 3885826866,Frontend Developer,Git,Developer Tools
 3885826866,Frontend Developer,Docker,Developer Tools
@@ -5854,6 +5877,7 @@ job_id,title,skill_name,category
 3885830021,EPMO Mfg Systems M&A Infrastructure PM Remote W2 Only,Cloud Computing,Cloud & Infrastructure
 3885830021,EPMO Mfg Systems M&A Infrastructure PM Remote W2 Only,Project Management,Professional Competencies
 3885830028,NodeJS Developer,TypeScript,Programming
+3885830028,NodeJS Developer,React,Web Development
 3885830028,NodeJS Developer,MySQL,Databases
 3885830028,NodeJS Developer,AWS,Data Engineering & Cloud
 3885830028,NodeJS Developer,Azure,Data Engineering & Cloud
@@ -7304,6 +7328,7 @@ job_id,title,skill_name,category
 3886486393,Private Wealth Data Science Intern,Machine Learning,AI & Machine Learning
 3886486522,CA Based Traveling Robot Maintenance Technician,Troubleshooting,IT Support
 3886486551,IIB integration Lead,Java,Programming
+3886486551,IIB integration Lead,JavaScript,Programming
 3886486551,IIB integration Lead,Git,Developer Tools
 3886487025,Application Developer,CSS,Web Development
 3886487025,Application Developer,React,Web Development
@@ -8676,6 +8701,7 @@ job_id,title,skill_name,category
 3887100114,Sr. Java Engineer,JavaScript,Programming
 3887100114,Sr. Java Engineer,HTML,Web Development
 3887100114,Sr. Java Engineer,CSS,Web Development
+3887100114,Sr. Java Engineer,React,Web Development
 3887100114,Sr. Java Engineer,SQL,Databases
 3887100114,Sr. Java Engineer,Scrum,Professional Competencies
 3887100121,Data Management Consultant,Data Analysis,Data Analytics
@@ -12711,6 +12737,8 @@ job_id,title,skill_name,category
 3888031732,Project Engineer,Project Management,Professional Competencies
 3888031735,Technology - Summer Intern,Java,Programming
 3888031735,Technology - Summer Intern,C++,Programming
+3888031735,Technology - Summer Intern,JavaScript,Programming
+3888031735,Technology - Summer Intern,React,Web Development
 3888031735,Technology - Summer Intern,Excel,Data Analytics
 3888031735,Technology - Summer Intern,Project Management,Professional Competencies
 3888031737,Head of Operations and Country Manager Mexico,Agile,Professional Competencies
@@ -13164,6 +13192,7 @@ job_id,title,skill_name,category
 3888487342,IT Field Engineer – Systems Engineer $75K,Windows,Operating Systems
 3888487342,IT Field Engineer – Systems Engineer $75K,Windows Server,Operating Systems
 3888487983,Java Fullstack Developer,Java,Programming
+3888487983,Java Fullstack Developer,React,Web Development
 3888487983,Java Fullstack Developer,Node.js,Web Development
 3888487983,Java Fullstack Developer,Agile,Professional Competencies
 3888487990,Entry Level Data_Analyst,Python,Programming
@@ -14814,6 +14843,7 @@ job_id,title,skill_name,category
 3889225822,Chief Technology Officer,Java,Programming
 3889225822,Chief Technology Officer,C++,Programming
 3889225822,Chief Technology Officer,JavaScript,Programming
+3889225822,Chief Technology Officer,React,Web Development
 3889225822,Chief Technology Officer,SQL,Databases
 3889225822,Chief Technology Officer,MySQL,Databases
 3889225822,Chief Technology Officer,PostgreSQL,Databases
@@ -14909,6 +14939,7 @@ job_id,title,skill_name,category
 3889282670,Summer Intern - Software Developer,Python,Programming
 3889282670,Summer Intern - Software Developer,Java,Programming
 3889282670,Summer Intern - Software Developer,JavaScript,Programming
+3889282670,Summer Intern - Software Developer,React,Web Development
 3889282670,Summer Intern - Software Developer,SQL,Databases
 3889282670,Summer Intern - Software Developer,Machine Learning,AI & Machine Learning
 3889282670,Summer Intern - Software Developer,Agile,Professional Competencies
@@ -14952,6 +14983,7 @@ job_id,title,skill_name,category
 3889287646,Staff Software Engineer - UI,TypeScript,Programming
 3889287646,Staff Software Engineer - UI,HTML,Web Development
 3889287646,Staff Software Engineer - UI,CSS,Web Development
+3889287646,Staff Software Engineer - UI,React,Web Development
 3889287646,Staff Software Engineer - UI,Node.js,Web Development
 3889287646,Staff Software Engineer - UI,Docker,Developer Tools
 3889287646,Staff Software Engineer - UI,Cisco,Networking
@@ -15624,6 +15656,7 @@ job_id,title,skill_name,category
 3889492255,Software Systems Integrator,Python,Programming
 3889492255,Software Systems Integrator,Java,Programming
 3889492255,Software Systems Integrator,C++,Programming
+3889492255,Software Systems Integrator,JavaScript,Programming
 3889492255,Software Systems Integrator,MySQL,Databases
 3889492255,Software Systems Integrator,Azure,Data Engineering & Cloud
 3889492255,Software Systems Integrator,Agile,Professional Competencies
@@ -15640,6 +15673,7 @@ job_id,title,skill_name,category
 3889493149,Software Integration Lead,Python,Programming
 3889493149,Software Integration Lead,Java,Programming
 3889493149,Software Integration Lead,C++,Programming
+3889493149,Software Integration Lead,JavaScript,Programming
 3889493149,Software Integration Lead,MySQL,Databases
 3889493149,Software Integration Lead,Azure,Data Engineering & Cloud
 3889493149,Software Integration Lead,Agile,Professional Competencies
@@ -16899,6 +16933,7 @@ job_id,title,skill_name,category
 3890892224,People Operations Tech Specialist / IT Associate,GitHub,Developer Tools
 3890892224,People Operations Tech Specialist / IT Associate,Troubleshooting,IT Support
 3890892237,"Integration Service operations, Vice President",Java,Programming
+3890892237,"Integration Service operations, Vice President",React,Web Development
 3890892237,"Integration Service operations, Vice President",Docker,Developer Tools
 3890892237,"Integration Service operations, Vice President",Kubernetes,Developer Tools
 3890892237,"Integration Service operations, Vice President",Agile,Professional Competencies
@@ -17577,6 +17612,7 @@ job_id,title,skill_name,category
 3891015173,Senior Electrical Engineer,Troubleshooting,IT Support
 3891015173,Senior Electrical Engineer,Networking,Networking
 3891015177,Kotlin Backend Engineer (Java),Java,Programming
+3891015177,Kotlin Backend Engineer (Java),React,Web Development
 3891015177,Kotlin Backend Engineer (Java),AWS,Data Engineering & Cloud
 3891015177,Kotlin Backend Engineer (Java),Docker,Developer Tools
 3891015192,APIM / API Gateway Engineer,MySQL,Databases
@@ -18446,6 +18482,7 @@ job_id,title,skill_name,category
 3891073920,Regional Controller,SQL,Databases
 3891073928,Software Engineer,JavaScript,Programming
 3891073928,Software Engineer,CSS,Web Development
+3891073928,Software Engineer,React,Web Development
 3891073928,Software Engineer,MySQL,Databases
 3891073928,Software Engineer,Troubleshooting,IT Support
 3891073937,Recruiting Coordinator (Contract),Excel,Data Analytics
@@ -19575,6 +19612,7 @@ job_id,title,skill_name,category
 3891200003,Low Voltage Security Technician,Troubleshooting,IT Support
 3891200094,Data Scientist,Python,Programming
 3891200094,Data Scientist,JavaScript,Programming
+3891200094,Data Scientist,React,Web Development
 3891200094,Data Scientist,SQL,Databases
 3891200094,Data Scientist,Tableau,Data Analytics
 3891200094,Data Scientist,Pandas,Data Analytics
@@ -19972,6 +20010,7 @@ job_id,title,skill_name,category
 3891265426,Commercial Roofing Project Manager,Project Management,Professional Competencies
 3891265444,AWS Platform Architect - REMOTE,Python,Programming
 3891265444,AWS Platform Architect - REMOTE,Java,Programming
+3891265444,AWS Platform Architect - REMOTE,JavaScript,Programming
 3891265444,AWS Platform Architect - REMOTE,AWS,Data Engineering & Cloud
 3891265444,AWS Platform Architect - REMOTE,Git,Developer Tools
 3891265444,AWS Platform Architect - REMOTE,Kubernetes,Developer Tools
@@ -21821,6 +21860,7 @@ job_id,title,skill_name,category
 3894287025,Senior Kafka Administrator,System Administration,Systems Administration
 3894287028,Automation Engineer || Only TN based candidates,Python,Programming
 3894287028,Automation Engineer || Only TN based candidates,Java,Programming
+3894287028,Automation Engineer || Only TN based candidates,JavaScript,Programming
 3894287028,Automation Engineer || Only TN based candidates,AWS,Data Engineering & Cloud
 3894287028,Automation Engineer || Only TN based candidates,Azure,Data Engineering & Cloud
 3894287037,Mechanical Engineering Intern,Project Management,Professional Competencies
@@ -24352,6 +24392,7 @@ job_id,title,skill_name,category
 3894849266,"Software Engineer I, AIX",Python,Programming
 3894849266,"Software Engineer I, AIX",Java,Programming
 3894849266,"Software Engineer I, AIX",C++,Programming
+3894849266,"Software Engineer I, AIX",JavaScript,Programming
 3894849266,"Software Engineer I, AIX",SQL,Databases
 3894849266,"Software Engineer I, AIX",Azure,Data Engineering & Cloud
 3894849266,"Software Engineer I, AIX",Git,Developer Tools
@@ -24989,6 +25030,7 @@ job_id,title,skill_name,category
 3894891512,Full Stack Software Engineer,JavaScript,Programming
 3894891512,Full Stack Software Engineer,HTML,Web Development
 3894891512,Full Stack Software Engineer,CSS,Web Development
+3894891512,Full Stack Software Engineer,React,Web Development
 3894891512,Full Stack Software Engineer,SQL,Databases
 3894891512,Full Stack Software Engineer,Agile,Professional Competencies
 3894891512,Full Stack Software Engineer,Scrum,Professional Competencies
@@ -25083,6 +25125,7 @@ job_id,title,skill_name,category
 3894895371,Hadoop Admin,Hadoop,Data Engineering & Cloud
 3894895420,Lead Java Developer,Python,Programming
 3894895420,Lead Java Developer,Java,Programming
+3894895420,Lead Java Developer,React,Web Development
 3894895420,Lead Java Developer,PostgreSQL,Databases
 3894895420,Lead Java Developer,MongoDB,Databases
 3894895420,Lead Java Developer,AWS,Data Engineering & Cloud
@@ -25468,6 +25511,7 @@ job_id,title,skill_name,category
 3894941080,Citrix Engineer,Troubleshooting,IT Support
 3894941080,Citrix Engineer,Networking,Networking
 3894941143,Back End Developer,Java,Programming
+3894941143,Back End Developer,React,Web Development
 3894941143,Back End Developer,AWS,Data Engineering & Cloud
 3894941218,Mobile Application Developer ** Remote for CA residents / W2 Only **,Java,Programming
 3894941218,Mobile Application Developer ** Remote for CA residents / W2 Only **,React,Web Development
@@ -26368,6 +26412,7 @@ job_id,title,skill_name,category
 3895217508,Office Systems Associate 2,Troubleshooting,IT Support
 3895217691,Automation Engineer,Python,Programming
 3895217691,Automation Engineer,Java,Programming
+3895217691,Automation Engineer,JavaScript,Programming
 3895217691,Automation Engineer,AWS,Data Engineering & Cloud
 3895217691,Automation Engineer,Azure,Data Engineering & Cloud
 3895217691,Automation Engineer,Networking,Networking
@@ -27314,6 +27359,7 @@ job_id,title,skill_name,category
 3895526571,Middle School Science Teacher,Data Analysis,Data Analytics
 3895526579,Middle School Science Teacher,Data Analysis,Data Analytics
 3895526599,"Tech Sr. Manager, MRM - Marketing Technology",Java,Programming
+3895526599,"Tech Sr. Manager, MRM - Marketing Technology",React,Web Development
 3895526599,"Tech Sr. Manager, MRM - Marketing Technology",SQL,Databases
 3895526599,"Tech Sr. Manager, MRM - Marketing Technology",Google Cloud,Data Engineering & Cloud
 3895526599,"Tech Sr. Manager, MRM - Marketing Technology",Cloud Computing,Cloud & Infrastructure
@@ -29171,6 +29217,7 @@ job_id,title,skill_name,category
 3898155835,Account Manager,Large Language Models,AI & Machine Learning
 3898155837,Enterprise Architect,Azure,Data Engineering & Cloud
 3898155842,Lead Frontend Developer,TypeScript,Programming
+3898155842,Lead Frontend Developer,React,Web Development
 3898155850,Warehouse Lead,Excel,Data Analytics
 3898155850,Warehouse Lead,Hardware Support,IT Support
 3898155863,Functional Tester,Java,Programming
@@ -29439,6 +29486,7 @@ job_id,title,skill_name,category
 3898158542,Frontend Developer,JavaScript,Programming
 3898158542,Frontend Developer,HTML,Web Development
 3898158542,Frontend Developer,CSS,Web Development
+3898158542,Frontend Developer,React,Web Development
 3898158542,Frontend Developer,Node.js,Web Development
 3898158542,Frontend Developer,Hadoop,Data Engineering & Cloud
 3898158542,Frontend Developer,Git,Developer Tools
@@ -29469,6 +29517,7 @@ job_id,title,skill_name,category
 3898158803,Python Developer,React,Web Development
 3898158809,Product Manager,Agile,Professional Competencies
 3898158901,Node.JS Developer,Java,Programming
+3898158901,Node.JS Developer,JavaScript,Programming
 3898158901,Node.JS Developer,CSS,Web Development
 3898158901,Node.JS Developer,Node.js,Web Development
 3898158901,Node.JS Developer,AWS,Data Engineering & Cloud
@@ -30140,6 +30189,7 @@ job_id,title,skill_name,category
 3898163622,AWS Cloud Engineer,Agile,Professional Competencies
 3898163622,AWS Cloud Engineer,Scrum,Professional Competencies
 3898163633,Career Opportunity From HSK Technologies,Java,Programming
+3898163633,Career Opportunity From HSK Technologies,React,Web Development
 3898163641,3rd Shift Production Supervisor,Excel,Data Analytics
 3898163658,Project Manager for Construction,Project Management,Professional Competencies
 3898163702,Technician ll,Excel,Data Analytics
@@ -31101,6 +31151,7 @@ job_id,title,skill_name,category
 3898172191,Insurance Operations Specialist,Excel,Data Analytics
 3898172195,Frontend Developer,JavaScript,Programming
 3898172195,Frontend Developer,TypeScript,Programming
+3898172195,Frontend Developer,React,Web Development
 3898172226,Project Manager,Excel,Data Analytics
 3898172226,Project Manager,Project Management,Professional Competencies
 3898172243,Apparel Designer,Excel,Data Analytics
@@ -31161,6 +31212,7 @@ job_id,title,skill_name,category
 3898172721,Warehouse Clerk,Excel,Data Analytics
 3898172785,Lead Infrastructure Engineer,Python,Programming
 3898172785,Lead Infrastructure Engineer,JavaScript,Programming
+3898172785,Lead Infrastructure Engineer,React,Web Development
 3898172785,Lead Infrastructure Engineer,AWS,Data Engineering & Cloud
 3898172789,Project Controls Manager,Excel,Data Analytics
 3898172789,Project Controls Manager,Project Management,Professional Competencies
@@ -31731,6 +31783,7 @@ job_id,title,skill_name,category
 3898178569,Software Engineer II - Cloud,Agile,Professional Competencies
 3898178687,Senior Accountant,Excel,Data Analytics
 3898178692,"Sr PEGA Decisioning Developer || Irving, TX (Hybrid)",Java,Programming
+3898178692,"Sr PEGA Decisioning Developer || Irving, TX (Hybrid)",JavaScript,Programming
 3898178692,"Sr PEGA Decisioning Developer || Irving, TX (Hybrid)",HTML,Web Development
 3898178692,"Sr PEGA Decisioning Developer || Irving, TX (Hybrid)",Agile,Professional Competencies
 3898178744,Executive Assistant,Excel,Data Analytics
@@ -31935,6 +31988,7 @@ job_id,title,skill_name,category
 3899520798,Citrix Administrator,Cisco,Networking
 3899520843,Data Engineer,Python,Programming
 3899520843,Data Engineer,Java,Programming
+3899520843,Data Engineer,JavaScript,Programming
 3899520843,Data Engineer,SQL,Databases
 3899520843,Data Engineer,PostgreSQL,Databases
 3899520843,Data Engineer,Data Analysis,Data Analytics
@@ -32143,6 +32197,7 @@ job_id,title,skill_name,category
 3899523291,Senior Performance Engineer,SQL,Databases
 3899523291,Senior Performance Engineer,Windows,Operating Systems
 3899523300,JAVA FULLSTACK DEVELOPER WITH AWS,Java,Programming
+3899523300,JAVA FULLSTACK DEVELOPER WITH AWS,JavaScript,Programming
 3899523300,JAVA FULLSTACK DEVELOPER WITH AWS,CSS,Web Development
 3899523300,JAVA FULLSTACK DEVELOPER WITH AWS,AWS,Data Engineering & Cloud
 3899523300,JAVA FULLSTACK DEVELOPER WITH AWS,Agile,Professional Competencies
@@ -32449,6 +32504,7 @@ job_id,title,skill_name,category
 3899525899,Director of Data Strategy,Tableau,Data Analytics
 3899525899,Director of Data Strategy,Google Cloud,Data Engineering & Cloud
 3899525953,DevOps Tech Lead,Python,Programming
+3899525953,DevOps Tech Lead,React,Web Development
 3899525953,DevOps Tech Lead,Node.js,Web Development
 3899525953,DevOps Tech Lead,MySQL,Databases
 3899525953,DevOps Tech Lead,PostgreSQL,Databases
@@ -32504,6 +32560,7 @@ job_id,title,skill_name,category
 3899526371,FP&A Associate/Senior Associate,Data Analysis,Data Analytics
 3899526391,Embedded Software Engineer,Java,Programming
 3899526391,Embedded Software Engineer,C++,Programming
+3899526391,Embedded Software Engineer,JavaScript,Programming
 3899526391,Embedded Software Engineer,Technical Support,IT Support
 3899526391,Embedded Software Engineer,Troubleshooting,IT Support
 3899526397,Finance Project Leader,Project Management,Professional Competencies
@@ -32520,6 +32577,7 @@ job_id,title,skill_name,category
 3899526446,"Automation Engineer with  BMC Helix ITSM Development,",Python,Programming
 3899526474,.NET Core / Azure PaaS Senior Distributed Developer,JavaScript,Programming
 3899526474,.NET Core / Azure PaaS Senior Distributed Developer,HTML,Web Development
+3899526474,.NET Core / Azure PaaS Senior Distributed Developer,React,Web Development
 3899526474,.NET Core / Azure PaaS Senior Distributed Developer,SQL,Databases
 3899526474,.NET Core / Azure PaaS Senior Distributed Developer,MongoDB,Databases
 3899526474,.NET Core / Azure PaaS Senior Distributed Developer,AWS,Data Engineering & Cloud
@@ -32536,6 +32594,7 @@ job_id,title,skill_name,category
 3899526564,Javascript Developer,Java,Programming
 3899526564,Javascript Developer,JavaScript,Programming
 3899526564,Javascript Developer,CSS,Web Development
+3899526564,Javascript Developer,React,Web Development
 3899526564,Javascript Developer,SQL,Databases
 3899526564,Javascript Developer,Hadoop,Data Engineering & Cloud
 3899526564,Javascript Developer,Cloud Computing,Cloud & Infrastructure
@@ -32577,8 +32636,10 @@ job_id,title,skill_name,category
 3899526814,Associate Software Project Manager,Excel,Data Analytics
 3899526823,Amazon Account/Brand Manager,Excel,Data Analytics
 3899526826,Javascript Developer,TypeScript,Programming
+3899526826,Javascript Developer,React,Web Development
 3899526826,Javascript Developer,Kubernetes,Developer Tools
 3899526941,Senior Enterprise Analyst,Java,Programming
+3899526941,Senior Enterprise Analyst,JavaScript,Programming
 3899526941,Senior Enterprise Analyst,CSS,Web Development
 3899526941,Senior Enterprise Analyst,SQL,Databases
 3899526958,Automation Lead,Java,Programming
@@ -33002,6 +33063,7 @@ job_id,title,skill_name,category
 3899530235,Data Architect,PostgreSQL,Databases
 3899530235,Data Architect,MongoDB,Databases
 3899530235,Data Architect,AWS,Data Engineering & Cloud
+3899530316,Senior Test Development Engineer,React,Web Development
 3899530316,Senior Test Development Engineer,AWS,Data Engineering & Cloud
 3899530316,Senior Test Development Engineer,Azure,Data Engineering & Cloud
 3899530324,RTL testing,C++,Programming
@@ -35374,6 +35436,7 @@ job_id,title,skill_name,category
 3900943383,AI Business Development Manager,Machine Learning,AI & Machine Learning
 3900943408,Metrology QC Technician,Excel,Data Analytics
 3900943409,Software Developer,Java,Programming
+3900943409,Software Developer,JavaScript,Programming
 3900943409,Software Developer,SQL,Databases
 3900943430,Electronic Assembly Technician,Excel,Data Analytics
 3900943518,Sourcing Category Manager - Electronics,Excel,Data Analytics
@@ -35582,6 +35645,7 @@ job_id,title,skill_name,category
 3900948684,Customer Service Manager,Windows,Operating Systems
 3900948764,Full stack developer (SQL/NoSQL/Bigquery),Python,Programming
 3900948764,Full stack developer (SQL/NoSQL/Bigquery),JavaScript,Programming
+3900948764,Full stack developer (SQL/NoSQL/Bigquery),React,Web Development
 3900948764,Full stack developer (SQL/NoSQL/Bigquery),Node.js,Web Development
 3900948764,Full stack developer (SQL/NoSQL/Bigquery),SQL,Databases
 3900948764,Full stack developer (SQL/NoSQL/Bigquery),MySQL,Databases
@@ -36166,6 +36230,7 @@ job_id,title,skill_name,category
 3900959228,Project Management Intern,Excel,Data Analytics
 3900959228,Project Management Intern,Project Management,Professional Competencies
 3900959248,Shopify Architect,JavaScript,Programming
+3900959248,Shopify Architect,React,Web Development
 3900959248,Shopify Architect,SQL,Databases
 3900959273,Database Developer,SQL,Databases
 3900959273,Database Developer,Data Analysis,Data Analytics
@@ -36249,6 +36314,7 @@ job_id,title,skill_name,category
 3900959657,Failure Analysis Engineer,Data Analysis,Data Analytics
 3900959664,Technology Expert Labs Business Design Consultant,JavaScript,Programming
 3900959664,Technology Expert Labs Business Design Consultant,HTML,Web Development
+3900959664,Technology Expert Labs Business Design Consultant,React,Web Development
 3900959664,Technology Expert Labs Business Design Consultant,GitHub,Developer Tools
 3900959664,Technology Expert Labs Business Design Consultant,Project Management,Professional Competencies
 3900959673,Senior Scientist – ADC Discovery and Cancer Immunology,Data Analysis,Data Analytics
@@ -36333,6 +36399,7 @@ job_id,title,skill_name,category
 3900960379,Technical Lead,Python,Programming
 3900960379,Technical Lead,Java,Programming
 3900960379,Technical Lead,JavaScript,Programming
+3900960379,Technical Lead,React,Web Development
 3900960379,Technical Lead,AWS,Data Engineering & Cloud
 3900960379,Technical Lead,Docker,Developer Tools
 3900960379,Technical Lead,Kubernetes,Developer Tools
@@ -36470,6 +36537,7 @@ job_id,title,skill_name,category
 3900961344,Technical Support Professional - z/OS,Technical Support,IT Support
 3900961347,QA Test Developer,Python,Programming
 3900961347,QA Test Developer,Java,Programming
+3900961347,QA Test Developer,JavaScript,Programming
 3900961347,QA Test Developer,HTML,Web Development
 3900961347,QA Test Developer,Agile,Professional Competencies
 3900961347,QA Test Developer,Scrum,Professional Competencies
@@ -37968,6 +38036,7 @@ job_id,title,skill_name,category
 3901165765,Senior Front End Developer,JavaScript,Programming
 3901165765,Senior Front End Developer,HTML,Web Development
 3901165765,Senior Front End Developer,CSS,Web Development
+3901165765,Senior Front End Developer,React,Web Development
 3901165765,Senior Front End Developer,Git,Developer Tools
 3901165765,Senior Front End Developer,Troubleshooting,IT Support
 3901166158,Safety Lab Technician,Excel,Data Analytics
@@ -38488,6 +38557,7 @@ job_id,title,skill_name,category
 3901340880,Solutions Engineer,HTML,Web Development
 3901340880,Solutions Engineer,Technical Support,IT Support
 3901340895,Java Developer,Java,Programming
+3901340895,Java Developer,React,Web Development
 3901340895,Java Developer,PostgreSQL,Databases
 3901340895,Java Developer,AWS,Data Engineering & Cloud
 3901340895,Java Developer,Git,Developer Tools
@@ -41584,6 +41654,7 @@ job_id,title,skill_name,category
 3901378386,Senior Operator IV - 2nd Shift,Troubleshooting,IT Support
 3901378387,Mobile Software Engineer Manager (Hybrid),Java,Programming
 3901378387,Mobile Software Engineer Manager (Hybrid),C++,Programming
+3901378387,Mobile Software Engineer Manager (Hybrid),React,Web Development
 3901378387,Mobile Software Engineer Manager (Hybrid),SQL,Databases
 3901378387,Mobile Software Engineer Manager (Hybrid),Project Management,Professional Competencies
 3901378388,Sustainability Program Lead,Project Management,Professional Competencies
@@ -41809,6 +41880,7 @@ job_id,title,skill_name,category
 3901379458,SQL Report Developer,Data Visualization,Data Analytics
 3901379458,SQL Report Developer,Troubleshooting,IT Support
 3901379461,Lead Software Engineer,Python,Programming
+3901379461,Lead Software Engineer,React,Web Development
 3901379461,Lead Software Engineer,SQL,Databases
 3901379461,Lead Software Engineer,Machine Learning,AI & Machine Learning
 3901379461,Lead Software Engineer,Natural Language Processing,AI & Machine Learning
@@ -42618,6 +42690,7 @@ job_id,title,skill_name,category
 3901392444,"Python Developer with Django, Flask",Git,Developer Tools
 3901392444,"Python Developer with Django, Flask",Agile,Professional Competencies
 3901392452,Financial Benefits Analyst,Excel,Data Analytics
+3901392455,AI Architect,React,Web Development
 3901392455,AI Architect,Azure,Data Engineering & Cloud
 3901392460,Sr Staff Accountant,Excel,Data Analytics
 3901392463,"Project Architect (Commercial Office, Corporate Office, Testing, Research & Development Sites)",Project Management,Professional Competencies
@@ -45929,6 +46002,7 @@ job_id,title,skill_name,category
 3901933927,Frontend Engineer,JavaScript,Programming
 3901933927,Frontend Engineer,HTML,Web Development
 3901933927,Frontend Engineer,CSS,Web Development
+3901933927,Frontend Engineer,React,Web Development
 3901933949,Back End Developer,Python,Programming
 3901933949,Back End Developer,C++,Programming
 3901933949,Back End Developer,JavaScript,Programming
@@ -46616,6 +46690,7 @@ job_id,title,skill_name,category
 3901938616,"Designer, Women's Wovens and Knits",Excel,Data Analytics
 3901938617,Pricing Manager,Excel,Data Analytics
 3901938618,Salesforce Developer,Java,Programming
+3901938618,Salesforce Developer,JavaScript,Programming
 3901938618,Salesforce Developer,GitHub,Developer Tools
 3901938620,District Service Manager - Fire Sprinkler/Alarm,Excel,Data Analytics
 3901938620,District Service Manager - Fire Sprinkler/Alarm,Project Management,Professional Competencies
@@ -46962,6 +47037,7 @@ job_id,title,skill_name,category
 3901939842,CAD Technician,Troubleshooting,IT Support
 3901939844,Senior Electrical System Planning Engineer,Python,Programming
 3901939844,Senior Electrical System Planning Engineer,Java,Programming
+3901939844,Senior Electrical System Planning Engineer,JavaScript,Programming
 3901939857,Human Resources Generalist,Excel,Data Analytics
 3901939859,React Native Developer,React,Web Development
 3901939859,React Native Developer,SQL,Databases
@@ -48044,6 +48120,7 @@ job_id,title,skill_name,category
 3901943815,.Net Full-stack Developer  - Blazor - Mainframe - WinForms W2 Contract,Project Management,Professional Competencies
 3901943817,Senior Quality Assurance Automation Engineer,Python,Programming
 3901943817,Senior Quality Assurance Automation Engineer,JavaScript,Programming
+3901943817,Senior Quality Assurance Automation Engineer,React,Web Development
 3901943817,Senior Quality Assurance Automation Engineer,PostgreSQL,Databases
 3901943817,Senior Quality Assurance Automation Engineer,AWS,Data Engineering & Cloud
 3901943817,Senior Quality Assurance Automation Engineer,Git,Developer Tools
@@ -48118,6 +48195,7 @@ job_id,title,skill_name,category
 3901944039,Sr. Windows Server Engineer,Project Management,Professional Competencies
 3901944074,Senior/Mid-Level Distribution System Planning Engineer,Python,Programming
 3901944074,Senior/Mid-Level Distribution System Planning Engineer,Java,Programming
+3901944074,Senior/Mid-Level Distribution System Planning Engineer,JavaScript,Programming
 3901944084,Staff Accountant,Excel,Data Analytics
 3901944155,Meanstack Developer,Git,Developer Tools
 3901944171,Senior AI Deep Learning Engineer - REMOTE,Machine Learning,AI & Machine Learning
@@ -49208,6 +49286,7 @@ job_id,title,skill_name,category
 3901952488,Java Developer,Java,Programming
 3901952488,Java Developer,AWS,Data Engineering & Cloud
 3901952504,Mendix Lead,Java,Programming
+3901952504,Mendix Lead,JavaScript,Programming
 3901952504,Mendix Lead,CSS,Web Development
 3901952504,Mendix Lead,MySQL,Databases
 3901952516,Project Control Analyst II,Excel,Data Analytics
@@ -49275,6 +49354,7 @@ job_id,title,skill_name,category
 3901953499,Secondary Science Teacher (6-12),Excel,Data Analytics
 3901953535,"000198 - W2 Only - Data Engineer (Python, React, Hadoop & Cloud)",Python,Programming
 3901953535,"000198 - W2 Only - Data Engineer (Python, React, Hadoop & Cloud)",JavaScript,Programming
+3901953535,"000198 - W2 Only - Data Engineer (Python, React, Hadoop & Cloud)",React,Web Development
 3901953535,"000198 - W2 Only - Data Engineer (Python, React, Hadoop & Cloud)",Node.js,Web Development
 3901953535,"000198 - W2 Only - Data Engineer (Python, React, Hadoop & Cloud)",SQL,Databases
 3901953535,"000198 - W2 Only - Data Engineer (Python, React, Hadoop & Cloud)",MySQL,Databases
@@ -49304,6 +49384,7 @@ job_id,title,skill_name,category
 3901953547,Staff Software Engineer - Backend (Data & Classification),Troubleshooting,IT Support
 3901953549,"NMC_000198 - W2 - Data Engineer (React, Python, Hadoop, Cloud))",Python,Programming
 3901953549,"NMC_000198 - W2 - Data Engineer (React, Python, Hadoop, Cloud))",JavaScript,Programming
+3901953549,"NMC_000198 - W2 - Data Engineer (React, Python, Hadoop, Cloud))",React,Web Development
 3901953549,"NMC_000198 - W2 - Data Engineer (React, Python, Hadoop, Cloud))",Node.js,Web Development
 3901953549,"NMC_000198 - W2 - Data Engineer (React, Python, Hadoop, Cloud))",SQL,Databases
 3901953549,"NMC_000198 - W2 - Data Engineer (React, Python, Hadoop, Cloud))",MySQL,Databases
@@ -50062,6 +50143,7 @@ job_id,title,skill_name,category
 3901962595,Commercial Associate - Global Commercial Banking,Data Visualization,Data Analytics
 3901962595,Commercial Associate - Global Commercial Banking,Project Management,Professional Competencies
 3901962614,"Director, Engineering (Onsite)",Java,Programming
+3901962614,"Director, Engineering (Onsite)",JavaScript,Programming
 3901962614,"Director, Engineering (Onsite)",HTML,Web Development
 3901962614,"Director, Engineering (Onsite)",SQL,Databases
 3901962615,Engineering Manager(Onsite),Troubleshooting,IT Support
@@ -50197,6 +50279,7 @@ job_id,title,skill_name,category
 3901965011,Kafka Admin,AWS,Data Engineering & Cloud
 3901965011,Kafka Admin,Troubleshooting,IT Support
 3901965028,vlocity developer,Java,Programming
+3901965028,vlocity developer,JavaScript,Programming
 3901965028,vlocity developer,GitHub,Developer Tools
 3901965037,Marketing Intern,Excel,Data Analytics
 3901965047,ADMIN COORDINATOR,Project Management,Professional Competencies
@@ -50204,6 +50287,7 @@ job_id,title,skill_name,category
 3901965156,Java Architect,Java,Programming
 3901965156,Java Architect,HTML,Web Development
 3901965156,Java Architect,CSS,Web Development
+3901965156,Java Architect,React,Web Development
 3901965156,Java Architect,AWS,Data Engineering & Cloud
 3901965156,Java Architect,Kubernetes,Developer Tools
 3901965271,"Leadership Training Program Coach-Hohenfels, Germany",Excel,Data Analytics
@@ -50390,6 +50474,7 @@ job_id,title,skill_name,category
 3901967214,Administrative Assistant,Excel,Data Analytics
 3901967218,Customer Service Manager,Excel,Data Analytics
 3901967220,Enterprise Platform Solution Architect,Java,Programming
+3901967220,Enterprise Platform Solution Architect,React,Web Development
 3901967220,Enterprise Platform Solution Architect,AWS,Data Engineering & Cloud
 3901967220,Enterprise Platform Solution Architect,Azure,Data Engineering & Cloud
 3901967220,Enterprise Platform Solution Architect,Docker,Developer Tools
@@ -50638,6 +50723,7 @@ job_id,title,skill_name,category
 3901978272,Senior Project Manager,Project Management,Professional Competencies
 3901978299,"Senior Software Engineer, Full-Stack",Java,Programming
 3901978299,"Senior Software Engineer, Full-Stack",JavaScript,Programming
+3901978299,"Senior Software Engineer, Full-Stack",React,Web Development
 3901978299,"Senior Software Engineer, Full-Stack",Azure,Data Engineering & Cloud
 3901978299,"Senior Software Engineer, Full-Stack",Google Cloud,Data Engineering & Cloud
 3901978299,"Senior Software Engineer, Full-Stack",Troubleshooting,IT Support
@@ -51460,6 +51546,7 @@ job_id,title,skill_name,category
 3901988842,Data Product Manager,Project Management,Professional Competencies
 3901988852,Spectrum Management Professional,Technical Support,IT Support
 3901988853,Senior SharePoint Developer *SECRET CLEARANCE REQUIRED*,Java,Programming
+3901988853,Senior SharePoint Developer *SECRET CLEARANCE REQUIRED*,JavaScript,Programming
 3901988853,Senior SharePoint Developer *SECRET CLEARANCE REQUIRED*,HTML,Web Development
 3901988853,Senior SharePoint Developer *SECRET CLEARANCE REQUIRED*,SQL,Databases
 3901988861,Electrical Controls Engineer,Troubleshooting,IT Support
@@ -52081,6 +52168,7 @@ job_id,title,skill_name,category
 3902301273,AI/ML Architect,Docker,Developer Tools
 3902301292,Senior Data Engineer,Python,Programming
 3902301292,Senior Data Engineer,Java,Programming
+3902301292,Senior Data Engineer,JavaScript,Programming
 3902301292,Senior Data Engineer,SQL,Databases
 3902301292,Senior Data Engineer,Tableau,Data Analytics
 3902301292,Senior Data Engineer,Pandas,Data Analytics
@@ -53113,6 +53201,7 @@ job_id,title,skill_name,category
 3902348761,Mainframe Developer with IMS DB,Agile,Professional Competencies
 3902348824,Lead Java Developer with API Service and Governance,Python,Programming
 3902348824,Lead Java Developer with API Service and Governance,Java,Programming
+3902348824,Lead Java Developer with API Service and Governance,JavaScript,Programming
 3902348824,Lead Java Developer with API Service and Governance,React,Web Development
 3902348824,Lead Java Developer with API Service and Governance,Node.js,Web Development
 3902348824,Lead Java Developer with API Service and Governance,SQL,Databases
@@ -53791,6 +53880,7 @@ job_id,title,skill_name,category
 3902354541,Power BI Developer,Project Management,Professional Competencies
 3902354554,"Director, Segment Marketing",Agile,Professional Competencies
 3902354708,Product Architect,Python,Programming
+3902354708,Product Architect,React,Web Development
 3902354708,Product Architect,AWS,Data Engineering & Cloud
 3902354732,Commissioning Agent,Project Management,Professional Competencies
 3902354788,Tooling Mechanical Designer - NX/BIW tooling,Excel,Data Analytics
@@ -53799,6 +53889,7 @@ job_id,title,skill_name,category
 3902354788,Tooling Mechanical Designer - NX/BIW tooling,Troubleshooting,IT Support
 3902354798,Senior/Mid-Level Distribution System Planning Engineer,Python,Programming
 3902354798,Senior/Mid-Level Distribution System Planning Engineer,Java,Programming
+3902354798,Senior/Mid-Level Distribution System Planning Engineer,JavaScript,Programming
 3902354799,Senior Level Electrical Analytical Design Engineer,Python,Programming
 3902354799,Senior Level Electrical Analytical Design Engineer,JavaScript,Programming
 3902354800,"Principal, Data Strategy",Agile,Professional Competencies
@@ -53859,6 +53950,7 @@ job_id,title,skill_name,category
 3902355145,java fullstack developer,JavaScript,Programming
 3902355145,java fullstack developer,HTML,Web Development
 3902355145,java fullstack developer,CSS,Web Development
+3902355145,java fullstack developer,React,Web Development
 3902355145,java fullstack developer,SQL,Databases
 3902355145,java fullstack developer,Azure,Data Engineering & Cloud
 3902355151,Executive Assistant to the Management,Excel,Data Analytics
@@ -54660,6 +54752,7 @@ job_id,title,skill_name,category
 3902360939,Enterprise Application Analyst 3,WAN,Networking
 3902360965,Java Full Stack W2 contract,Java,Programming
 3902360965,Java Full Stack W2 contract,CSS,Web Development
+3902360965,Java Full Stack W2 contract,React,Web Development
 3902360965,Java Full Stack W2 contract,AWS,Data Engineering & Cloud
 3902360971,Trailer Technician,Troubleshooting,IT Support
 3902361030,Centrifugal Service Technician,Troubleshooting,IT Support
@@ -54862,6 +54955,7 @@ job_id,title,skill_name,category
 3902363429,"Level II Technician, Tower",Excel,Data Analytics
 3902363431,D365 FSC - Systems Engineer / Developer,Azure,Data Engineering & Cloud
 3902363472,Full Stack Engineer,Java,Programming
+3902363472,Full Stack Engineer,JavaScript,Programming
 3902363472,Full Stack Engineer,HTML,Web Development
 3902363472,Full Stack Engineer,SQL,Databases
 3902363472,Full Stack Engineer,Power BI,Data Analytics
@@ -55139,6 +55233,7 @@ job_id,title,skill_name,category
 3902366660,Digital Forensics Analyst,Troubleshooting,IT Support
 3902366660,Digital Forensics Analyst,Project Management,Professional Competencies
 3902366674,Dotnet Developer,Java,Programming
+3902366674,Dotnet Developer,JavaScript,Programming
 3902366674,Dotnet Developer,CSS,Web Development
 3902366674,Dotnet Developer,Node.js,Web Development
 3902366674,Dotnet Developer,Agile,Professional Competencies
@@ -56246,6 +56341,7 @@ job_id,title,skill_name,category
 3902745534,Solutions Architect (Day One Onsite),Java,Programming
 3902745534,Solutions Architect (Day One Onsite),JavaScript,Programming
 3902745534,Solutions Architect (Day One Onsite),TypeScript,Programming
+3902745534,Solutions Architect (Day One Onsite),React,Web Development
 3902745534,Solutions Architect (Day One Onsite),SQL,Databases
 3902745534,Solutions Architect (Day One Onsite),AWS,Data Engineering & Cloud
 3902745534,Solutions Architect (Day One Onsite),Google Cloud,Data Engineering & Cloud
@@ -56688,6 +56784,7 @@ job_id,title,skill_name,category
 3902752634,Assistant Golf Professional,Excel,Data Analytics
 3902752642,Administrative Assistant,Excel,Data Analytics
 3902752669,Senior Staff Software Engineer (Front End - UI Focus),Java,Programming
+3902752669,Senior Staff Software Engineer (Front End - UI Focus),JavaScript,Programming
 3902752669,Senior Staff Software Engineer (Front End - UI Focus),HTML,Web Development
 3902752669,Senior Staff Software Engineer (Front End - UI Focus),React,Web Development
 3902752669,Senior Staff Software Engineer (Front End - UI Focus),SQL,Databases
@@ -57113,6 +57210,7 @@ job_id,title,skill_name,category
 3902755790,"Estimator ll, Industrial Construction",Excel,Data Analytics
 3902755790,"Estimator ll, Industrial Construction",Data Analysis,Data Analytics
 3902755795,"Lead Java Engineer, Backend Development",Java,Programming
+3902755795,"Lead Java Engineer, Backend Development",JavaScript,Programming
 3902755795,"Lead Java Engineer, Backend Development",SQL,Databases
 3902755795,"Lead Java Engineer, Backend Development",Machine Learning,AI & Machine Learning
 3902755795,"Lead Java Engineer, Backend Development",Natural Language Processing,AI & Machine Learning
@@ -60411,6 +60509,7 @@ job_id,title,skill_name,category
 3902842419,Executive IT Support Specialist,Windows,Operating Systems
 3902842419,Executive IT Support Specialist,IT Support,IT Support
 3902842422,Full Stack .Net Developer,Java,Programming
+3902842422,Full Stack .Net Developer,JavaScript,Programming
 3902842422,Full Stack .Net Developer,React,Web Development
 3902842422,Full Stack .Net Developer,SQL,Databases
 3902842422,Full Stack .Net Developer,Azure,Data Engineering & Cloud
@@ -60533,6 +60632,7 @@ job_id,title,skill_name,category
 3902843950,"Manager-Client Engagement (Phoenix, AZ)",Data Analysis,Data Analytics
 3902843951,Senior Analyst – Branded Environments,Excel,Data Analytics
 3902844078,Senior Software Engineer .NET Full Stack,Java,Programming
+3902844078,Senior Software Engineer .NET Full Stack,JavaScript,Programming
 3902844078,Senior Software Engineer .NET Full Stack,HTML,Web Development
 3902844078,Senior Software Engineer .NET Full Stack,CSS,Web Development
 3902844078,Senior Software Engineer .NET Full Stack,SQL,Databases
@@ -60645,6 +60745,7 @@ job_id,title,skill_name,category
 3902845260,Events Manager,Excel,Data Analytics
 3902845263,RECREATION SPECIALIST-SPORTS SPECIALIST,Excel,Data Analytics
 3902845283,ServiceNow Developer,Java,Programming
+3902845283,ServiceNow Developer,JavaScript,Programming
 3902845283,ServiceNow Developer,HTML,Web Development
 3902845283,ServiceNow Developer,CSS,Web Development
 3902845297,International Financial Analyst -(Escape the traffic and Expense and move to serene Idaho),SQL,Databases
@@ -62243,6 +62344,7 @@ job_id,title,skill_name,category
 3902909706,Designer - International Implementation (Quebec),Project Management,Professional Competencies
 3902909793,"Medication Reconciliation Technician - Pharmacy Technician III, Per Diem",Excel,Data Analytics
 3902909928,RatingsDirect Software Development Intern,Java,Programming
+3902909928,RatingsDirect Software Development Intern,JavaScript,Programming
 3902910291,Financial Assistant 2,Excel,Data Analytics
 3902910291,Financial Assistant 2,Project Management,Professional Competencies
 3902910296,"Case Manager, Office Based",Excel,Data Analytics
@@ -64677,6 +64779,7 @@ job_id,title,skill_name,category
 3903452692,Network Engineer,Python,Programming
 3903452692,Network Engineer,Excel,Data Analytics
 3903452693,Sr Fullstack Java Developer,Java,Programming
+3903452693,Sr Fullstack Java Developer,React,Web Development
 3903452693,Sr Fullstack Java Developer,SQL,Databases
 3903452693,Sr Fullstack Java Developer,AWS,Data Engineering & Cloud
 3903452693,Sr Fullstack Java Developer,Git,Developer Tools
@@ -65073,6 +65176,7 @@ job_id,title,skill_name,category
 3903458456,Technical Business System Analyst,Excel,Data Analytics
 3903458456,Technical Business System Analyst,Git,Developer Tools
 3903458524,"Hiring for MS Dynamics CRM Developer (with .NET Experience) || Hamilton Township, NJ (Hybrid 2-3 Days Per Week Onsite) ( Only Locals)",Java,Programming
+3903458524,"Hiring for MS Dynamics CRM Developer (with .NET Experience) || Hamilton Township, NJ (Hybrid 2-3 Days Per Week Onsite) ( Only Locals)",JavaScript,Programming
 3903458524,"Hiring for MS Dynamics CRM Developer (with .NET Experience) || Hamilton Township, NJ (Hybrid 2-3 Days Per Week Onsite) ( Only Locals)",Power BI,Data Analytics
 3903458524,"Hiring for MS Dynamics CRM Developer (with .NET Experience) || Hamilton Township, NJ (Hybrid 2-3 Days Per Week Onsite) ( Only Locals)",Azure,Data Engineering & Cloud
 3903458524,"Hiring for MS Dynamics CRM Developer (with .NET Experience) || Hamilton Township, NJ (Hybrid 2-3 Days Per Week Onsite) ( Only Locals)",Agile,Professional Competencies
@@ -67264,6 +67368,7 @@ job_id,title,skill_name,category
 3903808456,Project Engineer - Remote,Technical Support,IT Support
 3903808478,District Leader,Project Management,Professional Competencies
 3903808496,.Net Developer,Java,Programming
+3903808496,.Net Developer,JavaScript,Programming
 3903808496,.Net Developer,React,Web Development
 3903808496,.Net Developer,SQL,Databases
 3903808496,.Net Developer,Azure,Data Engineering & Cloud
@@ -67427,6 +67532,7 @@ job_id,title,skill_name,category
 3903810888,D&D Procurement Manager,Excel,Data Analytics
 3903810890,Radiation Safety Technician 3,Excel,Data Analytics
 3903810892,Software Developer Intern - Federal Health Grants - Campus 2024 -,Java,Programming
+3903810892,Software Developer Intern - Federal Health Grants - Campus 2024 -,React,Web Development
 3903810892,Software Developer Intern - Federal Health Grants - Campus 2024 -,AWS,Data Engineering & Cloud
 3903810892,Software Developer Intern - Federal Health Grants - Campus 2024 -,Cloud Computing,Cloud & Infrastructure
 3903810893,Security Officer,Excel,Data Analytics
@@ -67787,6 +67893,7 @@ job_id,title,skill_name,category
 3903816096,Java Architect with AWS exp.,Java,Programming
 3903816096,Java Architect with AWS exp.,HTML,Web Development
 3903816096,Java Architect with AWS exp.,CSS,Web Development
+3903816096,Java Architect with AWS exp.,React,Web Development
 3903816096,Java Architect with AWS exp.,AWS,Data Engineering & Cloud
 3903816096,Java Architect with AWS exp.,Kubernetes,Developer Tools
 3903816160,Manager of Nursing Program Development,Excel,Data Analytics
@@ -68498,6 +68605,7 @@ job_id,title,skill_name,category
 3903829231,UI Angular Developer,JavaScript,Programming
 3903829231,UI Angular Developer,HTML,Web Development
 3903829231,UI Angular Developer,CSS,Web Development
+3903829231,UI Angular Developer,React,Web Development
 3903829246,Area Air Logistics Pricing Specialist,Excel,Data Analytics
 3903829246,Area Air Logistics Pricing Specialist,Project Management,Professional Competencies
 3903829273,Senior Accountant,Excel,Data Analytics
@@ -69954,6 +70062,7 @@ job_id,title,skill_name,category
 3903852006,"Control Systems Technician - Goodyear, AZ",Troubleshooting,IT Support
 3903852006,"Control Systems Technician - Goodyear, AZ",Project Management,Professional Competencies
 3903852007,"Site EHS Manager, BHM1",Data Analysis,Data Analytics
+3903852011,Software Development Engineer,React,Web Development
 3903852011,Software Development Engineer,Machine Learning,AI & Machine Learning
 3903852011,Software Development Engineer,AWS,Data Engineering & Cloud
 3903852012,"Manager, Supply Chain, Maintenance Central Services",SQL,Databases
@@ -70989,6 +71098,7 @@ job_id,title,skill_name,category
 3903897959,Software Engineer III,Python,Programming
 3903897959,Software Engineer III,Java,Programming
 3903897959,Software Engineer III,C++,Programming
+3903897959,Software Engineer III,JavaScript,Programming
 3903897959,Software Engineer III,HTML,Web Development
 3903897959,Software Engineer III,SQL,Databases
 3903897959,Software Engineer III,AWS,Data Engineering & Cloud
@@ -72226,6 +72336,7 @@ job_id,title,skill_name,category
 3904093392,Civil Engineer,Project Management,Professional Competencies
 3904093852,Executive Assistant,Excel,Data Analytics
 3904094004,.Net Developer,Java,Programming
+3904094004,.Net Developer,JavaScript,Programming
 3904094004,.Net Developer,React,Web Development
 3904094004,.Net Developer,SQL,Databases
 3904094004,.Net Developer,Azure,Data Engineering & Cloud
@@ -73554,6 +73665,7 @@ job_id,title,skill_name,category
 3904367799,Software Development Engineering Intern,JavaScript,Programming
 3904367799,Software Development Engineering Intern,HTML,Web Development
 3904367799,Software Development Engineering Intern,CSS,Web Development
+3904367799,Software Development Engineering Intern,React,Web Development
 3904367799,Software Development Engineering Intern,Machine Learning,AI & Machine Learning
 3904367799,Software Development Engineering Intern,Agile,Professional Competencies
 3904367799,Software Development Engineering Intern,Scrum,Professional Competencies
@@ -75514,6 +75626,7 @@ job_id,title,skill_name,category
 3904394197,"Director, Learning & Development (Onboarding)",Agile,Professional Competencies
 3904394223,Sr. Software Engineer,JavaScript,Programming
 3904394223,Sr. Software Engineer,TypeScript,Programming
+3904394223,Sr. Software Engineer,React,Web Development
 3904394223,Sr. Software Engineer,SQL,Databases
 3904394223,Sr. Software Engineer,AWS,Data Engineering & Cloud
 3904394223,Sr. Software Engineer,Azure,Data Engineering & Cloud
@@ -75851,6 +75964,7 @@ job_id,title,skill_name,category
 3904402809,Associate Director of the Oxy Fund - Parent Giving,Excel,Data Analytics
 3904402847,Junior Employee Support Specialist,Excel,Data Analytics
 3904402875,Back End Developer,Java,Programming
+3904402875,Back End Developer,React,Web Development
 3904402875,Back End Developer,AWS,Data Engineering & Cloud
 3904402909,Industrial Engineering Intern,Excel,Data Analytics
 3904402973,IT Project Manager,Agile,Professional Competencies
@@ -77561,6 +77675,7 @@ job_id,title,skill_name,category
 3904507732,Flutter Developer,GitHub,Developer Tools
 3904507747,Integrated Media Planner,Excel,Data Analytics
 3904507747,Integrated Media Planner,Tableau,Data Analytics
+3904507852,Full-stack Engineer,React,Web Development
 3904507861,Java Software Engineer,Java,Programming
 3904507862,AWS Architect,AWS,Data Engineering & Cloud
 3904507870,Sr. IT Services Technician,System Administration,Systems Administration
@@ -77715,6 +77830,7 @@ job_id,title,skill_name,category
 3904510671,Deployment Manager (AV and Interactive Systems),Project Management,Professional Competencies
 3904511022,"Human Resources Consultant, Employee Benefits - RogersGray",Excel,Data Analytics
 3904511116,Quant Developer,Python,Programming
+3904511128,C#.NET Developer,React,Web Development
 3904511132,Python/Golang Developer,Python,Programming
 3904511132,Python/Golang Developer,AWS,Data Engineering & Cloud
 3904511132,Python/Golang Developer,Azure,Data Engineering & Cloud
@@ -78760,6 +78876,7 @@ job_id,title,skill_name,category
 3904580674,Sales Operations Manager,Excel,Data Analytics
 3904580674,Sales Operations Manager,Project Management,Professional Competencies
 3904580691,"Full Stack Engineer with C#, Oracle, and ReactJS",JavaScript,Programming
+3904580691,"Full Stack Engineer with C#, Oracle, and ReactJS",React,Web Development
 3904580691,"Full Stack Engineer with C#, Oracle, and ReactJS",MySQL,Databases
 3904580691,"Full Stack Engineer with C#, Oracle, and ReactJS",Scrum,Professional Competencies
 3904580879,Smartsheet Developer,Python,Programming
@@ -78940,6 +79057,7 @@ job_id,title,skill_name,category
 3904599802,Software Engineer I,Java,Programming
 3904599802,Software Engineer I,C++,Programming
 3904599802,Software Engineer I,JavaScript,Programming
+3904599802,Software Engineer I,React,Web Development
 3904599802,Software Engineer I,SQL,Databases
 3904599802,Software Engineer I,PostgreSQL,Databases
 3904599802,Software Engineer I,Agile,Professional Competencies
@@ -81157,6 +81275,7 @@ job_id,title,skill_name,category
 3904933949,Product Owner - Telecom,Agile,Professional Competencies
 3904933949,Product Owner - Telecom,Project Management,Professional Competencies
 3904934072,Web User Interface Developer | Part Time Work | W2 Acceptable,TypeScript,Programming
+3904934072,Web User Interface Developer | Part Time Work | W2 Acceptable,React,Web Development
 3904934072,Web User Interface Developer | Part Time Work | W2 Acceptable,Data Analysis,Data Analytics
 3904934072,Web User Interface Developer | Part Time Work | W2 Acceptable,Data Visualization,Data Analytics
 3904934072,Web User Interface Developer | Part Time Work | W2 Acceptable,Git,Developer Tools
@@ -81744,6 +81863,7 @@ job_id,title,skill_name,category
 3904943673,Data Engineer,AWS,Data Engineering & Cloud
 3904943724,Marketing Program Manager IV,Troubleshooting,IT Support
 3904943737,Enterprise Platform Architect,Java,Programming
+3904943737,Enterprise Platform Architect,React,Web Development
 3904943737,Enterprise Platform Architect,AWS,Data Engineering & Cloud
 3904943737,Enterprise Platform Architect,Azure,Data Engineering & Cloud
 3904943737,Enterprise Platform Architect,Docker,Developer Tools
@@ -82107,6 +82227,7 @@ job_id,title,skill_name,category
 3904948759,Implementation Analyst I,Troubleshooting,IT Support
 3904948762,Senior QA Analyst,Java,Programming
 3904948762,Senior QA Analyst,JavaScript,Programming
+3904948762,Senior QA Analyst,React,Web Development
 3904948762,Senior QA Analyst,SQL,Databases
 3904948762,Senior QA Analyst,Troubleshooting,IT Support
 3904948762,Senior QA Analyst,Agile,Professional Competencies
@@ -83292,6 +83413,7 @@ job_id,title,skill_name,category
 3904956042,Lead QA Analyst,Python,Programming
 3904956042,Lead QA Analyst,Java,Programming
 3904956042,Lead QA Analyst,JavaScript,Programming
+3904956042,Lead QA Analyst,React,Web Development
 3904956042,Lead QA Analyst,SQL,Databases
 3904956042,Lead QA Analyst,Troubleshooting,IT Support
 3904956052,Site Reliability Engineer - REMOTE,Python,Programming
@@ -85407,6 +85529,8 @@ job_id,title,skill_name,category
 3905205245,Change Project Manager,Project Management,Professional Competencies
 3905205290,Technology - Summer Intern,Java,Programming
 3905205290,Technology - Summer Intern,C++,Programming
+3905205290,Technology - Summer Intern,JavaScript,Programming
+3905205290,Technology - Summer Intern,React,Web Development
 3905205290,Technology - Summer Intern,Excel,Data Analytics
 3905205290,Technology - Summer Intern,Project Management,Professional Competencies
 3905205309,"RN Case Manager - Hybrid, North Houston, TX",Excel,Data Analytics
@@ -86207,6 +86331,7 @@ job_id,title,skill_name,category
 3905233912,WMS / JIT CORPORATE I.T. MANAGER,Agile,Professional Competencies
 3905233912,WMS / JIT CORPORATE I.T. MANAGER,Project Management,Professional Competencies
 3905233967,Salesforce Vlocity developer,Java,Programming
+3905233967,Salesforce Vlocity developer,JavaScript,Programming
 3905233967,Salesforce Vlocity developer,GitHub,Developer Tools
 3905233984,Data Scientist,Machine Learning,AI & Machine Learning
 3905233992,"Account Director, Customer Success",Data Analysis,Data Analytics
@@ -87605,6 +87730,7 @@ job_id,title,skill_name,category
 3905284662,Clinical Research Coordinator,Troubleshooting,IT Support
 3905284666,Revenue Manager,Excel,Data Analytics
 3905284674,"Tech Manager, Engineering - Merch",Java,Programming
+3905284674,"Tech Manager, Engineering - Merch",React,Web Development
 3905284674,"Tech Manager, Engineering - Merch",SQL,Databases
 3905284674,"Tech Manager, Engineering - Merch",Google Cloud,Data Engineering & Cloud
 3905284674,"Tech Manager, Engineering - Merch",Agile,Professional Competencies
@@ -87713,6 +87839,7 @@ job_id,title,skill_name,category
 3905286152,Fullstack Developer,TypeScript,Programming
 3905286152,Fullstack Developer,HTML,Web Development
 3905286152,Fullstack Developer,CSS,Web Development
+3905286152,Fullstack Developer,React,Web Development
 3905286152,Fullstack Developer,Node.js,Web Development
 3905286152,Fullstack Developer,AWS,Data Engineering & Cloud
 3905286237,Director of Civil Engineering,Project Management,Professional Competencies
@@ -87878,6 +88005,7 @@ job_id,title,skill_name,category
 3905288345,Remote Job - Project Manager - Creative Services,Project Management,Professional Competencies
 3905288379,"Designer, Architectural - Biopharma & Life Science",Excel,Data Analytics
 3905288395,Developer,Java,Programming
+3905288395,Developer,JavaScript,Programming
 3905288395,Developer,React,Web Development
 3905288395,Developer,SQL,Databases
 3905288395,Developer,Azure,Data Engineering & Cloud
@@ -88213,6 +88341,7 @@ job_id,title,skill_name,category
 3905292357,Project Manager/Estimator (Demolition),Excel,Data Analytics
 3905292357,Project Manager/Estimator (Demolition),Project Management,Professional Competencies
 3905292405,Java Software Engineer,Java,Programming
+3905292405,Java Software Engineer,JavaScript,Programming
 3905292405,Java Software Engineer,HTML,Web Development
 3905292405,Java Software Engineer,CSS,Web Development
 3905292405,Java Software Engineer,MongoDB,Databases
@@ -88489,6 +88618,7 @@ job_id,title,skill_name,category
 3905295844,Software Engineer,Python,Programming
 3905295844,Software Engineer,Java,Programming
 3905295844,Software Engineer,JavaScript,Programming
+3905295844,Software Engineer,React,Web Development
 3905295844,Software Engineer,SQL,Databases
 3905295844,Software Engineer,AWS,Data Engineering & Cloud
 3905295844,Software Engineer,Troubleshooting,IT Support
@@ -89517,6 +89647,7 @@ job_id,title,skill_name,category
 3905305316,Social Media Content Creator,Project Management,Professional Competencies
 3905305317,Senior Java Developer,Python,Programming
 3905305317,Senior Java Developer,Java,Programming
+3905305317,Senior Java Developer,JavaScript,Programming
 3905305317,Senior Java Developer,SQL,Databases
 3905305317,Senior Java Developer,AWS,Data Engineering & Cloud
 3905305351,"Manager, Media Planning",Agile,Professional Competencies
@@ -90449,6 +90580,7 @@ job_id,title,skill_name,category
 3905328754,Staff SW Engineer,JavaScript,Programming
 3905328754,Staff SW Engineer,HTML,Web Development
 3905328754,Staff SW Engineer,CSS,Web Development
+3905328754,Staff SW Engineer,React,Web Development
 3905328754,Staff SW Engineer,SQL,Databases
 3905328754,Staff SW Engineer,MongoDB,Databases
 3905328754,Staff SW Engineer,GitHub,Developer Tools
@@ -91125,6 +91257,7 @@ job_id,title,skill_name,category
 3905334278,Remote Project Manager III,Agile,Professional Competencies
 3905334278,Remote Project Manager III,Scrum,Professional Competencies
 3905334285,CIB Technology-Application Developer - Associate,Java,Programming
+3905334285,CIB Technology-Application Developer - Associate,React,Web Development
 3905334285,CIB Technology-Application Developer - Associate,SQL,Databases
 3905334285,CIB Technology-Application Developer - Associate,Google Cloud,Data Engineering & Cloud
 3905334285,CIB Technology-Application Developer - Associate,Agile,Professional Competencies
@@ -91141,6 +91274,7 @@ job_id,title,skill_name,category
 3905334463,Full Stack Developer,Java,Programming
 3905334463,Full Stack Developer,JavaScript,Programming
 3905334463,Full Stack Developer,CSS,Web Development
+3905334463,Full Stack Developer,React,Web Development
 3905334463,Full Stack Developer,SQL,Databases
 3905334463,Full Stack Developer,PostgreSQL,Databases
 3905334463,Full Stack Developer,AWS,Data Engineering & Cloud
@@ -92201,6 +92335,7 @@ job_id,title,skill_name,category
 3905350159,EHS Specialist,Project Management,Professional Competencies
 3905350160,Operations Manager,Project Management,Professional Competencies
 3905350185,Back End Developer,Java,Programming
+3905350185,Back End Developer,React,Web Development
 3905350185,Back End Developer,AWS,Data Engineering & Cloud
 3905350188,Strategic Finance Manager,Excel,Data Analytics
 3905350188,Strategic Finance Manager,Data Analysis,Data Analytics
@@ -94076,6 +94211,7 @@ job_id,title,skill_name,category
 3905650517,Chief Technology Officer,Java,Programming
 3905650517,Chief Technology Officer,C++,Programming
 3905650517,Chief Technology Officer,JavaScript,Programming
+3905650517,Chief Technology Officer,React,Web Development
 3905650517,Chief Technology Officer,SQL,Databases
 3905650517,Chief Technology Officer,MySQL,Databases
 3905650517,Chief Technology Officer,PostgreSQL,Databases
@@ -94169,6 +94305,7 @@ job_id,title,skill_name,category
 3905658745,"RCM Coordinator, Remote (Temp to Perm)",Excel,Data Analytics
 3905658752,Senior Environmental Research Engineer/Scientist- Remote,Technical Support,IT Support
 3905658754,Salesforce Administrator (*) Remote,Troubleshooting,IT Support
+3905658757,Sr EDI Software Engineer I (Remote),React,Web Development
 3905658757,Sr EDI Software Engineer I (Remote),AWS,Data Engineering & Cloud
 3905658757,Sr EDI Software Engineer I (Remote),Azure,Data Engineering & Cloud
 3905658757,Sr EDI Software Engineer I (Remote),Kubernetes,Developer Tools
@@ -94430,6 +94567,7 @@ job_id,title,skill_name,category
 3905670310,Director of Software Development,Java,Programming
 3905670310,Director of Software Development,JavaScript,Programming
 3905670310,Director of Software Development,TypeScript,Programming
+3905670310,Director of Software Development,React,Web Development
 3905670310,Director of Software Development,SQL,Databases
 3905670310,Director of Software Development,Docker,Developer Tools
 3905670310,Director of Software Development,Kubernetes,Developer Tools
@@ -94618,6 +94756,7 @@ job_id,title,skill_name,category
 3905686794,Expert Sales Executive - Thrissur,Agile,Professional Competencies
 3905686890,"Software Engineer, iOS, 7+ Years of Experience",Statistics,Data Analytics
 3905686990,Full Stack Software Developer,JavaScript,Programming
+3905686990,Full Stack Software Developer,React,Web Development
 3905686990,Full Stack Software Developer,Agile,Professional Competencies
 3905686991,Remote Pilot Operator at D01,Excel,Data Analytics
 3905687432,Full Stack Engineer - BigBox,Machine Learning,AI & Machine Learning
@@ -95235,6 +95374,7 @@ job_id,title,skill_name,category
 3905827661,Exciting Opportunity: SAP Data Migration Lead Contract Role,SQL,Databases
 3905827661,Exciting Opportunity: SAP Data Migration Lead Contract Role,Data Analysis,Data Analytics
 3905827667,Back End Developer,Java,Programming
+3905827667,Back End Developer,React,Web Development
 3905827667,Back End Developer,AWS,Data Engineering & Cloud
 3905827771,Software Engineer,SQL,Databases
 3905827776,Vibration Analyst,Troubleshooting,IT Support
@@ -95433,6 +95573,7 @@ job_id,title,skill_name,category
 3905833198,Senior Software Engineer,TypeScript,Programming
 3905833198,Senior Software Engineer,HTML,Web Development
 3905833198,Senior Software Engineer,CSS,Web Development
+3905833198,Senior Software Engineer,React,Web Development
 3905833198,Senior Software Engineer,PostgreSQL,Databases
 3905833198,Senior Software Engineer,AWS,Data Engineering & Cloud
 3905833198,Senior Software Engineer,Azure,Data Engineering & Cloud
@@ -96350,6 +96491,7 @@ job_id,title,skill_name,category
 3905857615,PEGA Senior Systems Architect,SQL,Databases
 3905857795,"Assistant Logistics Coordinator, Wholesale Jewelry",Excel,Data Analytics
 3905857842,Salesforce Developer,Java,Programming
+3905857842,Salesforce Developer,JavaScript,Programming
 3905857887,Customer Success Manager (S2P),Excel,Data Analytics
 3905857887,Customer Success Manager (S2P),Technical Support,IT Support
 3905857987,Integrations Solutions Developer,Python,Programming
@@ -97061,6 +97203,7 @@ job_id,title,skill_name,category
 3905872996,Web Developer - level 3,JavaScript,Programming
 3905872996,Web Developer - level 3,HTML,Web Development
 3905872996,Web Developer - level 3,CSS,Web Development
+3905872996,Web Developer - level 3,React,Web Development
 3905872996,Web Developer - level 3,Docker,Developer Tools
 3905872996,Web Developer - level 3,Agile,Professional Competencies
 3905873003,Service Coordinator,Excel,Data Analytics
@@ -97187,6 +97330,7 @@ job_id,title,skill_name,category
 3905874502,Automation Developer (Simulation V&V Team) with Security Clearance,JavaScript,Programming
 3905874502,Automation Developer (Simulation V&V Team) with Security Clearance,HTML,Web Development
 3905874502,Automation Developer (Simulation V&V Team) with Security Clearance,CSS,Web Development
+3905874502,Automation Developer (Simulation V&V Team) with Security Clearance,React,Web Development
 3905874502,Automation Developer (Simulation V&V Team) with Security Clearance,SQL,Databases
 3905874502,Automation Developer (Simulation V&V Team) with Security Clearance,Excel,Data Analytics
 3905874502,Automation Developer (Simulation V&V Team) with Security Clearance,Data Analysis,Data Analytics
@@ -97253,6 +97397,7 @@ job_id,title,skill_name,category
 3905874889,Supply Chain Architect,Project Management,Professional Competencies
 3905874895,Mechanical Engineer/Project Manager (HVAC),Project Management,Professional Competencies
 3905874903,Velocity Developer,Java,Programming
+3905874903,Velocity Developer,JavaScript,Programming
 3905874905,C# Automation Engineer,SQL,Databases
 3905874905,C# Automation Engineer,Git,Developer Tools
 3905874906,SUPPLY CHAIN SYSTEMS ANALYST,SQL,Databases
@@ -97763,6 +97908,7 @@ job_id,title,skill_name,category
 3905884184,Fullstack Developer,TypeScript,Programming
 3905884184,Fullstack Developer,HTML,Web Development
 3905884184,Fullstack Developer,CSS,Web Development
+3905884184,Fullstack Developer,React,Web Development
 3905884184,Fullstack Developer,Node.js,Web Development
 3905884184,Fullstack Developer,AWS,Data Engineering & Cloud
 3905884193,AV Service Technician,LAN,Networking
@@ -100626,6 +100772,7 @@ job_id,title,skill_name,category
 3906231358,Continuous Improvement Coordinator,Project Management,Professional Competencies
 3906231364,"EverConnect - Associate Onboarding Manager (Remote, US/CAN)",Project Management,Professional Competencies
 3906231377,"Automation Test Lead, Must Nightwatch JS, NPM Exp.",Java,Programming
+3906231377,"Automation Test Lead, Must Nightwatch JS, NPM Exp.",JavaScript,Programming
 3906231377,"Automation Test Lead, Must Nightwatch JS, NPM Exp.",TypeScript,Programming
 3906231377,"Automation Test Lead, Must Nightwatch JS, NPM Exp.",Git,Developer Tools
 3906231377,"Automation Test Lead, Must Nightwatch JS, NPM Exp.",Agile,Professional Competencies
@@ -102434,6 +102581,7 @@ job_id,title,skill_name,category
 3906257719,Database Developer,Agile,Professional Competencies
 3906257719,Database Developer,Scrum,Professional Competencies
 3906257971,Back End Developer,Java,Programming
+3906257971,Back End Developer,React,Web Development
 3906257971,Back End Developer,AWS,Data Engineering & Cloud
 3906258035,Payments Specialist I,Excel,Data Analytics
 3906258035,Payments Specialist I,Windows,Operating Systems
