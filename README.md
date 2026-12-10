@@ -47,8 +47,8 @@ The project uses two job market datasets:
 | Category | Technologies |
 |---|---|
 | Programming | Python |
-| Data Processing | Pandas |
-| Data Analysis | Exploratory Data Analysis |
+| Data Processing | Pandas, NumPy |
+| Data Analysis | Exploratory data analysis, rank comparison, bootstrap confidence intervals |
 | Text Processing | Rule-based role classification, taxonomy-based skill extraction (regex) |
 | Visualization | Plotly, Matplotlib |
 | Dashboard | Streamlit |
@@ -105,6 +105,29 @@ Findings below compare **tech postings only** and use **ranks** (1 = most demand
 | Azure | 23 | 5 |
 | Machine Learning | 19 | 10 |
 
+### Pay by Skill (global tech postings)
+
+Based on 1,999 full-time global tech postings that state a salary in USD (median $137,177 a year). Each skill is compared **like for like**: postings with the skill against postings without it, within the same role category and experience level, with a 95% bootstrap interval.
+
+- **Most of the "AI pays more" gap comes from the kind of job, not the skill.** Postings that mention PyTorch advertise 33% higher median pay, but compared like for like the gap falls to +8%, and the interval includes zero. TensorFlow falls from +28% to +3%, and NLP from +31% to −1%.
+- **Clear like-for-like premiums:** Large Language Models +18% (only 35 postings, wide interval), Apache Spark +17%, Machine Learning +15%, Hadoop +14%, Google Cloud +11%, Kubernetes +8%, AWS +7%, Python +6%.
+- **Support and office skills come with lower pay:** IT Support −41%, Technical Support −25%, Excel −16%.
+- **Common skills don't set a posting apart on pay:** SQL −5%, JavaScript −6% and React −8%. These skills are asked for in many jobs, including junior ones, so on their own they don't signal higher pay.
+- 11 skills show higher pay, 17 lower and 24 no clear difference.
+
+| Skill | Postings | Raw gap | Like-for-like gap | 95% interval |
+|---|---:|---:|---:|---:|
+| Apache Spark | 102 | +24.4% | +17.3% | +9.9% to +24.6% |
+| Machine Learning | 318 | +28.6% | +15.1% | +8.1% to +38.9% |
+| Kubernetes | 162 | +14.3% | +8.2% | +2.4% to +13.4% |
+| PyTorch | 53 | +33.3% | +8.4% | 0.0% to +18.8% |
+| AWS | 415 | +11.3% | +6.9% | +1.9% to +9.8% |
+| Python | 593 | +15.4% | +6.3% | +2.2% to +12.1% |
+| SQL | 564 | −7.1% | −5.4% | −8.9% to −0.7% |
+| Excel | 184 | −28.3% | −15.8% | −21.3% to −9.4% |
+
+This shows association, not cause: a skill linked to higher pay may simply appear in harder jobs within the same broad role category.
+
 These findings describe the available datasets, not the entire job market.
 
 ---
@@ -119,11 +142,15 @@ These findings describe the available datasets, not the entire job market.
 
 ![Skill Analysis](screenshots/skill_analysis.png)
 
+### Pay by Skill
+
+![Pay by Skill](screenshots/pay_by_skill.png)
+
 ---
 
 ## 🖥️ Interactive Dashboard Features
 
-The Streamlit dashboard contains six sections:
+The Streamlit dashboard contains seven sections:
 
 A sidebar switch measures demand among **tech postings** (default) or **all postings**.
 
@@ -131,8 +158,9 @@ A sidebar switch measures demand among **tech postings** (default) or **all post
 2. **Skill Analysis** – Top skills per market, India vs global comparison, and a table with each skill's rank in both markets.
 3. **Category Comparison** – India vs global demand by skill category, with the demand gap in percentage points.
 4. **Market Opportunities** – Skills detected in both markets, and skills detected in only one dataset.
-5. **India Job Analysis** – Top job locations and a filterable table of Indian job postings by role category.
-6. **About the Data** – Sources, definitions, method and limitations, with figures read from the data.
+5. **Pay by Skill** – Like-for-like pay gap for each skill with its 95% interval, and median pay by role and experience level (global postings).
+6. **India Job Analysis** – Top job locations and a filterable table of Indian job postings by role category.
+7. **About the Data** – Sources, definitions, method and limitations, with figures read from the data.
 
 ---
 
@@ -163,6 +191,15 @@ A sidebar switch measures demand among **tech postings** (default) or **all post
 - Each skill and category is also ranked within each market (1 = most demanded).
 - The dashboard has a sidebar switch between the two bases; tech postings is the default.
 
+### 6. Pay by Skill (global only)
+- **Sample:** global tech postings that are full-time and state a salary in USD. Indian postings are not used because about 70% say "Not Disclosed by Recruiter".
+- **Annual pay:** the stated median, otherwise the midpoint of the advertised range, converted to a year (hourly × 2,080, weekly × 52, monthly × 12). Values outside $20,000–$1,000,000 are dropped as data-entry errors (e.g. an hourly rate marked "yearly").
+- **Raw gap:** median pay of postings with a skill vs without it.
+- **Like-for-like gap:** the same comparison made within each group of postings with the same role category and experience level, then combined, weighting each group by its postings with the skill. This removes the part of the gap that exists only because some roles or levels pay more in general.
+- **95% interval:** bootstrap with 1,000 resamples, resampling within each group. "Higher pay" or "Lower pay" is shown only when the interval excludes zero.
+- Only skills with at least 30 salaried postings are reported.
+- **Cross-check:** a regression of log pay on the skill plus role-and-level groups ranks the skills almost the same way (Spearman 0.96).
+
 ### Category Demand (tech postings)
 
 | Skill Category | India % | Global % | India rank | Global rank |
@@ -187,6 +224,7 @@ A sidebar switch measures demand among **tech postings** (default) or **all post
 - **Limited skill list:** 67 skills. Some common ones, such as Angular, are not included.
 - **Rule-based classification:** role categories come from keyword rules and may misclassify unusual titles.
 - **Market-specific skills:** a skill detected in only one dataset is not necessarily absent from the other market.
+- **Pay by skill is association, not cause,** and covers only the global data. Role categories are broad, so a skill can stand for a better- or worse-paid kind of job within the same category (for example IT Support within IT & Infrastructure). Salaries are advertised ranges, not actual pay. Only about 30% of global tech postings state a salary, and those come about twice as often from states with pay-transparency laws (39% from California, New York, Washington or Colorado, against 20% of postings without a salary), where pay tends to be higher.
 
 Results are dataset-based observations, not a direct measurement of current job-market demand.
 
@@ -233,6 +271,7 @@ python run_pipeline.py
 | 6 | `src/extract_skills.py` | `global_skills_extracted.csv` |
 | 7 | `src/compare_markets.py` | comparison, common and market-specific skill tables |
 | 8 | `src/analyze_global_skills.py` | `reports/global_top_20_skills.csv` and `.png` (from LinkedIn's own skill tags) |
+| 9 | `src/analyze_pay_by_skill.py` | `global_pay_by_skill.csv`, `global_pay_by_role_level.csv` |
 
 Re-running the pipeline needs the raw datasets in `data/raw/`. The dashboard itself only needs the files already in `data/processed/`.
 
@@ -305,7 +344,7 @@ updates for Python packages and GitHub Actions.
 - Ignore company "About us" text when extracting skills from descriptions.
 - Expand the skill list (for example Angular) and resolve the India classifier's uncertain titles.
 - Integrate more recent job market datasets, so both markets cover the same period.
-- Estimate which skills are linked to higher salaries, using the global salary data.
+- Compare pay within narrower roles (e.g. "data engineer" rather than "Data Analytics") and by US state.
 
 ---
 

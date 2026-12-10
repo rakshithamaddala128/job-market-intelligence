@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(page_title="Job Market Intelligence", page_icon="📊", layout="wide")
@@ -27,6 +28,8 @@ def load_data():
         "categories": "india_global_category_comparison.csv",
         "common": "common_skills.csv",
         "specific": "market_specific_skills.csv",
+        "pay_by_skill": "global_pay_by_skill.csv",
+        "pay_by_level": "global_pay_by_role_level.csv",
     }
 
     result = {}
@@ -51,6 +54,8 @@ comparison = data["comparison"]
 categories = data["categories"]
 common = data["common"]
 specific = data["specific"]
+pay_by_skill = data["pay_by_skill"]
+pay_by_level = data["pay_by_level"]
 
 
 # SIDEBAR
@@ -126,12 +131,13 @@ def with_market_labels(table, id_col):
     return long
 
 
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+tab1, tab2, tab3, tab4, tab_pay, tab5, tab6 = st.tabs(
     [
         "Market Overview",
         "Skill Analysis",
         "Category Comparison",
         "Market Opportunities",
+        "Pay by Skill",
         "India Job Analysis",
         "About the Data",
     ]
@@ -388,6 +394,189 @@ with tab4:
     )
 
 
+# TAB: PAY BY SKILL
+VERDICT_COLORS = {
+    "Higher pay": "#257de0",
+    "No clear difference": "#8c8c8c",
+    "Lower pay": "#ec4647",
+}
+LEVEL_ORDER = ["Entry level", "Associate", "Mid-Senior level", "Director", "Not stated"]
+
+with tab_pay:
+    st.subheader("Which Skills Come With Higher Pay?")
+    undisclosed = (
+        india_jobs["job_salary"].str.contains("Not Disclosed", na=False).mean()
+        if "job_salary" in india_jobs
+        else None
+    )
+    india_note = (
+        f"India is not included: {undisclosed:.0%} of Naukri postings say "
+        "'Not Disclosed by Recruiter'. "
+        if undisclosed is not None
+        else ""
+    )
+    st.caption(
+        "Global (LinkedIn) tech postings only: full-time, salary stated in USD, "
+        f"{pay_by_skill['postings_with_salary'].min()}+ postings per skill. "
+        f"{india_note}The sidebar setting does not apply here."
+    )
+
+    counts = pay_by_skill["verdict"].value_counts()
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Skills with higher pay", counts.get("Higher pay", 0))
+    c2.metric("No clear difference", counts.get("No clear difference", 0))
+    c3.metric("Skills with lower pay", counts.get("Lower pay", 0))
+
+    skill_rows = pay_by_skill.set_index("skill_name")
+    if "Machine Learning" in skill_rows.index:
+        ml = skill_rows.loc["Machine Learning"]
+        st.info(
+            f"**Compare like for like.** Postings that ask for Machine Learning "
+            f"advertise {ml['raw_premium_pct']:+.0f}% higher median pay. But "
+            "Machine Learning appears mostly in roles and seniority levels that "
+            "pay more anyway. Comparing postings with the same role and "
+            f"experience level, the gap is {ml['like_for_like_premium_pct']:+.0f}%."
+        )
+
+    show_raw = st.checkbox("Also show the raw gap (not like for like)")
+
+    pay = pay_by_skill.sort_values("like_for_like_premium_pct")
+    fig = go.Figure()
+    for verdict, color in VERDICT_COLORS.items():
+        part = pay[pay["verdict"] == verdict]
+        fig.add_trace(
+            go.Scatter(
+                x=part["like_for_like_premium_pct"],
+                y=part["skill_name"],
+                mode="markers",
+                name=verdict,
+                marker={"color": color, "size": 9},
+                error_x={
+                    "type": "data",
+                    "symmetric": False,
+                    "array": part["interval_high_pct"]
+                    - part["like_for_like_premium_pct"],
+                    "arrayminus": part["like_for_like_premium_pct"]
+                    - part["interval_low_pct"],
+                    "color": color,
+                    "thickness": 2,
+                    "width": 0,
+                },
+                customdata=part[
+                    [
+                        "postings_with_salary",
+                        "interval_low_pct",
+                        "interval_high_pct",
+                        "raw_premium_pct",
+                        "median_pay_with_skill",
+                    ]
+                ],
+                hovertemplate=(
+                    "<b>%{y}</b><br>"
+                    "Like-for-like gap: %{x:+.1f}%<br>"
+                    "95% interval: %{customdata[1]:+.1f}% to %{customdata[2]:+.1f}%<br>"
+                    "Raw gap: %{customdata[3]:+.1f}%<br>"
+                    "Median pay with skill: $%{customdata[4]:,.0f}<br>"
+                    "Postings: %{customdata[0]}"
+                    "<extra>%{fullData.name}</extra>"
+                ),
+            )
+        )
+    if show_raw:
+        fig.add_trace(
+            go.Scatter(
+                x=pay["raw_premium_pct"],
+                y=pay["skill_name"],
+                mode="markers",
+                name="Raw gap",
+                marker={
+                    "symbol": "circle-open",
+                    "color": "#666666",
+                    "size": 8,
+                    "line": {"width": 2},
+                },
+                hovertemplate="<b>%{y}</b><br>Raw gap: %{x:+.1f}%<extra></extra>",
+            )
+        )
+    fig.add_vline(x=0, line_width=1, line_color="#666666")
+    fig.update_layout(
+        title="Pay gap: postings with the skill vs without it (same role and level)",
+        height=22 * len(pay) + 160,
+        xaxis={"title": "Difference in median advertised pay", "ticksuffix": "%"},
+        yaxis={
+            "title": None,
+            "categoryorder": "array",
+            "categoryarray": pay["skill_name"].tolist(),
+        },
+        legend={"orientation": "h", "y": 1.02, "yanchor": "bottom", "x": 0},
+        margin={"t": 110},
+    )
+    st.plotly_chart(fig, width="stretch")
+    st.caption(
+        "Dot = gap in median pay between postings with and without the skill, "
+        "compared within the same role category and experience level. Line = 95% "
+        "interval. Grey means the interval includes zero, so the data cannot "
+        "tell whether the skill comes with higher or lower pay."
+    )
+
+    st.dataframe(
+        pay_by_skill[
+            [
+                "skill_name",
+                "postings_with_salary",
+                "median_pay_with_skill",
+                "raw_premium_pct",
+                "like_for_like_premium_pct",
+                "interval_low_pct",
+                "interval_high_pct",
+                "verdict",
+            ]
+        ],
+        column_config={
+            "skill_name": "Skill",
+            "postings_with_salary": "Postings",
+            "median_pay_with_skill": st.column_config.NumberColumn(
+                "Median Pay With Skill", format="$%,d"
+            ),
+            "raw_premium_pct": st.column_config.NumberColumn(
+                "Raw Gap", format="%+.1f%%"
+            ),
+            "like_for_like_premium_pct": st.column_config.NumberColumn(
+                "Like-for-Like Gap", format="%+.1f%%"
+            ),
+            "interval_low_pct": st.column_config.NumberColumn(
+                "95% Low", format="%+.1f%%"
+            ),
+            "interval_high_pct": st.column_config.NumberColumn(
+                "95% High", format="%+.1f%%"
+            ),
+            "verdict": "Verdict",
+        },
+        width="stretch",
+        hide_index=True,
+    )
+
+    st.subheader("Median Pay by Role and Experience Level")
+    levels = [lvl for lvl in LEVEL_ORDER if lvl in set(pay_by_level["level"])]
+    pivot = (
+        pay_by_level.pivot(index="role_category", columns="level", values="median_pay")
+        .reindex(columns=levels)
+        .map(lambda pay: "–" if pd.isna(pay) else f"${pay:,.0f}")
+        .rename_axis(index="Role", columns=None)
+    )
+    st.dataframe(pivot, width="stretch")
+    st.caption("Median annual advertised pay. A dash means fewer than 10 postings.")
+
+    st.warning(
+        "**This shows association, not cause.** A skill that comes with higher "
+        "pay may simply appear in harder or more senior jobs within the same "
+        "broad role category. Salaries are advertised ranges (midpoint used) "
+        "from mostly US 2023–24 postings. Only about 30% of tech postings state "
+        "a salary, and they come about twice as often from states with "
+        "pay-transparency laws (such as California, New York and Washington)."
+    )
+
+
 # TAB 5: INDIA JOB ANALYSIS
 with tab5:
     st.subheader("Indian Job Market Analysis")
@@ -478,6 +667,9 @@ with tab6:
 - **Demand %** = postings mentioning a skill ÷ postings in the selected
   group (tech postings or all postings).
 - **Rank** = position of a skill within its own market (1 = most demanded).
+- **Pay gap** (global only) = difference in median advertised annual pay
+  between postings with and without a skill, compared within the same role
+  category and experience level, with a 95% bootstrap interval.
 """
     )
 

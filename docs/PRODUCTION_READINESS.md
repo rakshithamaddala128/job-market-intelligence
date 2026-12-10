@@ -38,6 +38,12 @@ not apply.
 - Screenshots refreshed.
 - First CI run on GitHub passed all three jobs (lint and test, dependency
   audit, gitleaks full-history secret scan), 2026-12-10.
+- Pay-by-skill analysis (`src/analyze_pay_by_skill.py`, pipeline step 9):
+  like-for-like comparison within role and experience level, seeded
+  bootstrap intervals (output is reproducible), 27 unit tests, cross-checked
+  against a regression (Spearman 0.96). Dashboard "Pay by Skill" tab states
+  that it shows association, not cause. NumPy now imported directly, so it is
+  pinned in `requirements.txt`.
 
 ## Pending
 
@@ -56,6 +62,10 @@ not apply.
   text) because the Naukri dataset has no job descriptions. This cannot be
   fixed with the current data; it is mitigated by comparing ranks and
   documented in the README and the dashboard's "About the Data" tab.
+- Pay by skill uses only the global data (about 70% of Naukri postings do not
+  disclose salary) and only postings that state a salary (about 30% of
+  global tech postings, over-representing pay-transparency states). Stated
+  in the README and on the dashboard.
 - Local secret scanning uses detect-secrets instead of gitleaks, because
   this machine's Windows Application Control policy blocks the Go toolchain
   the gitleaks hook needs. `data/` is excluded locally (hex IDs cause false

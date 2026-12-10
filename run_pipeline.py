@@ -23,6 +23,7 @@ STEPS = [
     "src/extract_skills.py",
     "src/compare_markets.py",
     "src/analyze_global_skills.py",
+    "src/analyze_pay_by_skill.py",
 ]
 
 
