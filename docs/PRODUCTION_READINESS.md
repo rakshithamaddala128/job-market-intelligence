@@ -36,11 +36,13 @@ not apply.
 - Pre-commit hooks: detect-secrets (verified to block a fake AWS key),
   Ruff check and format. `pip-audit`: no known vulnerabilities.
 - Screenshots refreshed.
+- First CI run on GitHub passed all three jobs (lint and test, dependency
+  audit, gitleaks full-history secret scan), 2026-12-10.
 
 ## Pending
 
-- [ ] Push to GitHub and confirm the first CI run passes; then protect the
-      `main` branch (require CI to pass, no force-push) in repo settings.
+- [ ] Protect the `main` branch in repo settings (require CI to pass, no
+      force-push). Needs the repo owner; not possible from the code.
 - [ ] Skill extraction counts skills mentioned only in company "About us"
       text.
 - [ ] Unit tests for the remaining pipeline scripts (`clean_data`,

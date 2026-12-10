@@ -157,15 +157,28 @@ with tab1:
     )
     global_roles["Market"] = "Global"
 
+    roles = pd.concat([india_roles, global_roles], ignore_index=True)
+    is_other = roles["Role"] == "Other"
+    other_count = roles[is_other].set_index("Market")["Job Count"]
+
+    # "Other" is far larger than every tech category, so it would flatten
+    # the chart; its counts are shown in the caption instead.
     fig = px.bar(
-        pd.concat([india_roles, global_roles], ignore_index=True),
+        roles[~is_other],
         x="Role",
         y="Job Count",
         color="Market",
         barmode="group",
-        title="Job Distribution by Role Category (from job titles)",
+        title="Tech Job Titles by Role Category",
     )
     st.plotly_chart(fig, width="stretch")
+    st.caption(
+        "Not shown: titles classified as 'Other' (non-tech or unclear): "
+        f"India {other_count.get('India', 0):,}, "
+        f"Global {other_count.get('Global', 0):,}. "
+        "Some Indian 'Other' postings still count as tech through Naukri's "
+        "'IT Software' functional area."
+    )
 
     st.subheader("Skill Extraction Coverage")
 
