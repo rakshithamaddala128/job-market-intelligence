@@ -77,13 +77,14 @@ The project uses two job market datasets:
 |---|---:|---:|
 | Job Postings | 29,418 | 123,842 |
 | Unique Detected Skills | 57 | 67 |
-| Skill Coverage | 32.35% | 40.16% |
+| Skill Coverage | 32.35% | 36.95% |
 
 ### Important Observations
 
 - Programming skills show relatively higher demand in the Indian dataset.
-- Data Analytics has a higher share of detected skill demand in the global dataset.
+- Data Analytics has a higher share of detected skill demand in the global dataset, driven mostly by Excel.
 - Database-related skills have a notable presence in the Indian dataset.
+- Networking skills are detected at similar rates in both datasets (2.78% India, 2.21% global).
 - Professional competencies and project management skills show considerable demand globally.
 - The analysis identified 57 common detected skills and 10 additional detected skills in the global dataset.
 
@@ -130,7 +131,8 @@ The Streamlit dashboard contains five main sections:
 ### 3. Skill Extraction
 - A shared skill taxonomy of 67 skills with categories and aliases ([skill_taxonomy.csv](data/processed/skill_taxonomy.csv)).
 - **India:** skills matched exactly against the structured `key_skills` field of each posting.
-- **Global:** skills matched with regular expressions against the free-text job description.
+- **Global:** skills matched as whole words against the free-text job description.
+- Some skill names are also ordinary words, so global matching has extra rules for them (see `FREE_TEXT_RULES` in [extract_skills.py](src/extract_skills.py)). For example, "excel" as a verb ("excel in a fast-paced team"), "networking events", "react under pressure", "Palo Alto, CA" and "Crime Statistics Act" are not counted. Each rule was checked by reading random samples of the matches it removed.
 
 ### 4. Market Comparison
 - Skill demand = number of postings mentioning a skill ÷ total postings in that dataset.
@@ -143,9 +145,10 @@ The Streamlit dashboard contains five main sections:
 |---|---:|---:|
 | Programming | 13.73% | 5.90% |
 | Databases | 8.49% | 4.51% |
-| Web Development | 6.35% | 2.70% |
-| Data Analytics | 3.70% | 18.64% |
-| Professional Competencies | 5.14% | 12.28% |
+| Web Development | 6.35% | 2.31% |
+| Networking | 2.78% | 2.21% |
+| Data Analytics | 3.70% | 16.95% |
+| Professional Competencies | 5.14% | 12.15% |
 | AI & Machine Learning | 0.90% | 1.97% |
 
 ---
@@ -154,9 +157,10 @@ The Streamlit dashboard contains five main sections:
 
 - **Different time periods:** the Indian dataset is from 2019; the global dataset is from 2023–2024.
 - **Different extraction methods:** Indian skills come from structured skill tags, while global skills come from free-text descriptions. Part of any India vs global gap may reflect this difference rather than real market differences.
-- **Keyword ambiguity in free text:** some skill names are also ordinary words (for example "excel" in "excel in a fast-paced team", or "Palo Alto" as a city). This can inflate global demand for skills such as Excel, which also drives most of the global Data Analytics figure.
+- **Free-text matching is not perfect:** rules remove the most common non-skill uses of ambiguous words, but some remain, and a skill mentioned only in a company's "About us" text still counts.
+- **Excel dominates Data Analytics:** Excel appears in about 16,000 global postings, mostly non-tech roles, and accounts for most of the global Data Analytics figure.
 - **All postings as denominator:** most postings in both datasets are non-tech roles (about 81% in India and 93% globally fall under "Other"), so demand percentages are diluted differently in each dataset.
-- **Partial coverage:** skills were detected in 32.35% of Indian and 40.16% of global postings.
+- **Partial coverage:** skills were detected in 32.35% of Indian and 36.95% of global postings.
 - **Rule-based classification:** role categories come from keyword rules and may misclassify unusual titles.
 - **Market-specific skills:** a skill detected in only one dataset is not necessarily absent from the other market.
 
@@ -246,7 +250,7 @@ Open the local URL shown in the terminal, usually `http://localhost:8501`.
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest
-python -m ruff check src/classify_job_roles.py tests/
+python -m ruff check src/classify_job_roles.py src/extract_skills.py tests/
 ```
 
 ---
@@ -254,7 +258,7 @@ python -m ruff check src/classify_job_roles.py tests/
 ## 🔮 Future Improvements
 
 - Use the same skill extraction method for both markets.
-- Reduce false positives for ambiguous skill names in free-text descriptions.
+- Ignore company "About us" text when extracting skills from descriptions.
 - Report skill demand among tech roles only, alongside all postings.
 - Add a single command to run the full pipeline.
 - Integrate more recent job market datasets.
