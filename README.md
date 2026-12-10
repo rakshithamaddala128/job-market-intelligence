@@ -45,7 +45,7 @@ The project uses two job market datasets:
 | Category | Technologies |
 |---|---|
 | Programming | Python |
-| Data Processing | Pandas, NumPy |
+| Data Processing | Pandas |
 | Data Analysis | Exploratory Data Analysis |
 | Text Processing | Rule-based role classification, taxonomy-based skill extraction (regex) |
 | Visualization | Plotly, Matplotlib |
@@ -173,20 +173,28 @@ Results are dataset-based observations, not a direct measurement of current job-
 ```text
 job-market-intelligence/
 ├── app.py                     # Streamlit dashboard
+├── run_pipeline.py            # Runs every pipeline step in order
 ├── data/
 │   ├── raw/                   # Source datasets (not committed, see below)
 │   │   ├── india/
 │   │   └── global/
 │   └── processed/             # Cleaned, classified and comparison CSVs used by the dashboard
-├── src/                       # Data pipeline and exploration scripts
+├── src/                       # Data pipeline scripts
 ├── tests/                     # Unit tests
 ├── reports/                   # Exported charts and tables
 ├── screenshots/               # Dashboard screenshots
-├── requirements.txt           # Dashboard dependencies
+├── docs/                      # Production-readiness checklist
+├── requirements.txt           # Runtime dependencies (pinned)
 └── requirements-dev.txt       # Test and lint tools
 ```
 
-### Main pipeline scripts (run from the project root, in this order)
+### Pipeline
+
+Run every step in order with:
+
+```bash
+python run_pipeline.py
+```
 
 | Step | Script | Output |
 |---|---|---|
@@ -197,8 +205,7 @@ job-market-intelligence/
 | 5 | `src/extract_india_skills.py` | `india_skills_extracted.csv`, India demand tables |
 | 6 | `src/extract_skills.py` | `global_skills_extracted.csv` |
 | 7 | `src/compare_markets.py` | comparison, common and market-specific skill tables |
-
-The other scripts in `src/` (`inspect_*`, `validate_*`, `check_*`) were used to explore the data and refine the rules.
+| 8 | `src/analyze_global_skills.py` | `reports/global_top_20_skills.csv` and `.png` (from LinkedIn's own skill tags) |
 
 Re-running the pipeline needs the raw datasets in `data/raw/`. The dashboard itself only needs the files already in `data/processed/`.
 

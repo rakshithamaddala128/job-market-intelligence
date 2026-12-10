@@ -15,20 +15,20 @@ not apply.
   (Excel, React, Windows, LAN, Networking, Spark, Palo Alto, Statistics,
   Agile, Git), checked by sampling removed matches, with unit tests. With
   rules off, the extractor reproduces the previous output exactly.
-- Dev tools (pytest, Ruff) are pinned in `requirements-dev.txt`.
+- Runtime dependencies pinned in `requirements.txt`; unused ones (NumPy,
+  scikit-learn, Seaborn) removed. Dev tools pinned in `requirements-dev.txt`.
+- `run_pipeline.py` runs every step in order from the project root.
+- One-off exploration scripts removed from `src/` (still in git history).
 
 ## Pending
 
-- [ ] Pin versions in `requirements.txt`. Streamlit warns that
-      `use_container_width` (used in `app.py`) is deprecated; an unpinned
-      upgrade could break the dashboard.
+- [ ] Streamlit warns that `use_container_width` (used in `app.py`) is
+      deprecated; replace it with `width="stretch"` before upgrading Streamlit.
 - [ ] Skill extraction counts skills mentioned only in company "About us"
       text.
 - [ ] Report skill demand among tech roles, not only all postings.
 - [ ] Make India and global skill extraction comparable, or keep documenting
       the difference.
-- [ ] Single command to run the full pipeline; consistent project-root paths.
-- [ ] Move one-off `inspect_*` / `validate_*` / `check_*` scripts out of `src/`.
 - [ ] Extend Ruff and tests beyond `classify_job_roles.py` and
       `extract_skills.py`.
 - [ ] Set up gitleaks (pre-commit secret scanning); not installed yet.
