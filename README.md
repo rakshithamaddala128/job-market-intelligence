@@ -2,24 +2,28 @@
 
 [![CI](https://github.com/rakshithamaddala128/job-market-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/rakshithamaddala128/job-market-intelligence/actions/workflows/ci.yml)
 
-An interactive data analytics project that compares Indian and global job markets, identifies in-demand technical skills, and analyzes differences in skill demand across job categories.
+**Which tech skills do employers ask for in India and globally, and which ones come with higher pay?**
+This project analyses 153,000 job postings (Naukri India 2019, LinkedIn global 2023–24) with a tested Python data pipeline and an interactive Streamlit dashboard.
 
-Built using Python, Pandas, Streamlit, and Plotly.
+## 💡 Key Findings at a Glance
 
----
+1. **The core stack is the same everywhere.** SQL, Python, Java and JavaScript are among the top 8 skills in both markets.
+2. **Cloud skills show the biggest gap.** AWS ranks #4 globally against #15 in India, and Azure #5 against #23.
+3. **"AI pays more" is mostly about the job, not the skill.** PyTorch postings advertise 33% higher pay, but compared with similar jobs (same role and experience level) the gap shrinks to 8%, too small to be statistically clear. Apache Spark (+17%), Machine Learning (+15%) and Kubernetes (+8%) keep a clear premium.
 
-## 🎯 Project Overview
+![Pay by Skill dashboard tab](screenshots/pay_by_skill.png)
 
-The Job Market Intelligence & Skill Gap Analyzer provides insights into employment trends and technical skill requirements using job posting datasets from India and the global market.
+## 🛠️ What This Project Demonstrates
 
-The project focuses on:
+- **Data cleaning and joining** of two real job-posting datasets with different structures.
+- **Text classification with rules:** job titles sorted into role categories, and 67 skills detected in free text, with each rule checked against real examples.
+- **Fair comparison:** tech postings only, and ranks instead of raw percentages, because the two sources record skills differently.
+- **Statistics:** like-for-like pay comparison with bootstrap 95% confidence intervals, cross-checked with a regression.
+- **Engineering:** a reproducible one-command pipeline, 133 unit tests, and CI with linting, a dependency audit and secret scanning.
 
-- Analyzing job market trends.
-- Identifying in-demand technical skills.
-- Comparing Indian and global skill demand.
-- Classifying job roles into standardized categories.
-- Identifying common and market-specific skills.
-- Visualizing insights through an interactive dashboard.
+**Built with:** Python · pandas · NumPy · Plotly · Streamlit · pytest · Ruff · GitHub Actions
+
+The full findings, method and limitations are below.
 
 ---
 
@@ -142,9 +146,7 @@ These findings describe the available datasets, not the entire job market.
 
 ![Skill Analysis](screenshots/skill_analysis.png)
 
-### Pay by Skill
-
-![Pay by Skill](screenshots/pay_by_skill.png)
+The Pay by Skill tab is shown at the top of this page.
 
 ---
 
