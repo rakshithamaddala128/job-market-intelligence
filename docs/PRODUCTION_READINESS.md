@@ -44,6 +44,14 @@ not apply.
   against a regression (Spearman 0.96). Dashboard "Pay by Skill" tab states
   that it shows association, not cause. NumPy now imported directly, so it is
   pinned in `requirements.txt`.
+- Merged to `main` 2026-12-11 (PR #1); CI green on `main`.
+- Dependabot updates applied 2026-12-11: numpy 2.5.5, pandas 3.1.2 (major),
+  plotly 7.2.0, streamlit 1.68.0. Tested before applying: 133 unit tests, the
+  dashboard with every widget, and a full pipeline re-run. All dashboard and
+  analysis outputs were byte-identical. Only the untracked intermediate
+  `global_jobs_clean.csv` changed: pandas 3 parses 596 `normalized_salary`
+  values exactly as written in the source (e.g. 117332.79999999999), where
+  pandas 2 rounded them. That column is not used by any analysis.
 
 ## Pending
 
