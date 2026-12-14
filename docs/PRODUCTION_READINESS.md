@@ -52,6 +52,16 @@ not apply.
   `global_jobs_clean.csv` changed: pandas 3 parses 596 `normalized_salary`
   values exactly as written in the source (e.g. 117332.79999999999), where
   pandas 2 rounded them. That column is not used by any analysis.
+- Dataset licences checked 2026-12-14 via the Kaggle dataset metadata:
+  Naukri sample (promptcloud/jobs-on-naukricom) is CC0; LinkedIn
+  (arshkon/linkedin-job-postings) is CC BY-SA 4.0. Source links, licences and
+  attribution added to the README and the dashboard; processed data derived
+  from LinkedIn is shared under CC BY-SA 4.0.
+- Deploy readiness for Streamlit Community Cloud, checked 2026-12-14 from a
+  fresh clone of `main` with only `requirements.txt` installed: dashboard
+  loads and every widget works on Python 3.12 (Cloud default) and 3.13; peak
+  server memory 272 MB (free tier minimum about 690 MB); repo 55 MB; no
+  secrets needed.
 
 ## Pending
 
@@ -61,8 +71,8 @@ not apply.
       text.
 - [ ] Unit tests for the remaining pipeline scripts (`clean_data`,
       `classify_india_roles`, `extract_india_skills`).
-- [ ] Confirm the licences of the Naukri and LinkedIn source datasets allow
-      redistributing the processed CSVs; add source links and attribution.
+- [ ] Deploy on Streamlit Community Cloud (needs the repo owner's sign-in),
+      then add the live link to the top of the README.
 
 ## Accepted risks
 
@@ -74,6 +84,10 @@ not apply.
   disclose salary) and only postings that state a salary (about 30% of
   global tech postings, over-representing pay-transparency states). Stated
   in the README and on the dashboard.
+- Both datasets were scraped from job sites (Naukri.com, LinkedIn) by their
+  publishers. The Kaggle licences cover the datasets, not the job sites' own
+  terms of use. Accepted for a non-commercial portfolio project that publishes
+  aggregated results and job titles, not full posting text.
 - Local secret scanning uses detect-secrets instead of gitleaks, because
   this machine's Windows Application Control policy blocks the Go toolchain
   the gitleaks hook needs. `data/` is excluded locally (hex IDs cause false

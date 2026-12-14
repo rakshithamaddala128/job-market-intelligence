@@ -32,17 +32,22 @@ The full findings, method and limitations are below.
 The project uses two job market datasets:
 
 ### 1. Indian Job Market
-- Source: Naukri.com job postings dataset.
+- Source: [Jobs On Naukri.com](https://www.kaggle.com/datasets/promptcloud/jobs-on-naukricom) by PromptCloud (Kaggle), a sample of Naukri.com job postings.
+- Licence: [CC0 1.0 (public domain)](https://creativecommons.org/publicdomain/zero/1.0/).
 - Dataset period: July–August 2019.
 - Original records: Approximately 30,000.
 - Cleaned job records: 29,418.
 
 ### 2. Global Job Market
-- Source: LinkedIn job postings dataset.
+- Source: [LinkedIn Job Postings (2023 - 2024)](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings) by Arsh Koneru (Kaggle).
+- Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Dataset period: 2023–2024.
 - Cleaned job records: 123,842.
 
 **Note:** The datasets cover different time periods and are not a real-time representation of the current job market.
+
+### Data licence
+The processed files in `data/processed/` are derived from the datasets above. Because the LinkedIn dataset is licensed CC BY-SA 4.0, the processed data derived from it is shared under the same [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence, with attribution to the original authors. The Naukri sample is public domain (CC0). Raw datasets are not included in this repository; download them from the links above.
 
 ---
 

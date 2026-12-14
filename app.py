@@ -643,7 +643,8 @@ with tab6:
         f"""
 | | India | Global |
 |---|---|---|
-| Source | Naukri.com job postings | LinkedIn job postings |
+| Source | [Jobs On Naukri.com](https://www.kaggle.com/datasets/promptcloud/jobs-on-naukricom) by PromptCloud (Kaggle) | [LinkedIn Job Postings (2023 - 2024)](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings) by Arsh Koneru (Kaggle) |
+| Licence | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Period | July–August 2019 | 2023–2024 |
 | Postings (after cleaning) | {india["postings"]:,} | {glob["postings"]:,} |
 | Tech postings | {india["tech_postings"]:,} ({india["tech_postings"] / india["postings"]:.1%}) | {glob["tech_postings"]:,} ({glob["tech_postings"] / glob["postings"]:.1%}) |
@@ -709,4 +710,11 @@ st.caption(
     "India dataset: Naukri 2019 | Global dataset: LinkedIn 2023–2024. "
     "Classification is rule-based; India skills come from structured tags and "
     "global skills from free-text descriptions."
+)
+st.caption(
+    "Data: [Jobs On Naukri.com](https://www.kaggle.com/datasets/promptcloud/jobs-on-naukricom) "
+    "by PromptCloud (CC0) and "
+    "[LinkedIn Job Postings (2023 - 2024)](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings) "
+    "by Arsh Koneru ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). "
+    "Processed data derived from the LinkedIn dataset is shared under CC BY-SA 4.0."
 )
