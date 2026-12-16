@@ -20,9 +20,10 @@ This project analyses 153,000 job postings (Naukri India 2019, LinkedIn global 2
 - **Fair comparison:** tech postings only, and ranks instead of raw percentages, because the two sources record skills differently.
 - **Statistics:** like-for-like pay comparison with bootstrap 95% confidence intervals, cross-checked with a regression.
 - **Turning analysis into a tool:** a "What Should I Learn?" view lists the most-requested skills for a chosen role and market, in order, with each skill's pay gap.
-- **Engineering:** a reproducible one-command pipeline, 154 unit tests, and CI with linting, a dependency audit and secret scanning.
+- **SQL:** the main analyses rewritten as SQLite queries (CTEs, joins, window functions), with tests that check they give the same results as the Python pipeline ([sql/](sql/)).
+- **Engineering:** a reproducible one-command pipeline, 167 unit tests, and CI with linting, a dependency audit and secret scanning.
 
-**Built with:** Python · pandas · NumPy · Plotly · Streamlit · pytest · Ruff · GitHub Actions
+**Built with:** Python · SQL (SQLite) · pandas · NumPy · Plotly · Streamlit · pytest · Ruff · GitHub Actions
 
 The full findings, method and limitations are below.
 
@@ -56,7 +57,7 @@ The processed files in `data/processed/` are derived from the datasets above. Be
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
+| Programming | Python, SQL (SQLite) |
 | Data Processing | Pandas, NumPy |
 | Data Analysis | Exploratory data analysis, rank comparison, bootstrap confidence intervals |
 | Text Processing | Rule-based role classification, taxonomy-based skill extraction (regex) |
@@ -262,6 +263,7 @@ job-market-intelligence/
 │   │   └── global/
 │   └── processed/             # Cleaned, classified and comparison CSVs used by the dashboard
 ├── src/                       # Data pipeline scripts
+├── sql/                       # SQLite versions of the main analyses
 ├── tests/                     # Unit tests
 ├── reports/                   # Exported charts and tables
 ├── screenshots/               # Dashboard screenshots
@@ -350,6 +352,15 @@ python -m ruff check .            # lint
 python -m ruff format --check .   # formatting
 python -m pip_audit -r requirements.txt -r requirements-dev.txt   # known vulnerabilities
 ```
+
+### 6. Run the SQL queries (optional)
+
+```bash
+python sql/run_sql.py                       # list the queries
+python sql/run_sql.py 02_skill_demand_tech  # run one and print the result
+```
+
+The queries recompute the main results in SQLite from `data/processed/`. See [sql/README.md](sql/README.md).
 
 **Continuous integration:** every push and pull request runs the tests, lint,
 formatting check, a dependency vulnerability audit and a

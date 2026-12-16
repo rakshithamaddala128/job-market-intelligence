@@ -67,6 +67,11 @@ not apply.
   dashboard only filters precomputed rows. 21 unit tests; every role and
   market combination checked headlessly with no errors. No user input beyond
   two fixed-choice widgets.
+- SQL versions of the main analyses in `sql/` (2026-12-16): SQLite from the
+  standard library, no new dependency. The schema enforces primary keys,
+  foreign keys and NOT NULL on load. `run_sql.py` runs only the numbered
+  query files in its own folder, so a query name cannot point at another
+  path. 13 tests check that the SQL results match the pipeline's CSVs.
 
 ## Pending
 
