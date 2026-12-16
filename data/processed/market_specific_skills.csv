@@ -1,9 +1,9 @@
 skill_name,india_job_count,india_demand_pct,global_job_count,global_demand_pct,india_tech_job_count,india_tech_demand_pct,global_tech_job_count,global_tech_demand_pct,india_rank,global_rank,india_tech_rank,global_tech_rank,demand_gap_percentage_points,tech_demand_gap_percentage_points,market_presence,skill_category
 CrowdStrike,0,0.0,60,0.05,0,0.0,22,0.24,,63,,63,-0.05,-0.24,Global Only,Cybersecurity
 F5 Load Balancer,0,0.0,13,0.01,0,0.0,6,0.07,,66,,66,-0.01,-0.07,Global Only,Networking
-Generative AI,0,0.0,389,0.31,0,0.0,149,1.66,,39,,49,-0.31,-1.66,Global Only,AI & Machine Learning
+Generative AI,0,0.0,374,0.3,0,0.0,146,1.62,,40,,49,-0.3,-1.62,Global Only,AI & Machine Learning
 Microsoft Defender,0,0.0,20,0.02,0,0.0,11,0.12,,65,,65,-0.02,-0.12,Global Only,Cybersecurity
-Large Language Models,0,0.0,218,0.18,0,0.0,99,1.1,,54,,53,-0.18,-1.1,Global Only,AI & Machine Learning
+Large Language Models,0,0.0,211,0.17,0,0.0,98,1.09,,54,,53,-0.17,-1.09,Global Only,AI & Machine Learning
 Microsoft Purview,0,0.0,11,0.01,0,0.0,5,0.06,,67,,67,-0.01,-0.06,Global Only,Cybersecurity
 NumPy,0,0.0,85,0.07,0,0.0,62,0.69,,62,,57,-0.07,-0.69,Global Only,Data Analytics
 PyTorch,0,0.0,243,0.2,0,0.0,179,1.99,,50,,44,-0.2,-1.99,Global Only,AI & Machine Learning

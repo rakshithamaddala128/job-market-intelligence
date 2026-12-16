@@ -856,8 +856,9 @@ with tab6:
 - **Rule-based classification.** {review_count:,} Indian postings have
   uncertain titles and are flagged for manual review (see the India Job
   Analysis tab).
-- **Free-text matching is not perfect.** Some non-skill uses of words remain,
-  and skills mentioned only in a company's "About us" text still count.
+- **Free-text matching is not perfect.** Company "About us" sections are
+  removed before matching, but some non-skill uses of words remain, and
+  company text without a recognisable heading still counts.
 - **Limited skill list.** Skills outside the list (for example Angular) are
   not measured.
 - **Detected in one dataset only** does not mean a skill is absent from the

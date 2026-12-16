@@ -64,7 +64,9 @@ scores AS (
 
     UNION ALL
 
-    SELECT 'Both', role, skill_name, ROUND(SUM(relative) / 2.0, 3)
+    -- 4 decimals: the average of two 3-decimal values is exact, so halfway
+    -- values are not rounded differently from the Python pipeline.
+    SELECT 'Both', role, skill_name, ROUND(SUM(relative) / 2.0, 4)
     FROM relative
     GROUP BY role, skill_name
 ),

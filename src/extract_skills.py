@@ -5,6 +5,10 @@ description. Some skill names are also ordinary words ("excel at", "react
 quickly", "networking events", "Palo Alto" the city), so FREE_TEXT_RULES adds
 per-skill checks that only apply to free text. Indian skills come from
 structured tags and do not need these rules.
+
+Company text is removed before matching, so "we are a leader in cloud
+computing" in an "About us" section does not count as a cloud skill the job
+needs. See remove_company_text.
 """
 
 import re
@@ -17,6 +21,7 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA = PROJECT_DIR / "data" / "processed"
 INPUT_FILE = DATA / "global_jobs_clean.csv"
 TAXONOMY_FILE = DATA / "skill_taxonomy.csv"
+COMPANIES_FILE = PROJECT_DIR / "data" / "raw" / "global" / "companies.csv"
 OUTPUT_FILE = DATA / "global_skills_extracted.csv"
 
 # Characters on each side of a match that rules look at.
@@ -203,6 +208,105 @@ def _compile_optional(regex):
     return re.compile(regex, re.IGNORECASE) if regex else None
 
 
+# ---------------------------------------------------------------------------
+# Company text ("About us")
+# ---------------------------------------------------------------------------
+
+# A heading that starts a section about the employer: "About Us", "About
+# Acme Corp:", "Who We Are", "Company Description". It fills its own line or
+# ends with a colon or dash. "About the role", "About you" and "About the
+# team" describe the job itself, so they are not matched, even when the next
+# word is glued on ("About YouYour background...").
+ABOUT_COMPANY_HEADING = re.compile(
+    r"(?im)^[ \t*#•\-]*(?:more\s+)?"
+    r"(?:about\s+(?!(?:the\s+|this\s+|our\s+)?(?:role|job|position|opportunity|"
+    r"team|you|candidate|department|work|benefits?))[^\n:.!?]{1,60}?"
+    r"|who\s+we\s+are|our\s+company"
+    r"|company\s+(?:overview|description|profile|information|summary|background))"
+    r"[ \t*]*(?:[:\-–]|$)"
+)
+
+# Text that belongs to the job, not the company. An about-company section
+# stops at the first of these.
+JOB_TEXT = re.compile(
+    r"(?i)\b(?:job|position|role)\s+(?:description|summary|overview|details|"
+    r"purpose|duties|responsibilities)\b"
+    r"|\b(?:key\s+|essential\s+|primary\s+)?(?:duties|responsibilities)\b"
+    r"|\b(?:requirements|qualifications)\b"
+    r"|\b(?:the|this)\s+(?:role|position|opportunity)\b"
+    r"|\babout\s+(?:you|the\s+(?:role|job|position|opportunity))\b"
+    r"|\bwhat\s+you(?:'|’)?ll\s+do\b|\bwhat\s+you\s+will\s+do\b|\bwho\s+you\s+are\b"
+    r"|\b(?:are|is)\s+(?:currently\s+|now\s+)?(?:seeking|looking\s+for|hiring|"
+    r"recruiting)\b"
+    r"|\byou\s+(?:will|are|have|bring)\b|\byou(?:'|’)ll\b"
+    r"|\byour\s+(?:background|experience|skills|role|responsibilities)\b"
+    r"|\b(?:successful|ideal)\s+candidate\b"
+    r"|\b(?:skills|experience|education|benefits)\s*:"
+)
+
+# An about-company section longer than this is left alone: without a clear
+# end, removing it could remove the job's requirements too.
+MAX_COMPANY_SECTION = 2000
+
+# Sentences of the company's LinkedIn profile shorter than this are not
+# removed, so a short phrase that also fits the job is kept.
+MIN_PROFILE_SENTENCE = 40
+
+
+def company_sections(text):
+    """Return (start, end) spans of about-company sections in text.
+
+    A section starts at an about-company heading and covers the first line
+    of content after it, ending earlier at anything that reads like the job
+    (JOB_TEXT). When unsure, the text is kept: a section with no end within
+    MAX_COMPANY_SECTION characters is skipped.
+    """
+    spans = []
+    for heading in ABOUT_COMPANY_HEADING.finditer(text):
+        content = re.compile(r"\s*").match(text, heading.end()).end()
+        newline = text.find("\n", content)
+        end = len(text) if newline == -1 else newline
+        job_text = JOB_TEXT.search(text, content, end)
+        if job_text:
+            end = job_text.start()
+
+        if end - heading.start() > MAX_COMPANY_SECTION:
+            continue
+        spans.append((heading.start(), end))
+    return spans
+
+
+def profile_sentences(company_description):
+    """Sentences of a company's LinkedIn profile worth looking for in a posting."""
+    if not isinstance(company_description, str):
+        return []
+    parts = re.split(r"(?<=[.!?])\s+|\n+", company_description)
+    return [p.strip() for p in parts if len(p.strip()) >= MIN_PROFILE_SENTENCE]
+
+
+def remove_company_text(description, company_description=None):
+    """Return the description without text about the employer.
+
+    Removes (1) sentences copied word for word from the company's LinkedIn
+    profile and (2) "About us"-style sections (see company_sections). Removed
+    text is replaced by a line break so words on each side do not join.
+    """
+    for sentence in profile_sentences(company_description):
+        if sentence in description:
+            description = description.replace(sentence, "\n")
+
+    pieces = []
+    last = 0
+    for start, end in company_sections(description):
+        if start < last:
+            continue
+        pieces.append(description[last:start])
+        pieces.append("\n")
+        last = end
+    pieces.append(description[last:])
+    return "".join(pieces)
+
+
 def build_matchers(taxonomy, rules=None):
     """Create a SkillMatcher for every row of the taxonomy."""
     rules = FREE_TEXT_RULES if rules is None else rules
@@ -230,12 +334,25 @@ def build_matchers(taxonomy, rules=None):
 
 
 def extract(jobs, matchers):
-    """Return one row per (job, skill) found in the job's description."""
+    """Return one row per (job, skill) found in the job's description.
+
+    If jobs has a company_description column (the employer's LinkedIn
+    profile), company text is removed first (see remove_company_text).
+    """
     records = []
 
-    for job_id, title, description in zip(
-        jobs["job_id"], jobs["title"], jobs["description"].fillna("")
+    if "company_description" in jobs:
+        company_descriptions = jobs["company_description"]
+    else:
+        company_descriptions = [None] * len(jobs)
+
+    for job_id, title, description, company_description in zip(
+        jobs["job_id"],
+        jobs["title"],
+        jobs["description"].fillna(""),
+        company_descriptions,
     ):
+        description = remove_company_text(description, company_description)
         lowered = description.lower()
         for matcher in matchers:
             if matcher.found_in(description, lowered):
@@ -254,8 +371,20 @@ def extract(jobs, matchers):
     )
 
 
+def load_jobs(jobs_file=INPUT_FILE, companies_file=COMPANIES_FILE):
+    """Global postings with their employer's LinkedIn profile text."""
+    jobs = pd.read_csv(
+        jobs_file, usecols=["job_id", "company_id", "title", "description"]
+    )
+    companies = pd.read_csv(companies_file, usecols=["company_id", "description"])
+    companies = companies.drop_duplicates(subset="company_id").rename(
+        columns={"description": "company_description"}
+    )
+    return jobs.merge(companies, on="company_id", how="left")
+
+
 def main():
-    jobs = pd.read_csv(INPUT_FILE, usecols=["job_id", "title", "description"])
+    jobs = load_jobs()
     taxonomy = pd.read_csv(TAXONOMY_FILE)
 
     extracted = extract(jobs, build_matchers(taxonomy))

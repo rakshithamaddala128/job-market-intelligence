@@ -11,7 +11,7 @@ This project analyses 153,000 job postings (Naukri India 2019, LinkedIn global 2
 
 1. **The core stack is the same everywhere.** SQL, Python, Java and JavaScript are among the top 8 skills in both markets.
 2. **Cloud skills show the biggest gap.** AWS ranks #4 globally against #15 in India, and Azure #5 against #23.
-3. **"AI pays more" is mostly about the job, not the skill.** PyTorch postings advertise 33% higher pay, but compared with similar jobs (same role and experience level) the gap shrinks to 8%, too small to be statistically clear. Apache Spark (+17%), Machine Learning (+15%) and Kubernetes (+8%) keep a clear premium.
+3. **"AI pays more" is mostly about the job, not the skill.** PyTorch postings advertise 33% higher pay, but compared with similar jobs (same role and experience level) the gap shrinks to 8%, too small to be statistically clear. Apache Spark (+17%), Machine Learning (+14%) and Kubernetes (+8%) keep a clear premium.
 
 ![Pay by Skill dashboard tab](screenshots/pay_by_skill.png)
 
@@ -23,7 +23,7 @@ This project analyses 153,000 job postings (Naukri India 2019, LinkedIn global 2
 - **Statistics:** like-for-like pay comparison with bootstrap 95% confidence intervals, cross-checked with a regression.
 - **Turning analysis into a tool:** a "What Should I Learn?" view lists the most-requested skills for a chosen role and market, in order, with each skill's pay gap.
 - **SQL:** the main analyses rewritten as SQLite queries (CTEs, joins, window functions), with tests that check they give the same results as the Python pipeline ([sql/](sql/)).
-- **Engineering:** a reproducible one-command pipeline, 167 unit tests, and CI with linting, a dependency audit and secret scanning.
+- **Engineering:** a reproducible one-command pipeline, 256 unit tests, and CI with linting, a dependency audit and secret scanning.
 
 **Built with:** Python · SQL (SQLite) · pandas · NumPy · Plotly · Streamlit · pytest · Ruff · GitHub Actions
 
@@ -93,7 +93,7 @@ The processed files in `data/processed/` are derived from the datasets above. Be
 | Job Postings | 29,418 | 123,842 |
 | Tech Postings | 11,285 (38.4%) | 8,997 (7.3%) |
 | Unique Detected Skills | 57 | 67 |
-| Skill Coverage (all postings) | 32.43% | 36.96% |
+| Skill Coverage (all postings) | 32.43% | 36.83% |
 | Skill Coverage (tech postings) | 62.1% | 90.3% |
 
 Findings below compare **tech postings only** and use **ranks** (1 = most demanded skill in that market). Ranks compare more fairly than percentages because global descriptions mention far more skills than Indian skill tags (see Limitations below).
@@ -123,7 +123,7 @@ Findings below compare **tech postings only** and use **ranks** (1 = most demand
 Based on 1,999 full-time global tech postings that state a salary in USD (median $137,177 a year). Each skill is compared **like for like**: postings with the skill against postings without it, within the same role category and experience level, with a 95% bootstrap interval.
 
 - **Most of the "AI pays more" gap comes from the kind of job, not the skill.** Postings that mention PyTorch advertise 33% higher median pay, but compared like for like the gap falls to +8%, and the interval includes zero. TensorFlow falls from +28% to +3%, and NLP from +31% to −1%.
-- **Clear like-for-like premiums:** Large Language Models +18% (only 35 postings, wide interval), Apache Spark +17%, Machine Learning +15%, Hadoop +14%, Google Cloud +11%, Kubernetes +8%, AWS +7%, Python +6%.
+- **Clear like-for-like premiums:** Large Language Models +18% (only 35 postings, wide interval), Apache Spark +17%, Machine Learning +14%, Hadoop +14%, Google Cloud +11%, Kubernetes +8%, AWS +7%, Python +6%.
 - **Support and office skills come with lower pay:** IT Support −41%, Technical Support −25%, Excel −16%.
 - **Common skills don't set a posting apart on pay:** SQL −5%, JavaScript −6% and React −8%. These skills are asked for in many jobs, including junior ones, so on their own they don't signal higher pay.
 - 11 skills show higher pay, 17 lower and 24 no clear difference.
@@ -131,13 +131,13 @@ Based on 1,999 full-time global tech postings that state a salary in USD (median
 | Skill | Postings | Raw gap | Like-for-like gap | 95% interval |
 |---|---:|---:|---:|---:|
 | Apache Spark | 102 | +24.4% | +17.3% | +9.9% to +24.6% |
-| Machine Learning | 318 | +28.6% | +15.1% | +8.1% to +38.9% |
-| Kubernetes | 162 | +14.3% | +8.2% | +2.4% to +13.4% |
-| PyTorch | 53 | +33.3% | +8.4% | 0.0% to +18.8% |
+| Machine Learning | 305 | +28.4% | +14.2% | +7.5% to +42.6% |
+| Kubernetes | 162 | +14.3% | +8.2% | +2.3% to +13.3% |
+| PyTorch | 53 | +33.3% | +8.4% | −0.6% to +18.5% |
 | AWS | 415 | +11.3% | +6.9% | +1.9% to +9.8% |
-| Python | 593 | +15.4% | +6.3% | +2.2% to +12.1% |
-| SQL | 564 | −7.1% | −5.4% | −8.9% to −0.7% |
-| Excel | 184 | −28.3% | −15.8% | −21.3% to −9.4% |
+| Python | 593 | +15.4% | +6.3% | +2.6% to +11.7% |
+| SQL | 564 | −7.1% | −5.4% | −8.9% to −0.6% |
+| Excel | 183 | −28.6% | −16.1% | −22.1% to −9.5% |
 
 This shows association, not cause: a skill linked to higher pay may simply appear in harder jobs within the same broad role category.
 
@@ -197,6 +197,7 @@ A sidebar switch measures demand among **tech postings** (default) or **all post
 - **India:** skills matched exactly against the structured `key_skills` field of each posting.
 - **Global:** skills matched as whole words against the free-text job description.
 - Some skill names are also ordinary words, so global matching has extra rules for them (see `FREE_TEXT_RULES` in [extract_skills.py](src/extract_skills.py)). For example, "excel" as a verb ("excel in a fast-paced team"), "networking events", "react under pressure", "Palo Alto, CA" and "Crime Statistics Act" are not counted. Each rule was checked by reading random samples of the matches it removed.
+- Text about the employer is removed before global matching, so "we pioneered cloud computing" in an "About us" section does not count as a skill the job needs. Two checks are used: sentences copied word for word from the company's LinkedIn profile, and sections under an about-the-company heading ("About Us", "About Acme:", "Who We Are", "Company Description"). A section ends at its first line break or where the job text starts, and is left alone if no clear end is found; "About the role", "About you" and "About the team" are kept. Every one of the 101 matches this removed in two samples (25,000 postings) was company text, not a job requirement (see `remove_company_text` in [extract_skills.py](src/extract_skills.py)).
 
 ### 4. Tech Postings
 - **India:** a posting is tech if its title is classified as a tech role, or Naukri lists it under an "IT Software" functional area. The functional area catches tech titles the classifier leaves in "Other" as uncertain (e.g. "Senior .Net Developer").
@@ -230,10 +231,10 @@ A sidebar switch measures demand among **tech postings** (default) or **all post
 | Programming | 34.23% | 45.82% | 1 | 1 |
 | Databases | 21.06% | 33.71% | 2 | 3 |
 | Web Development | 15.98% | 15.85% | 3 | 8 |
-| Professional Competencies | 9.62% | 31.51% | 4 | 4 |
-| Data Engineering & Cloud | 5.39% | 36.05% | 6 | 2 |
-| Data Analytics | 3.57% | 22.99% | 9 | 5 |
-| AI & Machine Learning | 2.02% | 12.53% | 11 | 9 |
+| Professional Competencies | 9.62% | 31.23% | 4 | 4 |
+| Data Engineering & Cloud | 5.39% | 35.99% | 6 | 2 |
+| Data Analytics | 3.57% | 22.90% | 9 | 5 |
+| AI & Machine Learning | 2.02% | 12.13% | 11 | 9 |
 
 ---
 
@@ -241,7 +242,7 @@ A sidebar switch measures demand among **tech postings** (default) or **all post
 
 - **Different time periods:** the Indian dataset is from 2019; the global dataset is from 2023–2024.
 - **Different extraction methods:** Indian skills come from short structured skill tags, while global skills come from long free-text descriptions that mention many more skills. Among tech postings, 90% of global but 62% of Indian postings have at least one detected skill, so global percentages run higher across the board. Compare ranks rather than raw percentages.
-- **Free-text matching is not perfect:** rules remove the most common non-skill uses of ambiguous words, but some remain, and a skill mentioned only in a company's "About us" text still counts.
+- **Free-text matching is not perfect:** rules remove the most common non-skill uses of ambiguous words and most company "About us" text, but some remain. Company text with no recognisable heading (for example a blurb at the start of a posting with no "About us" title) still counts.
 - **Different tech definitions:** Indian tech postings use Naukri's functional area as well as job titles; LinkedIn has no equivalent field, so global tech postings rely on titles alone and likely miss some tech roles with generic titles.
 - **All postings view:** most postings are non-tech (about 62% in India and 93% globally), so the "all postings" percentages are diluted differently in each dataset and mostly reflect non-tech roles (for example, Excel in office jobs).
 - **Limited skill list:** 67 skills. Some common ones, such as Angular, are not included.
@@ -375,7 +376,6 @@ updates for Python packages and GitHub Actions.
 ## 🔮 Future Improvements
 
 - Use the same skill extraction method for both markets.
-- Ignore company "About us" text when extracting skills from descriptions.
 - Expand the skill list (for example Angular) and resolve the India classifier's uncertain titles.
 - Integrate more recent job market datasets, so both markets cover the same period.
 - Compare pay within narrower roles (e.g. "data engineer" rather than "Data Analytics") and by US state.

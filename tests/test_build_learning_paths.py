@@ -242,3 +242,20 @@ def test_ties_are_ordered_by_name():
     global_ = demand_table("global", [("Data", "Git", 5)], {"Data": 100})
     result = learning_paths(india, global_, CATEGORIES)
     assert view(result, "India", "Data").index.tolist() == ["Excel", "SQL"]
+
+
+def test_both_score_is_exact_at_halfway_values():
+    # Excel: India 0.145, Global 0.150, average exactly 0.1475. Rounded to 3
+    # decimals, pandas gave 0.148 and SQLite 0.147, so the order differed.
+    india = demand_table(
+        "india", [("Data", "SQL", 200), ("Data", "Excel", 29)], {"Data": 1000}
+    )
+    global_ = demand_table(
+        "global",
+        [("Data", "SQL", 2000), ("Data", "Excel", 300), ("Data", "Java", 592)],
+        {"Data": 10000},
+    )
+    both = view(learning_paths(india, global_, CATEGORIES), "Both", "Data")
+    assert both.loc["Excel", "score"] == 0.1475
+    assert both.loc["Java", "score"] == 0.148
+    assert both.index.tolist() == ["SQL", "Java", "Excel"]
