@@ -79,11 +79,16 @@ not apply.
   tier: the app sleeps after 12 hours without visitors and wakes on the next
   visit. The Python version and main file can only be changed by deleting
   and redeploying the app.
+- `main` branch protected by the GitHub ruleset "Protect main"
+  (2026-12-16): changes reach `main` only through a pull request, the
+  "Lint and test" and "Secret scan" CI checks must pass before merging,
+  force-pushes and deleting the branch are blocked, and nobody is on the
+  bypass list. Checked through the GitHub API. "Dependency audit" is not a
+  required check, so a new advisory in a dependency does not block unrelated
+  changes; it still runs and shows on every pull request.
 
 ## Pending
 
-- [ ] Protect the `main` branch in repo settings (require CI to pass, no
-      force-push). Needs the repo owner; not possible from the code.
 - [ ] Skill extraction counts skills mentioned only in company "About us"
       text.
 - [ ] Unit tests for the remaining pipeline scripts (`clean_data`,
