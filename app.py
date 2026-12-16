@@ -30,6 +30,7 @@ def load_data():
         "specific": "market_specific_skills.csv",
         "pay_by_skill": "global_pay_by_skill.csv",
         "pay_by_level": "global_pay_by_role_level.csv",
+        "learning_paths": "role_learning_paths.csv",
     }
 
     result = {}
@@ -56,6 +57,7 @@ common = data["common"]
 specific = data["specific"]
 pay_by_skill = data["pay_by_skill"]
 pay_by_level = data["pay_by_level"]
+learning_paths = data["learning_paths"]
 
 
 # SIDEBAR
@@ -131,8 +133,9 @@ def with_market_labels(table, id_col):
     return long
 
 
-tab1, tab2, tab3, tab4, tab_pay, tab5, tab6 = st.tabs(
+tab_learn, tab1, tab2, tab3, tab4, tab_pay, tab5, tab6 = st.tabs(
     [
+        "What Should I Learn?",
         "Market Overview",
         "Skill Analysis",
         "Category Comparison",
@@ -142,6 +145,166 @@ tab1, tab2, tab3, tab4, tab_pay, tab5, tab6 = st.tabs(
         "About the Data",
     ]
 )
+
+
+# TAB: WHAT SHOULD I LEARN?
+# Same colors Plotly gives India and Global in the other tabs' charts.
+MARKET_COLORS = {"India": "#636EFA", "Global": "#EF553B"}
+TIERS = ["Start here", "Next", "Good to have"]
+SMALL_SAMPLE = 200
+
+with tab_learn:
+    st.subheader("What Should I Learn?")
+    st.caption(
+        "Pick a role to see the skills its job postings ask for most, in order. "
+        "Built from the postings in that role only. The sidebar setting does "
+        "not apply here."
+    )
+
+    left, right = st.columns([2, 3])
+    learn_roles = sorted(learning_paths["role_category"].unique())
+    # Open on a role with a large sample in both markets.
+    default_role = "Data Analytics"
+    learn_role = left.selectbox(
+        "Role you want",
+        learn_roles,
+        index=learn_roles.index(default_role) if default_role in learn_roles else 0,
+    )
+    learn_view = right.radio(
+        "Where do you want to work?",
+        ["Both", "India", "Global"],
+        horizontal=True,
+        help="'Both' gives the two markets equal weight.",
+    )
+
+    path = learning_paths[
+        (learning_paths["role_category"] == learn_role)
+        & (learning_paths["view"] == learn_view)
+    ].sort_values("step")
+    role_size = {
+        "India": int(path["india_postings"].iloc[0]),
+        "Global": int(path["global_postings"].iloc[0]),
+    }
+    shown_markets = ["India", "Global"] if learn_view == "Both" else [learn_view]
+
+    c1, c2 = st.columns(2)
+    c1.metric(f"India {learn_role} postings", f"{role_size['India']:,}")
+    c2.metric(f"Global {learn_role} postings", f"{role_size['Global']:,}")
+    small = [m for m in shown_markets if role_size[m] < SMALL_SAMPLE]
+    if small:
+        st.warning(
+            f"Small sample: fewer than {SMALL_SAMPLE} {learn_role} postings in "
+            f"{' and '.join(small)}. Treat the order as a rough guide."
+        )
+
+    columns = st.columns(len(TIERS))
+    for col, tier_name in zip(columns, TIERS):
+        col.markdown(f"**{tier_name}**")
+        skills = path[path["tier"] == tier_name]
+        if skills.empty:
+            col.caption("None")
+        for step, skill in zip(skills["step"], skills["skill_name"]):
+            col.markdown(f"{step}. {skill}")
+    st.caption(
+        "**Start here** = asked for at least half as often as the role's top "
+        "skill. **Next** = at least a quarter as often. The order is most "
+        "requested first, not a teaching order: learn basics such as "
+        "programming before frameworks that build on them."
+    )
+
+    chart = path.melt(
+        id_vars=["step", "skill_name"],
+        value_vars=["india_demand_pct", "global_demand_pct"],
+        var_name="Market",
+        value_name="Demand (%)",
+    )
+    chart["Market"] = chart["Market"].map(
+        {"india_demand_pct": "India", "global_demand_pct": "Global"}
+    )
+    fig = px.bar(
+        chart,
+        x="Demand (%)",
+        y="skill_name",
+        color="Market",
+        color_discrete_map=MARKET_COLORS,
+        barmode="group",
+        orientation="h",
+        title=f"How often {learn_role} postings ask for each skill",
+        labels={"skill_name": "Skill", "Demand (%)": f"% of {learn_role} postings"},
+        category_orders={
+            "skill_name": path["skill_name"].tolist(),
+            # Horizontal bars stack upward: drawing Global first puts India
+            # on top in each pair; the legend is reversed to match.
+            "Market": ["Global", "India"],
+        },
+    )
+    fig.update_layout(
+        height=28 * len(path) + 180,
+        bargap=0.3,
+        bargroupgap=0.1,
+        barcornerradius=4,
+        xaxis={"ticksuffix": "%"},
+        legend={
+            "orientation": "h",
+            "y": 1.02,
+            "yanchor": "bottom",
+            "x": 0,
+            "title": None,
+            "traceorder": "reversed",
+        },
+        margin={"t": 100},
+    )
+    st.plotly_chart(fig, width="stretch")
+    st.caption(
+        "Global percentages run higher across the board, because long global "
+        "descriptions mention more skills than short Indian tag lists. That is "
+        "why the order compares each skill with the top skill in its own market "
+        "rather than comparing raw percentages."
+    )
+
+    pay = pay_by_skill.set_index("skill_name")
+    table = path.assign(
+        pay_gap=path["skill_name"].map(pay["like_for_like_premium_pct"]),
+        pay_verdict=path["skill_name"].map(pay["verdict"]).fillna("Not measured"),
+    )
+    st.dataframe(
+        table[
+            [
+                "step",
+                "skill_name",
+                "skill_category",
+                "tier",
+                "india_demand_pct",
+                "global_demand_pct",
+                "pay_gap",
+                "pay_verdict",
+            ]
+        ],
+        column_config={
+            "step": "Step",
+            "skill_name": "Skill",
+            "skill_category": "Category",
+            "tier": "Tier",
+            "india_demand_pct": st.column_config.NumberColumn(
+                "India %", format="%.1f%%"
+            ),
+            "global_demand_pct": st.column_config.NumberColumn(
+                "Global %", format="%.1f%%"
+            ),
+            "pay_gap": st.column_config.NumberColumn(
+                "Pay Gap (Global)", format="%+.1f%%"
+            ),
+            "pay_verdict": "Pay Verdict",
+        },
+        width="stretch",
+        hide_index=True,
+    )
+    st.caption(
+        "Pay gap: like-for-like difference in advertised pay for global tech "
+        "postings with the skill (see the Pay by Skill tab). It shows "
+        "association, not cause. 'Not measured' means too few postings with a "
+        "stated salary."
+    )
 
 
 # TAB 1: MARKET OVERVIEW
@@ -671,6 +834,9 @@ with tab6:
 - **Pay gap** (global only) = difference in median advertised annual pay
   between postings with and without a skill, compared within the same role
   category and experience level, with a 95% bootstrap interval.
+- **What Should I Learn?** order = each skill's demand within the role,
+  divided by the demand for the role's top skill in the same market; "Both"
+  averages the two markets. Most requested first, not a teaching order.
 """
     )
 

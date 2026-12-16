@@ -62,6 +62,11 @@ not apply.
   loads and every widget works on Python 3.12 (Cloud default) and 3.13; peak
   server memory 272 MB (free tier minimum about 690 MB); repo 55 MB; no
   secrets needed.
+- "What Should I Learn?" tab (2026-12-15): per-role skill order built by
+  pipeline step `src/build_learning_paths.py` into a small CSV, so the
+  dashboard only filters precomputed rows. 21 unit tests; every role and
+  market combination checked headlessly with no errors. No user input beyond
+  two fixed-choice widgets.
 
 ## Pending
 

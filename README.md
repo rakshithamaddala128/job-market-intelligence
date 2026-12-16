@@ -19,7 +19,8 @@ This project analyses 153,000 job postings (Naukri India 2019, LinkedIn global 2
 - **Text classification with rules:** job titles sorted into role categories, and 67 skills detected in free text, with each rule checked against real examples.
 - **Fair comparison:** tech postings only, and ranks instead of raw percentages, because the two sources record skills differently.
 - **Statistics:** like-for-like pay comparison with bootstrap 95% confidence intervals, cross-checked with a regression.
-- **Engineering:** a reproducible one-command pipeline, 133 unit tests, and CI with linting, a dependency audit and secret scanning.
+- **Turning analysis into a tool:** a "What Should I Learn?" view lists the most-requested skills for a chosen role and market, in order, with each skill's pay gap.
+- **Engineering:** a reproducible one-command pipeline, 154 unit tests, and CI with linting, a dependency audit and secret scanning.
 
 **Built with:** Python · pandas · NumPy · Plotly · Streamlit · pytest · Ruff · GitHub Actions
 
@@ -143,6 +144,10 @@ These findings describe the available datasets, not the entire job market.
 
 ## 📊 Dashboard Preview
 
+### What Should I Learn?
+
+![What Should I Learn?](screenshots/what_to_learn.png)
+
 ### Market Overview
 
 ![Market Overview](screenshots/dashboard_overview.png)
@@ -157,17 +162,18 @@ The Pay by Skill tab is shown at the top of this page.
 
 ## 🖥️ Interactive Dashboard Features
 
-The Streamlit dashboard contains seven sections:
+The Streamlit dashboard contains eight sections:
 
 A sidebar switch measures demand among **tech postings** (default) or **all postings**.
 
-1. **Market Overview** – Overall comparison of Indian and global job postings.
-2. **Skill Analysis** – Top skills per market, India vs global comparison, and a table with each skill's rank in both markets.
-3. **Category Comparison** – India vs global demand by skill category, with the demand gap in percentage points.
-4. **Market Opportunities** – Skills detected in both markets, and skills detected in only one dataset.
-5. **Pay by Skill** – Like-for-like pay gap for each skill with its 95% interval, and median pay by role and experience level (global postings).
-6. **India Job Analysis** – Top job locations and a filterable table of Indian job postings by role category.
-7. **About the Data** – Sources, definitions, method and limitations, with figures read from the data.
+1. **What Should I Learn?** – Pick a role and a market (India, Global or both) to see the most-requested skills in order, grouped into "Start here", "Next" and "Good to have", with each skill's pay gap.
+2. **Market Overview** – Overall comparison of Indian and global job postings.
+3. **Skill Analysis** – Top skills per market, India vs global comparison, and a table with each skill's rank in both markets.
+4. **Category Comparison** – India vs global demand by skill category, with the demand gap in percentage points.
+5. **Market Opportunities** – Skills detected in both markets, and skills detected in only one dataset.
+6. **Pay by Skill** – Like-for-like pay gap for each skill with its 95% interval, and median pay by role and experience level (global postings).
+7. **India Job Analysis** – Top job locations and a filterable table of Indian job postings by role category.
+8. **About the Data** – Sources, definitions, method and limitations, with figures read from the data.
 
 ---
 
@@ -206,6 +212,13 @@ A sidebar switch measures demand among **tech postings** (default) or **all post
 - **95% interval:** bootstrap with 1,000 resamples, resampling within each group. "Higher pay" or "Lower pay" is shown only when the interval excludes zero.
 - Only skills with at least 30 salaried postings are reported.
 - **Cross-check:** a regression of log pay on the skill plus role-and-level groups ranks the skills almost the same way (Spearman 0.96).
+
+### 7. What Should I Learn? (per role)
+- **Demand per role:** postings in a role that mention a skill ÷ all postings in that role (including postings with no detected skill), for each market.
+- **Relative demand:** each skill's demand divided by the demand for the role's most-requested skill in the same market (1.0 = asked as often as the top skill). Raw percentages are not compared across markets, because global descriptions mention more skills than Indian tag lists.
+- **Order:** by relative demand in the chosen market; "Both" averages the two markets so each counts equally. The top 15 skills per role are shown.
+- **Tiers:** "Start here" = relative demand of at least 0.5, "Next" = at least 0.25, otherwise "Good to have".
+- The order is most requested first, not a teaching order of prerequisites. Roles with fewer than 200 postings in a market (India AI & Machine Learning, global Quality Assurance) are flagged as small samples.
 
 ### Category Demand (tech postings)
 
@@ -279,6 +292,7 @@ python run_pipeline.py
 | 7 | `src/compare_markets.py` | comparison, common and market-specific skill tables |
 | 8 | `src/analyze_global_skills.py` | `reports/global_top_20_skills.csv` and `.png` (from LinkedIn's own skill tags) |
 | 9 | `src/analyze_pay_by_skill.py` | `global_pay_by_skill.csv`, `global_pay_by_role_level.csv` |
+| 10 | `src/build_learning_paths.py` | `role_learning_paths.csv` (most-requested skills per role) |
 
 Re-running the pipeline needs the raw datasets in `data/raw/`. The dashboard itself only needs the files already in `data/processed/`.
 

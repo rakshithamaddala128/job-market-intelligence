@@ -1,0 +1,226 @@
+role_category,view,step,skill_name,skill_category,tier,score,india_demand_pct,global_demand_pct,india_job_count,global_job_count,india_postings,global_postings
+AI & Machine Learning,Both,1,Machine Learning,AI & Machine Learning,Start here,1.0,72.38,86.09,76,427,105,496
+AI & Machine Learning,Both,2,Python,Programming,Start here,0.887,61.9,79.03,65,392,105,496
+AI & Machine Learning,Both,3,SQL,Databases,Next,0.365,20.0,39.11,21,194,105,496
+AI & Machine Learning,Both,4,Deep Learning,AI & Machine Learning,Next,0.311,20.95,28.63,22,142,105,496
+AI & Machine Learning,Both,5,Natural Language Processing,AI & Machine Learning,Next,0.303,20.0,28.43,21,141,105,496
+AI & Machine Learning,Both,6,Data Analysis,Data Analytics,Next,0.287,12.38,34.68,13,172,105,496
+AI & Machine Learning,Both,7,Statistics,Data Analytics,Next,0.256,4.76,38.31,5,190,105,496
+AI & Machine Learning,Both,8,AWS,Data Engineering & Cloud,Good to have,0.174,4.76,24.4,5,121,105,496
+AI & Machine Learning,Both,9,PyTorch,AI & Machine Learning,Good to have,0.166,0.0,28.63,0,142,105,496
+AI & Machine Learning,Both,10,Apache Spark,Data Engineering & Cloud,Good to have,0.165,10.48,15.93,11,79,105,496
+AI & Machine Learning,Both,11,Java,Programming,Good to have,0.164,11.43,14.72,12,73,105,496
+AI & Machine Learning,Both,12,Data Visualization,Data Analytics,Good to have,0.16,13.33,11.69,14,58,105,496
+AI & Machine Learning,Both,13,Computer Vision,AI & Machine Learning,Good to have,0.148,10.48,13.1,11,65,105,496
+AI & Machine Learning,Both,14,TensorFlow,AI & Machine Learning,Good to have,0.148,0.0,25.6,0,127,105,496
+AI & Machine Learning,Both,15,C++,Programming,Good to have,0.146,10.48,12.7,11,63,105,496
+Data Analytics,Both,1,SQL,Databases,Start here,1.0,26.18,50.54,133,1132,508,2240
+Data Analytics,Both,2,Data Analysis,Data Analytics,Start here,0.664,19.49,29.46,99,660,508,2240
+Data Analytics,Both,3,Python,Programming,Start here,0.608,15.94,30.67,81,687,508,2240
+Data Analytics,Both,4,Excel,Data Analytics,Next,0.368,7.48,22.72,38,509,508,2240
+Data Analytics,Both,5,Agile,Professional Competencies,Next,0.318,5.12,22.28,26,499,508,2240
+Data Analytics,Both,6,Tableau,Data Analytics,Next,0.307,7.48,16.56,38,371,508,2240
+Data Analytics,Both,7,ETL,Data Engineering & Cloud,Next,0.28,5.51,17.68,28,396,508,2240
+Data Analytics,Both,8,Machine Learning,AI & Machine Learning,Good to have,0.244,7.09,10.98,36,246,508,2240
+Data Analytics,Both,9,Statistics,Data Analytics,Good to have,0.207,5.51,10.27,28,230,508,2240
+Data Analytics,Both,10,Project Management,Professional Competencies,Good to have,0.199,3.54,13.3,18,298,508,2240
+Data Analytics,Both,11,Power BI,Data Analytics,Good to have,0.198,2.95,14.33,15,321,508,2240
+Data Analytics,Both,12,Java,Programming,Good to have,0.194,6.3,7.46,32,167,508,2240
+Data Analytics,Both,13,Apache Spark,Data Engineering & Cloud,Good to have,0.189,4.92,9.6,25,215,508,2240
+Data Analytics,Both,14,AWS,Data Engineering & Cloud,Good to have,0.184,1.18,16.29,6,365,508,2240
+Data Analytics,Both,15,Data Visualization,Data Analytics,Good to have,0.182,3.54,11.61,18,260,508,2240
+IT & Infrastructure,Both,1,Networking,Networking,Start here,0.868,16.32,21.84,109,654,668,2995
+IT & Infrastructure,Both,2,Troubleshooting,IT Support,Start here,0.848,11.38,29.68,76,889,668,2995
+IT & Infrastructure,Both,3,Python,Programming,Start here,0.69,12.57,18.13,84,543,668,2995
+IT & Infrastructure,Both,4,Windows,Operating Systems,Start here,0.619,9.88,18.8,66,563,668,2995
+IT & Infrastructure,Both,5,AWS,Data Engineering & Cloud,Start here,0.594,8.53,19.7,57,590,668,2995
+IT & Infrastructure,Both,6,Technical Support,IT Support,Start here,0.585,11.23,14.32,75,429,668,2995
+IT & Infrastructure,Both,7,Azure,Data Engineering & Cloud,Start here,0.511,5.09,21.07,34,631,668,2995
+IT & Infrastructure,Both,8,SQL,Databases,Next,0.424,7.34,11.82,49,354,668,2995
+IT & Infrastructure,Both,9,Agile,Professional Competencies,Next,0.343,2.99,14.92,20,447,668,2995
+IT & Infrastructure,Both,10,Docker,Developer Tools,Next,0.303,5.99,7.08,40,212,668,2995
+IT & Infrastructure,Both,11,System Administration,Systems Administration,Next,0.292,5.54,7.25,37,217,668,2995
+IT & Infrastructure,Both,12,Project Management,Professional Competencies,Next,0.271,2.54,11.45,17,343,668,2995
+IT & Infrastructure,Both,13,Git,Developer Tools,Good to have,0.243,5.54,4.37,37,131,668,2995
+IT & Infrastructure,Both,14,Cisco,Networking,Good to have,0.224,1.65,10.32,11,309,668,2995
+IT & Infrastructure,Both,15,MySQL,Databases,Good to have,0.224,6.44,1.57,43,47,668,2995
+Quality Assurance,Both,1,Agile,Professional Competencies,Start here,0.955,10.17,47.83,41,55,403,115
+Quality Assurance,Both,2,Python,Programming,Start here,0.762,10.92,26.09,44,30,403,115
+Quality Assurance,Both,3,SQL,Databases,Start here,0.754,11.17,24.35,45,28,403,115
+Quality Assurance,Both,4,Java,Programming,Start here,0.708,9.93,25.22,40,29,403,115
+Quality Assurance,Both,5,JavaScript,Programming,Next,0.382,5.71,12.17,23,14,403,115
+Quality Assurance,Both,6,Scrum,Professional Competencies,Next,0.308,3.23,15.65,13,18,403,115
+Quality Assurance,Both,7,Troubleshooting,IT Support,Good to have,0.246,2.23,13.91,9,16,403,115
+Quality Assurance,Both,8,HTML,Web Development,Good to have,0.205,3.97,2.61,16,3,403,115
+Quality Assurance,Both,9,C++,Programming,Good to have,0.193,2.48,7.83,10,9,403,115
+Quality Assurance,Both,10,AWS,Data Engineering & Cloud,Good to have,0.172,0.99,12.17,4,14,403,115
+Quality Assurance,Both,11,Git,Developer Tools,Good to have,0.16,1.74,7.83,7,9,403,115
+Quality Assurance,Both,12,Windows,Operating Systems,Good to have,0.151,1.74,6.96,7,8,403,115
+Quality Assurance,Both,13,MySQL,Databases,Good to have,0.15,2.73,2.61,11,3,403,115
+Quality Assurance,Both,14,Networking,Networking,Good to have,0.15,2.73,2.61,11,3,403,115
+Quality Assurance,Both,15,Project Management,Professional Competencies,Good to have,0.146,2.23,4.35,9,5,403,115
+Software Development,Both,1,JavaScript,Programming,Start here,0.944,34.3,33.1,1364,1043,3977,3151
+Software Development,Both,2,Java,Programming,Start here,0.782,19.34,37.32,769,1176,3977,3151
+Software Development,Both,3,SQL,Databases,Start here,0.67,14.84,33.86,590,1067,3977,3151
+Software Development,Both,4,Agile,Professional Competencies,Start here,0.59,6.26,37.26,249,1174,3977,3151
+Software Development,Both,5,Python,Programming,Start here,0.56,9.66,31.26,384,985,3977,3151
+Software Development,Both,6,HTML,Web Development,Start here,0.55,19.49,19.8,775,624,3977,3151
+Software Development,Both,7,AWS,Data Engineering & Cloud,Next,0.395,2.62,26.66,104,840,3977,3151
+Software Development,Both,8,CSS,Web Development,Next,0.355,11.74,13.74,467,433,3977,3151
+Software Development,Both,9,React,Web Development,Next,0.338,3.95,20.95,157,660,3977,3151
+Software Development,Both,10,C++,Programming,Next,0.308,5.1,17.39,203,548,3977,3151
+Software Development,Both,11,Git,Developer Tools,Next,0.3,5.51,16.41,219,517,3977,3151
+Software Development,Both,12,MySQL,Databases,Next,0.279,14.08,5.55,560,175,3977,3151
+Software Development,Both,13,Azure,Data Engineering & Cloud,Next,0.264,0.83,18.79,33,592,3977,3151
+Software Development,Both,14,Docker,Developer Tools,Good to have,0.201,0.78,14.15,31,446,3977,3151
+Software Development,Both,15,Kubernetes,Developer Tools,Good to have,0.186,0.0,13.93,0,439,3977,3151
+AI & Machine Learning,India,1,Machine Learning,AI & Machine Learning,Start here,1.0,72.38,86.09,76,427,105,496
+AI & Machine Learning,India,2,Python,Programming,Start here,0.855,61.9,79.03,65,392,105,496
+AI & Machine Learning,India,3,Deep Learning,AI & Machine Learning,Next,0.289,20.95,28.63,22,142,105,496
+AI & Machine Learning,India,4,Natural Language Processing,AI & Machine Learning,Next,0.276,20.0,28.43,21,141,105,496
+AI & Machine Learning,India,5,SQL,Databases,Next,0.276,20.0,39.11,21,194,105,496
+AI & Machine Learning,India,6,Data Visualization,Data Analytics,Good to have,0.184,13.33,11.69,14,58,105,496
+AI & Machine Learning,India,7,Data Analysis,Data Analytics,Good to have,0.171,12.38,34.68,13,172,105,496
+AI & Machine Learning,India,8,Java,Programming,Good to have,0.158,11.43,14.72,12,73,105,496
+AI & Machine Learning,India,9,Apache Spark,Data Engineering & Cloud,Good to have,0.145,10.48,15.93,11,79,105,496
+AI & Machine Learning,India,10,C++,Programming,Good to have,0.145,10.48,12.7,11,63,105,496
+AI & Machine Learning,India,11,Computer Vision,AI & Machine Learning,Good to have,0.145,10.48,13.1,11,65,105,496
+AI & Machine Learning,India,12,Hadoop,Data Engineering & Cloud,Good to have,0.132,9.52,8.06,10,40,105,496
+AI & Machine Learning,India,13,HTML,Web Development,Good to have,0.079,5.71,1.61,6,8,105,496
+AI & Machine Learning,India,14,AWS,Data Engineering & Cloud,Good to have,0.066,4.76,24.4,5,121,105,496
+AI & Machine Learning,India,15,Statistics,Data Analytics,Good to have,0.066,4.76,38.31,5,190,105,496
+Data Analytics,India,1,SQL,Databases,Start here,1.0,26.18,50.54,133,1132,508,2240
+Data Analytics,India,2,Data Analysis,Data Analytics,Start here,0.744,19.49,29.46,99,660,508,2240
+Data Analytics,India,3,Python,Programming,Start here,0.609,15.94,30.67,81,687,508,2240
+Data Analytics,India,4,Excel,Data Analytics,Next,0.286,7.48,22.72,38,509,508,2240
+Data Analytics,India,5,Tableau,Data Analytics,Next,0.286,7.48,16.56,38,371,508,2240
+Data Analytics,India,6,Machine Learning,AI & Machine Learning,Next,0.271,7.09,10.98,36,246,508,2240
+Data Analytics,India,7,Hadoop,Data Engineering & Cloud,Good to have,0.241,6.3,5.22,32,117,508,2240
+Data Analytics,India,8,Java,Programming,Good to have,0.241,6.3,7.46,32,167,508,2240
+Data Analytics,India,9,ETL,Data Engineering & Cloud,Good to have,0.21,5.51,17.68,28,396,508,2240
+Data Analytics,India,10,Statistics,Data Analytics,Good to have,0.21,5.51,10.27,28,230,508,2240
+Data Analytics,India,11,Agile,Professional Competencies,Good to have,0.196,5.12,22.28,26,499,508,2240
+Data Analytics,India,12,Apache Spark,Data Engineering & Cloud,Good to have,0.188,4.92,9.6,25,215,508,2240
+Data Analytics,India,13,HTML,Web Development,Good to have,0.143,3.74,3.26,19,73,508,2240
+Data Analytics,India,14,Data Visualization,Data Analytics,Good to have,0.135,3.54,11.61,18,260,508,2240
+Data Analytics,India,15,Project Management,Professional Competencies,Good to have,0.135,3.54,13.3,18,298,508,2240
+IT & Infrastructure,India,1,Networking,Networking,Start here,1.0,16.32,21.84,109,654,668,2995
+IT & Infrastructure,India,2,Python,Programming,Start here,0.77,12.57,18.13,84,543,668,2995
+IT & Infrastructure,India,3,Troubleshooting,IT Support,Start here,0.697,11.38,29.68,76,889,668,2995
+IT & Infrastructure,India,4,Technical Support,IT Support,Start here,0.688,11.23,14.32,75,429,668,2995
+IT & Infrastructure,India,5,Windows,Operating Systems,Start here,0.605,9.88,18.8,66,563,668,2995
+IT & Infrastructure,India,6,AWS,Data Engineering & Cloud,Start here,0.523,8.53,19.7,57,590,668,2995
+IT & Infrastructure,India,7,SQL,Databases,Next,0.45,7.34,11.82,49,354,668,2995
+IT & Infrastructure,India,8,MySQL,Databases,Next,0.395,6.44,1.57,43,47,668,2995
+IT & Infrastructure,India,9,Docker,Developer Tools,Next,0.367,5.99,7.08,40,212,668,2995
+IT & Infrastructure,India,10,Git,Developer Tools,Next,0.339,5.54,4.37,37,131,668,2995
+IT & Infrastructure,India,11,System Administration,Systems Administration,Next,0.339,5.54,7.25,37,217,668,2995
+IT & Infrastructure,India,12,Desktop Support,IT Support,Next,0.321,5.24,1.64,35,49,668,2995
+IT & Infrastructure,India,13,Azure,Data Engineering & Cloud,Next,0.312,5.09,21.07,34,631,668,2995
+IT & Infrastructure,India,14,JavaScript,Programming,Good to have,0.22,3.59,3.87,24,116,668,2995
+IT & Infrastructure,India,15,WAN,Networking,Good to have,0.202,3.29,5.78,22,173,668,2995
+Quality Assurance,India,1,SQL,Databases,Start here,1.0,11.17,24.35,45,28,403,115
+Quality Assurance,India,2,Python,Programming,Start here,0.978,10.92,26.09,44,30,403,115
+Quality Assurance,India,3,Agile,Professional Competencies,Start here,0.91,10.17,47.83,41,55,403,115
+Quality Assurance,India,4,Java,Programming,Start here,0.889,9.93,25.22,40,29,403,115
+Quality Assurance,India,5,JavaScript,Programming,Start here,0.511,5.71,12.17,23,14,403,115
+Quality Assurance,India,6,HTML,Web Development,Next,0.355,3.97,2.61,16,3,403,115
+Quality Assurance,India,7,Scrum,Professional Competencies,Next,0.289,3.23,15.65,13,18,403,115
+Quality Assurance,India,8,MySQL,Databases,Good to have,0.244,2.73,2.61,11,3,403,115
+Quality Assurance,India,9,Networking,Networking,Good to have,0.244,2.73,2.61,11,3,403,115
+Quality Assurance,India,10,C++,Programming,Good to have,0.222,2.48,7.83,10,9,403,115
+Quality Assurance,India,11,Project Management,Professional Competencies,Good to have,0.2,2.23,4.35,9,5,403,115
+Quality Assurance,India,12,Troubleshooting,IT Support,Good to have,0.2,2.23,13.91,9,16,403,115
+Quality Assurance,India,13,Git,Developer Tools,Good to have,0.156,1.74,7.83,7,9,403,115
+Quality Assurance,India,14,Windows,Operating Systems,Good to have,0.156,1.74,6.96,7,8,403,115
+Quality Assurance,India,15,AWS,Data Engineering & Cloud,Good to have,0.089,0.99,12.17,4,14,403,115
+Software Development,India,1,JavaScript,Programming,Start here,1.0,34.3,33.1,1364,1043,3977,3151
+Software Development,India,2,HTML,Web Development,Start here,0.568,19.49,19.8,775,624,3977,3151
+Software Development,India,3,Java,Programming,Start here,0.564,19.34,37.32,769,1176,3977,3151
+Software Development,India,4,SQL,Databases,Next,0.433,14.84,33.86,590,1067,3977,3151
+Software Development,India,5,MySQL,Databases,Next,0.41,14.08,5.55,560,175,3977,3151
+Software Development,India,6,CSS,Web Development,Next,0.342,11.74,13.74,467,433,3977,3151
+Software Development,India,7,Python,Programming,Next,0.282,9.66,31.26,384,985,3977,3151
+Software Development,India,8,Agile,Professional Competencies,Good to have,0.183,6.26,37.26,249,1174,3977,3151
+Software Development,India,9,Git,Developer Tools,Good to have,0.161,5.51,16.41,219,517,3977,3151
+Software Development,India,10,C++,Programming,Good to have,0.149,5.1,17.39,203,548,3977,3151
+Software Development,India,11,React,Web Development,Good to have,0.115,3.95,20.95,157,660,3977,3151
+Software Development,India,12,Node.js,Web Development,Good to have,0.114,3.9,7.9,155,249,3977,3151
+Software Development,India,13,MongoDB,Databases,Good to have,0.089,3.04,3.94,121,124,3977,3151
+Software Development,India,14,AWS,Data Engineering & Cloud,Good to have,0.076,2.62,26.66,104,840,3977,3151
+Software Development,India,15,Troubleshooting,IT Support,Good to have,0.054,1.86,8.89,74,280,3977,3151
+AI & Machine Learning,Global,1,Machine Learning,AI & Machine Learning,Start here,1.0,72.38,86.09,76,427,105,496
+AI & Machine Learning,Global,2,Python,Programming,Start here,0.918,61.9,79.03,65,392,105,496
+AI & Machine Learning,Global,3,SQL,Databases,Next,0.454,20.0,39.11,21,194,105,496
+AI & Machine Learning,Global,4,Statistics,Data Analytics,Next,0.445,4.76,38.31,5,190,105,496
+AI & Machine Learning,Global,5,Data Analysis,Data Analytics,Next,0.403,12.38,34.68,13,172,105,496
+AI & Machine Learning,Global,6,Deep Learning,AI & Machine Learning,Next,0.333,20.95,28.63,22,142,105,496
+AI & Machine Learning,Global,7,PyTorch,AI & Machine Learning,Next,0.333,0.0,28.63,0,142,105,496
+AI & Machine Learning,Global,8,Natural Language Processing,AI & Machine Learning,Next,0.33,20.0,28.43,21,141,105,496
+AI & Machine Learning,Global,9,TensorFlow,AI & Machine Learning,Next,0.297,0.0,25.6,0,127,105,496
+AI & Machine Learning,Global,10,AWS,Data Engineering & Cloud,Next,0.283,4.76,24.4,5,121,105,496
+AI & Machine Learning,Global,11,Generative AI,AI & Machine Learning,Good to have,0.211,0.0,18.15,0,90,105,496
+AI & Machine Learning,Global,12,Azure,Data Engineering & Cloud,Good to have,0.206,0.95,17.74,1,88,105,496
+AI & Machine Learning,Global,13,Google Cloud,Data Engineering & Cloud,Good to have,0.192,0.95,16.53,1,82,105,496
+AI & Machine Learning,Global,14,Apache Spark,Data Engineering & Cloud,Good to have,0.185,10.48,15.93,11,79,105,496
+AI & Machine Learning,Global,15,Java,Programming,Good to have,0.171,11.43,14.72,12,73,105,496
+Data Analytics,Global,1,SQL,Databases,Start here,1.0,26.18,50.54,133,1132,508,2240
+Data Analytics,Global,2,Python,Programming,Start here,0.607,15.94,30.67,81,687,508,2240
+Data Analytics,Global,3,Data Analysis,Data Analytics,Start here,0.583,19.49,29.46,99,660,508,2240
+Data Analytics,Global,4,Excel,Data Analytics,Next,0.45,7.48,22.72,38,509,508,2240
+Data Analytics,Global,5,Agile,Professional Competencies,Next,0.441,5.12,22.28,26,499,508,2240
+Data Analytics,Global,6,ETL,Data Engineering & Cloud,Next,0.35,5.51,17.68,28,396,508,2240
+Data Analytics,Global,7,Tableau,Data Analytics,Next,0.328,7.48,16.56,38,371,508,2240
+Data Analytics,Global,8,AWS,Data Engineering & Cloud,Next,0.322,1.18,16.29,6,365,508,2240
+Data Analytics,Global,9,Azure,Data Engineering & Cloud,Next,0.315,0.79,15.94,4,357,508,2240
+Data Analytics,Global,10,Power BI,Data Analytics,Next,0.284,2.95,14.33,15,321,508,2240
+Data Analytics,Global,11,Project Management,Professional Competencies,Next,0.263,3.54,13.3,18,298,508,2240
+Data Analytics,Global,12,Data Visualization,Data Analytics,Good to have,0.23,3.54,11.61,18,260,508,2240
+Data Analytics,Global,13,Machine Learning,AI & Machine Learning,Good to have,0.217,7.09,10.98,36,246,508,2240
+Data Analytics,Global,14,Statistics,Data Analytics,Good to have,0.203,5.51,10.27,28,230,508,2240
+Data Analytics,Global,15,Apache Spark,Data Engineering & Cloud,Good to have,0.19,4.92,9.6,25,215,508,2240
+IT & Infrastructure,Global,1,Troubleshooting,IT Support,Start here,1.0,11.38,29.68,76,889,668,2995
+IT & Infrastructure,Global,2,Networking,Networking,Start here,0.736,16.32,21.84,109,654,668,2995
+IT & Infrastructure,Global,3,Azure,Data Engineering & Cloud,Start here,0.71,5.09,21.07,34,631,668,2995
+IT & Infrastructure,Global,4,AWS,Data Engineering & Cloud,Start here,0.664,8.53,19.7,57,590,668,2995
+IT & Infrastructure,Global,5,Windows,Operating Systems,Start here,0.633,9.88,18.8,66,563,668,2995
+IT & Infrastructure,Global,6,Python,Programming,Start here,0.611,12.57,18.13,84,543,668,2995
+IT & Infrastructure,Global,7,Agile,Professional Competencies,Start here,0.503,2.99,14.92,20,447,668,2995
+IT & Infrastructure,Global,8,Technical Support,IT Support,Next,0.482,11.23,14.32,75,429,668,2995
+IT & Infrastructure,Global,9,SQL,Databases,Next,0.398,7.34,11.82,49,354,668,2995
+IT & Infrastructure,Global,10,Project Management,Professional Competencies,Next,0.386,2.54,11.45,17,343,668,2995
+IT & Infrastructure,Global,11,Cisco,Networking,Next,0.348,1.65,10.32,11,309,668,2995
+IT & Infrastructure,Global,12,Kubernetes,Developer Tools,Next,0.283,0.45,8.41,3,252,668,2995
+IT & Infrastructure,Global,13,Google Cloud,Data Engineering & Cloud,Good to have,0.244,0.45,7.25,3,217,668,2995
+IT & Infrastructure,Global,14,System Administration,Systems Administration,Good to have,0.244,5.54,7.25,37,217,668,2995
+IT & Infrastructure,Global,15,Docker,Developer Tools,Good to have,0.239,5.99,7.08,40,212,668,2995
+Quality Assurance,Global,1,Agile,Professional Competencies,Start here,1.0,10.17,47.83,41,55,403,115
+Quality Assurance,Global,2,Python,Programming,Start here,0.545,10.92,26.09,44,30,403,115
+Quality Assurance,Global,3,Java,Programming,Start here,0.527,9.93,25.22,40,29,403,115
+Quality Assurance,Global,4,SQL,Databases,Start here,0.509,11.17,24.35,45,28,403,115
+Quality Assurance,Global,5,Scrum,Professional Competencies,Next,0.327,3.23,15.65,13,18,403,115
+Quality Assurance,Global,6,Troubleshooting,IT Support,Next,0.291,2.23,13.91,9,16,403,115
+Quality Assurance,Global,7,AWS,Data Engineering & Cloud,Next,0.254,0.99,12.17,4,14,403,115
+Quality Assurance,Global,8,JavaScript,Programming,Next,0.254,5.71,12.17,23,14,403,115
+Quality Assurance,Global,9,C++,Programming,Good to have,0.164,2.48,7.83,10,9,403,115
+Quality Assurance,Global,10,Git,Developer Tools,Good to have,0.164,1.74,7.83,7,9,403,115
+Quality Assurance,Global,11,Windows,Operating Systems,Good to have,0.146,1.74,6.96,7,8,403,115
+Quality Assurance,Global,12,Azure,Data Engineering & Cloud,Good to have,0.127,0.0,6.09,0,7,403,115
+Quality Assurance,Global,13,ETL,Data Engineering & Cloud,Good to have,0.127,0.74,6.09,3,7,403,115
+Quality Assurance,Global,14,Data Analysis,Data Analytics,Good to have,0.091,0.5,4.35,2,5,403,115
+Quality Assurance,Global,15,Project Management,Professional Competencies,Good to have,0.091,2.23,4.35,9,5,403,115
+Software Development,Global,1,Java,Programming,Start here,1.0,19.34,37.32,769,1176,3977,3151
+Software Development,Global,2,Agile,Professional Competencies,Start here,0.998,6.26,37.26,249,1174,3977,3151
+Software Development,Global,3,SQL,Databases,Start here,0.907,14.84,33.86,590,1067,3977,3151
+Software Development,Global,4,JavaScript,Programming,Start here,0.887,34.3,33.1,1364,1043,3977,3151
+Software Development,Global,5,Python,Programming,Start here,0.838,9.66,31.26,384,985,3977,3151
+Software Development,Global,6,AWS,Data Engineering & Cloud,Start here,0.714,2.62,26.66,104,840,3977,3151
+Software Development,Global,7,React,Web Development,Start here,0.561,3.95,20.95,157,660,3977,3151
+Software Development,Global,8,HTML,Web Development,Start here,0.531,19.49,19.8,775,624,3977,3151
+Software Development,Global,9,Azure,Data Engineering & Cloud,Start here,0.503,0.83,18.79,33,592,3977,3151
+Software Development,Global,10,C++,Programming,Next,0.466,5.1,17.39,203,548,3977,3151
+Software Development,Global,11,Git,Developer Tools,Next,0.44,5.51,16.41,219,517,3977,3151
+Software Development,Global,12,Docker,Developer Tools,Next,0.379,0.78,14.15,31,446,3977,3151
+Software Development,Global,13,Kubernetes,Developer Tools,Next,0.373,0.0,13.93,0,439,3977,3151
+Software Development,Global,14,CSS,Web Development,Next,0.368,11.74,13.74,467,433,3977,3151
+Software Development,Global,15,TypeScript,Programming,Next,0.318,0.05,11.87,2,374,3977,3151

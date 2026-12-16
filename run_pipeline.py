@@ -24,6 +24,7 @@ STEPS = [
     "src/compare_markets.py",
     "src/analyze_global_skills.py",
     "src/analyze_pay_by_skill.py",
+    "src/build_learning_paths.py",
 ]
 
 
