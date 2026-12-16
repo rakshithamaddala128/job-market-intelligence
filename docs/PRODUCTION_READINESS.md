@@ -72,6 +72,13 @@ not apply.
   foreign keys and NOT NULL on load. `run_sql.py` runs only the numbered
   query files in its own folder, so a query name cannot point at another
   path. 13 tests check that the SQL results match the pipeline's CSVs.
+- Deployed on Streamlit Community Cloud (2026-12-16):
+  https://job-market-skills.streamlit.app/ , public, deploys from `main`
+  with `app.py` as the main file and no secrets. Checked live in a headless
+  browser: 8 tabs, headline numbers match local, 9 charts, no errors. Free
+  tier: the app sleeps after 12 hours without visitors and wakes on the next
+  visit. The Python version and main file can only be changed by deleting
+  and redeploying the app.
 
 ## Pending
 
@@ -81,8 +88,6 @@ not apply.
       text.
 - [ ] Unit tests for the remaining pipeline scripts (`clean_data`,
       `classify_india_roles`, `extract_india_skills`).
-- [ ] Deploy on Streamlit Community Cloud (needs the repo owner's sign-in),
-      then add the live link to the top of the README.
 
 ## Accepted risks
 

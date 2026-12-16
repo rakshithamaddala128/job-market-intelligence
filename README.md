@@ -5,6 +5,8 @@
 **Which tech skills do employers ask for in India and globally, and which ones come with higher pay?**
 This project analyses 153,000 job postings (Naukri India 2019, LinkedIn global 2023–24) with a tested Python data pipeline and an interactive Streamlit dashboard.
 
+**▶ Live dashboard: [job-market-skills.streamlit.app](https://job-market-skills.streamlit.app/)**
+
 ## 💡 Key Findings at a Glance
 
 1. **The core stack is the same everywhere.** SQL, Python, Java and JavaScript are among the top 8 skills in both markets.
