@@ -6,7 +6,16 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from extract_skills import alias_pattern, build_matchers, extract
+from extract_skills import (
+    MAX_COMPANY_SECTION,
+    alias_pattern,
+    build_matchers,
+    company_sections,
+    extract,
+    load_jobs,
+    profile_sentences,
+    remove_company_text,
+)
 
 TAXONOMY = pd.read_csv(
     Path(__file__).resolve().parent.parent / "data" / "processed" / "skill_taxonomy.csv"
@@ -139,3 +148,164 @@ def test_extract_returns_one_row_per_job_and_skill():
     result = extract(jobs, build_matchers(TAXONOMY))
     assert sorted(zip(result.job_id, result.skill_name)) == [(1, "Python"), (1, "SQL")]
     assert list(result.columns) == ["job_id", "title", "skill_name", "category"]
+
+
+# --- Company text ("About us") -------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        # Heading on its own line, section at the end of the posting.
+        (
+            "Requirements\nSQL and Excel.\n\nAbout Us\n\n"
+            "Amazon Web Services pioneered cloud computing."
+        ),
+        # Inline heading with a colon, ended by the next job heading.
+        (
+            "About Us: We are a leader in machine learning.Job Description: "
+            "Manage the front desk."
+        ),
+        # Company-name heading and "Who We Are".
+        "About Acme Corp\nAcme builds data center hardware.\nDuties\nFile reports.",
+        "Who We Are:\nWe offer cloud computing and project management services.",
+        "Company Description\nWe provide agile water sports equipment.",
+    ],
+)
+def test_about_company_sections_are_removed(description):
+    cleaned = remove_company_text(description)
+    for skill in [
+        "Cloud Computing",
+        "Machine Learning",
+        "Data Center",
+        "Project Management",
+        "Agile",
+    ]:
+        assert not found(skill, cleaned), skill
+
+
+def test_job_text_around_the_company_section_is_kept():
+    description = (
+        "Requirements\nAdvanced Excel skills.\n\nAbout Us\n"
+        "We pioneered cloud computing.\n\nBenefits\nHealth insurance."
+    )
+    cleaned = remove_company_text(description)
+    assert "Advanced Excel skills." in cleaned
+    assert "Health insurance." in cleaned
+    assert "cloud computing" not in cleaned
+
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        "About the Role\nBuild machine learning models in Python.",
+        "About You\nYou know machine learning and Python.",
+        "About the Team\nOur team builds machine learning systems.",
+        "About this job\nMachine learning engineer working in Python.",
+        # No space after the heading, as scraped from LinkedIn.
+        "About YouYour background includes SQL and machine learning.",
+    ],
+)
+def test_sections_about_the_job_are_kept(description):
+    assert remove_company_text(description) == description
+
+
+def test_section_stops_where_the_job_starts():
+    # No line break between the company blurb and the job (common on LinkedIn).
+    description = (
+        "Who We Are:NOVA Chemicals makes plastics. We are seeking technicians "
+        "responsible for troubleshooting equipment."
+    )
+    cleaned = remove_company_text(description)
+    assert "NOVA Chemicals makes plastics" not in cleaned
+    assert found("Troubleshooting", cleaned)
+
+
+def test_about_as_ordinary_word_is_not_a_heading():
+    description = "About 50% travel to client sites running machine learning pilots."
+    assert remove_company_text(description) == description
+
+
+def test_long_section_without_a_clear_end_is_kept():
+    # Unsure where the company text ends, so nothing is removed.
+    description = "About Us\n" + "We build things. " * (MAX_COMPANY_SECTION // 10)
+    assert company_sections(description) == []
+    assert remove_company_text(description) == description
+
+
+def test_profile_sentences_skip_short_and_missing_text():
+    profile = "Short one. Acme is the leading provider of cloud computing services!"
+    assert profile_sentences(profile) == [
+        "Acme is the leading provider of cloud computing services!"
+    ]
+    assert profile_sentences(None) == []
+    assert profile_sentences(float("nan")) == []
+
+
+def test_sentences_copied_from_the_company_profile_are_removed():
+    profile = (
+        "Acme is the leading provider of cloud computing services.\n"
+        "Visit www.acme.com to learn more."
+    )
+    description = (
+        "Responsibilities: answer phones. Acme is the leading provider of cloud "
+        "computing services. Requirements: Excel."
+    )
+    cleaned = remove_company_text(description, profile)
+    assert not found("Cloud Computing", cleaned)
+    assert found("Excel", cleaned)
+
+
+def test_profile_text_is_only_removed_when_copied_word_for_word():
+    profile = "Acme is the leading provider of cloud computing services."
+    description = "You will design cloud computing services for Acme customers."
+    assert remove_company_text(description, profile) == description
+
+
+def test_extract_ignores_company_text_when_profiles_are_given():
+    jobs = pd.DataFrame(
+        {
+            "job_id": [1, 2],
+            "title": ["Receptionist", "Cloud Engineer"],
+            "description": [
+                "Greet visitors.\n\nAbout Us\nWe pioneered cloud computing.",
+                "Design cloud computing platforms on AWS.",
+            ],
+            "company_description": [None, "We pioneered cloud computing."],
+        }
+    )
+    result = extract(jobs, build_matchers(TAXONOMY))
+    assert sorted(zip(result.job_id, result.skill_name)) == [
+        (2, "AWS"),
+        (2, "Cloud Computing"),
+    ]
+
+
+def test_load_jobs_attaches_company_profiles(tmp_path):
+    jobs_file = tmp_path / "jobs.csv"
+    companies_file = tmp_path / "companies.csv"
+    pd.DataFrame(
+        {
+            "job_id": [1, 2],
+            "company_id": [10, None],
+            "title": ["A", "B"],
+            "description": ["d1", "d2"],
+            "location": ["NY", "SF"],
+        }
+    ).to_csv(jobs_file, index=False)
+    pd.DataFrame(
+        {"company_id": [10, 10], "name": ["Acme", "Acme"], "description": ["p", "p"]}
+    ).to_csv(companies_file, index=False)
+
+    jobs = load_jobs(jobs_file, companies_file)
+    assert list(jobs.columns) == [
+        "job_id",
+        "company_id",
+        "title",
+        "description",
+        "company_description",
+    ]
+    # A duplicated company row must not duplicate the posting.
+    assert jobs["job_id"].tolist() == [1, 2]
+    assert jobs["company_description"].iloc[0] == "p"
+    assert pd.isna(jobs["company_description"].iloc[1])

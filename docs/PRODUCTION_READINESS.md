@@ -86,13 +86,26 @@ not apply.
   bypass list. Checked through the GitHub API. "Dependency audit" is not a
   required check, so a new advisory in a dependency does not block unrelated
   changes; it still runs and shows on every pull request.
+- Company "About us" text ignored in global skill extraction (2026-12-16):
+  sentences copied from the employer's LinkedIn profile and sections under
+  an about-the-company heading are removed before matching. Conservative by
+  design: a section without a clear end is kept. All 101 matches it removed
+  in two samples (25,000 postings, one not used to build the rules) were
+  read and were company text. Dashboard data regenerated.
+  Regenerating it exposed a rounding bug: a "Both" learning-path score
+  exactly halfway (0.1475) was rounded up by pandas and down by SQLite, so
+  the Python and SQL orders differed. Scores are now kept to 4 decimals,
+  which is exact for an average of two 3-decimal values; a test covers it.
+- Every pipeline script now has unit tests (2026-12-16): `clean_data` and
+  `extract_india_skills` were split into small functions without changing
+  their output (all 20 committed data files identical before and after),
+  and `classify_india_roles` is tested branch by branch. A missing raw data
+  folder now stops `clean_data` with a clear message instead of a
+  `StopIteration` error.
 
 ## Pending
 
-- [ ] Skill extraction counts skills mentioned only in company "About us"
-      text.
-- [ ] Unit tests for the remaining pipeline scripts (`clean_data`,
-      `classify_india_roles`, `extract_india_skills`).
+- Nothing open. Ideas for later are in the README's "Future Improvements".
 
 ## Accepted risks
 

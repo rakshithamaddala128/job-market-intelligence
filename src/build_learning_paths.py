@@ -106,7 +106,10 @@ def learning_paths(india_demand, global_demand, skill_categories, top_n=TOP_N):
 
     parts = []
     for view in VIEWS:
-        part = table.assign(view=view, score=score_by_view[view].round(3))
+        # 4 decimals keep the Both average exact (two 3-decimal numbers), so a
+        # halfway value such as 0.1475 is not rounded differently by pandas
+        # and SQLite (sql/04_role_skill_order.sql).
+        part = table.assign(view=view, score=score_by_view[view].round(4))
         part = part[part["score"] > 0]
         part = part.sort_values(
             ["role_category", "score", "skill_name"], ascending=[True, False, True]
